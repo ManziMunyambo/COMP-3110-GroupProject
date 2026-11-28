@@ -42,10 +42,6 @@ def preprocess(source_path: Union[str,Path], output_path: Optional[Union[str,Pat
                 processedCode.append(line)
 
         finalCode = "\n".join(processedCode)
-
-        print("=== finalCode start===")
-        print(repr(finalCode))
-        print("=== finalCode end ===")
         print(f"Preprocessing complete! Starting syntax check...")
 
         if testPythonCode(finalCode):
