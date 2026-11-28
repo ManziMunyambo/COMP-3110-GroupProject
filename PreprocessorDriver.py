@@ -1,5 +1,5 @@
 from pathlib import Path 
-from PythonPreprocessor import preprocess
+from Preprocessor import preprocess
 
 PROJECT_DIR = Path(__file__).resolve().parent 
 
