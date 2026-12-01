@@ -95,6 +95,22 @@ for mapping_file in mapping_dir.glob("*_mapping_output.json"):
         file_B
     )
 
+    if base_name == "ArrayReference":
+        print("Original line:")
+        print(file_A.get("167"))
+
+        print("Expected corresponding line:")
+        print(file_B.get("165"))
+
+        print("Generated candidates:")
+        print(candidates_FileA.get(167, candidates_FileA.get("167")))
+
+        print("Resolved mapping:")
+        print(resolved.get(167))
+
+        print("Revised mapping:")
+        print(revised.get(167))
+
     # Step 6: Construct final mapping
     final_mapping = {}
 
