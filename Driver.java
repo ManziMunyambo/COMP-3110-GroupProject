@@ -1,28 +1,53 @@
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.Files;
+import java.io.IOException;
 
 public class Driver {
-    public static void main(String[] args){
-        String testingFile = "RPSJava.java";
-        Path sampleFile = Paths.get(testingFile);
-        //^ the file should be another Java file in the same directory as Driver and Javapreprocessor, e.x. RPSJava.java
-        System.out.println("\nRunning preprocessor on " + testingFile);
 
-        String result = JavaPreprocessor.preprocessAndRun(sampleFile);
+    public static void main(String[] args) throws IOException {
 
-        //after the above line is executed, the program freezes. How to fix?
-        //OR, the program takes an extremely long time to do preprocessing. Will need to try a different approoach
-
-        if(result != null){
-            System.out.println("\n\n--- Processing Complete! ---\nPreprocessed Code:\n");
-            System.out.println(result + "\n");
-        } else{
-            System.out.println("\n\n--- Processing Failed! ---\nNULL was returned\n");
+        // Validate command-line arguments
+        if (args.length != 2) {
+            System.err.println(
+                "Usage: java Driver <input_dir> <file_name>"
+            );
+            System.exit(1);
         }
 
-        /**compile Driver and JavaPreprocessor together
-         * javac Driver.java JavaPreprocessor.java
-         * java Driver 
-        */
+        // Retrieve input directory and filename
+        String inputDir = args[0];
+        String fileName = args[1];
+
+        Path sampleFile = Paths.get(inputDir, fileName);
+
+        // Create output directory if it does not exist
+        Path outputDir = Paths.get("preprocessed_files");
+        Files.createDirectories(outputDir);
+
+        // Remove the .java extension
+        String baseName = fileName.replaceFirst("\\.java$", "");
+
+        // Construct output file path
+        Path outputFile = outputDir.resolve(
+            baseName + "_preprocessed.txt"
+        );
+
+        System.out.println("Running preprocessor on " + sampleFile);
+
+        // Preprocess Java file
+        String result = JavaPreprocessor.preprocessAndRun(sampleFile);
+
+        if (result != null) {
+            // Write preprocessed content to output file
+            Files.writeString(outputFile, result);
+
+            System.out.println(
+                "Preprocessed file written to " + outputFile
+            );
+        } else {
+            System.err.println("Preprocessing failed.");
+            System.exit(1);
+        }
     }
 }

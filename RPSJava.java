@@ -1,5 +1,4 @@
-//a simple rock paper scissors game that's played in console
-//meant to test preprocessing Java files
+
 
 import java.util.Random; 
 import java.util.Scanner; 

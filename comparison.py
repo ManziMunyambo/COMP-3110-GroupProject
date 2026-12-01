@@ -19,9 +19,6 @@ import json      # used to save the results as a JSON file
 # CONTEXT_SIZE is the number of lines we look at above and below
 # a line that has no match. This helps show what is around that line.
 
-OLD_FILE_PATH = "preprocessed_files/sample_preprocessed.txt"
-NEW_FILE_PATH = "preprocessed_files/sample_new_preprocessed.txt"
-OUTPUT_PATH = "mapping_output.json"
 CONTEXT_SIZE = 2
 
 
@@ -121,9 +118,9 @@ def add_context(dictionary):
 # everything into a JSON file so it can be used by the next step.
 # indent=2 just makes the JSON easier to read.
 
-def final_step(): #change main, make it comparison total there is already a driver.
-    old_lines = read_lines(OLD_FILE_PATH)
-    new_lines = read_lines(NEW_FILE_PATH)
+def final_step(old_file_path, new_file_path, output_path): #change main, make it comparison total there is already a driver.
+    old_lines = read_lines(old_file_path)
+    new_lines = read_lines(new_file_path)
 
     old_dict = build_dictionary(old_lines)
     new_dict = build_dictionary(new_lines)
@@ -138,10 +135,10 @@ def final_step(): #change main, make it comparison total there is already a driv
         "file_B": new_dict
     }
 
-    with open(OUTPUT_PATH, "w") as out_file:
+    with open(output_path, "w") as out_file:
         json.dump(output, out_file, indent=2)
 
-    print("Done! Results saved to", OUTPUT_PATH)
+    print("Done! Results saved to", output_path)
 
 
 # This makes sure main() only runs when we run this file directly.

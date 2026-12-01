@@ -61,6 +61,11 @@ def detect_line_splits(
         raise ValueError("Hungarian assignments conflict: multiple old lines use the same new line")
     occupied_set = set(occupied)
 
+    # Reserve unchanged lines identified in Step 2
+    for new_line, line_data in file_b.items():
+        if line_data["matching_line"] != -1:
+            occupied_set.add(new_line)
+
     # Only examine old lines that appeared in the candidate-generation output.
     for old_line, candidate in candidates.items():
         if old_line not in revised:
@@ -94,6 +99,7 @@ def detect_line_splits(
     return revised
 
 
+# todo: remove this -> might not be necessary since we already have evaluation functin!
 def evaluate_mappings(
     predicted: dict,
     expected: dict,

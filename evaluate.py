@@ -1,6 +1,7 @@
 import xml.etree.ElementTree as ET #reads prof's XML file
 import json                       #reads our JSON file
 import sys                        #reads file paths typed into the terminal
+from pathlib import Path 
 
 #grading function 
 def evaluate_tool(xml_path, json_path):
@@ -61,16 +62,27 @@ def evaluate_tool(xml_path, json_path):
     # Print Results
     accuracy = (correct / total) * 100 if total > 0 else 0 #prevents a crash if xml file is empty
 
-    print(f"\nEvaluation Results for {xml_path}")
-    print(f"Correct Mappings: {correct}/{total}")
-    print(f"Accuracy: {accuracy:.0f}%") 
-    
-    if errors:
-        print("\nErrors:")
-        for err in errors:
-            print(err)
-    else:
-        print("Perfect score! :D")
+    output_dir = Path("evaluation_results")
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    base_name = Path(xml_path).stem
+
+    output_path = output_dir / f"{base_name}_results.txt"
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(f"Evaluation Results for {xml_path}\n")
+        f.write(f"Correct Mappings: {correct}/{total}\n")
+        f.write(f"Accuracy: {accuracy:.2f}%\n")
+
+        if errors:
+            f.write("\nErrors:\n")
+
+            for err in errors:
+                f.write(f"{err}\n")
+        else:
+            f.write("Perfect score! :D\n")
+
+    print(f"Evaluation results saved to {output_path}")
 
 # Run script from terminal
 if __name__ == "__main__":
@@ -79,7 +91,7 @@ if __name__ == "__main__":
         print("Example: python evaluate.py ArrayReference.xml output.json")
         sys.exit(1) #stop the script if user didn't type it right
         
-    #saave the file paths
+    #save the file paths
     xml_file = sys.argv[1]
     json_file = sys.argv[2]
     
