@@ -1,3 +1,34 @@
+/*
+ * Java Preprocessor - Revised Implementation
+ *
+ * Changes from the original implementation:
+ *
+ * 1. Preserved original line numbers by appending a newline
+ *    instead of a space after each processed line.
+ *
+ * 2. Preserved blank lines to prevent shifts in line numbering
+ *    during comparison and ground-truth evaluation.
+ *
+ * 3. Preserved comments in their original positions instead of
+ *    splitting them into separate lines.
+ *
+ * 4. Removed mandatory compilation validation because benchmark
+ *    files may contain dependencies from larger Java projects
+ *    and cannot necessarily compile independently.
+ *
+ * 5. Removed the compiler subprocess and timeout handling,
+ *    which previously caused preprocessing failures.
+ *
+ * 6. Retained leading and trailing whitespace removal while
+ *    preserving internal whitespace and source-code content.
+ *
+ * These changes ensure that preprocessing does not alter the
+ * original line numbering required by the line-mapping pipeline.
+ *
+ * Additional textual normalization is handled during the
+ * similarity calculation stages.
+ */
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

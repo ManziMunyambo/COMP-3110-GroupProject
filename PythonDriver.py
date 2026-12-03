@@ -15,7 +15,4 @@ def main(input_dir, file_name):
     if preprocessed_file is not None:
         print(f"Preprocessed file written to {preprocessed_file}")
     else:
-        print("Preprocessing failed due to syntax errors")
-
-if __name__ == "__main__":
-    main()
+        raise RuntimeError(f"Preprocessing failed for {file_name}")

@@ -3,8 +3,8 @@ Step 5 of the COMP 3110 line-mapping pipeline.
 
 The detector accepts the candidate-list generator's dictionary, one-to-one
 Hungarian assignments, and the complete File B dictionary. It returns revised
-old-line -> list-of-new-lines mappings. Ground truth is used only by the
-separate evaluate_mappings function.
+old-line -> list-of-new-lines mappings. Ground truth is used only during the separate
+evaluation stage in evaluate.py.
 
 Assumptions for this version:
 * Hungarian assigns each old line to at most one new line.
@@ -31,7 +31,11 @@ def detect_line_splits(
     resolved: {old_line: new_line} (one-to-one Hungarian output)
     FileB: {new_line: {"content": str, "matching_line": ..., "context": ...}}
 
-    Output: {old_line: [new_line, ...]}, including unchanged assignments.
+    Output: {old_line: [new_line, ...]}, including resolved
+    assignments and detected line splits.
+
+    Unchanged assignments are reserved but not returned.
+
     Keys from JSON (strings) are converted to integers.
 
     This version assumes forward-only consecutive splits; a line that appears
@@ -64,6 +68,13 @@ def detect_line_splits(
     # Reserve unchanged lines identified in Step 2
     for new_line, line_data in file_b.items():
         if line_data["matching_line"] != -1:
+
+            if new_line in occupied_set:
+                raise ValueError(
+                    f"New line {new_line} is already matched by diff "
+                    "but was also assigned by Hungarian"
+                )
+        
             occupied_set.add(new_line)
 
     # Only examine old lines that appeared in the candidate-generation output.
@@ -97,34 +108,3 @@ def detect_line_splits(
         revised[old_line] = selected
 
     return revised
-
-
-# todo: remove this -> might not be necessary since we already have evaluation functin!
-def evaluate_mappings(
-    predicted: dict,
-    expected: dict,
-) -> dict:
-    """Compare final mappings against ground truth, independently of detection.
-
-    Reports per-old-line exact match accuracy. Missing and extra mappings are
-    counted as errors. This is not a split-specific precision/recall metric.
-    """
-    predicted = {int(k): [int(n) for n in v] for k, v in predicted.items()}
-    expected = {int(k): [int(n) for n in v] for k, v in expected.items()}
-    lines = sorted(set(predicted) | set(expected))
-    details = {
-        old_line: {
-            "predicted": predicted.get(old_line),
-            "expected": expected.get(old_line),
-            "match": old_line in predicted and old_line in expected
-                     and predicted[old_line] == expected[old_line],
-        }
-        for old_line in lines
-    }
-    correct = sum(item["match"] for item in details.values())
-    return {
-        "correct": correct,
-        "total": len(lines),
-        "accuracy": correct / len(lines) if lines else None,
-        "details": details,
-    }

@@ -8,18 +8,39 @@ from pathlib import Path
 import subprocess #for processing java files
 from evaluate import evaluate_tool
 
+
+# Experimental parameters
+NUM_CANDIDATES = 5
+CANDIDATE_THRESHOLD = 0.4
+CONFLICT_THRESHOLD = 0.4
+
+
 # compile java processor and driver
 subprocess.run(
     ["javac", "Driver.java", "JavaPreprocessor.java"],
     check=True
 )
 
+
 # Step 1: Preprocess data
 # change test_files to any directory we want
 files_dir = Path("test_files")
 
+# Define and create output directories
+preprocessed_dir = Path("preprocessed_files")
+preprocessed_dir.mkdir(parents=True, exist_ok=True)
+
+mapping_dir = Path("diff_output")
+mapping_dir.mkdir(parents=True, exist_ok=True)
+
+resolution_dir = Path("resolution_results")
+resolution_dir.mkdir(parents=True, exist_ok=True)
+
+# Track preprocessed files generated during the current run
+processed_files = set()
+
 # Iterate through source files
-for item in files_dir.iterdir():
+for item in sorted(files_dir.iterdir()):
     if item.is_file():
 
         if item.suffix == ".java":
@@ -31,33 +52,68 @@ for item in files_dir.iterdir():
         elif item.suffix == ".py":
             preprocess_python_data(files_dir, item.name)
 
-# Step 2: Detect unchanged lines
-preprocessed_dir = Path("preprocessed_files")
+        else:
+            continue
 
-for old_file in preprocessed_dir.glob("*_1_preprocessed.txt"):
+        # Record the preprocessed file generated during this run
+        processed_file = (
+            preprocessed_dir /
+            f"{item.stem}_preprocessed.txt"
+        )
+
+        if not processed_file.is_file():
+            raise FileNotFoundError(
+                f"Expected preprocessed file not found: {processed_file}"
+            )
+
+        processed_files.add(processed_file)
+
+
+# Step 2: Detect unchanged lines
+
+# Track mapping JSON files generated during the current run
+mapping_files = []
+
+for old_file in sorted(processed_files):
+
+    # Only process old versions of files
+    if not old_file.name.endswith("_1_preprocessed.txt"):
+        continue
+
     # Identify the base filename
     base_name = old_file.name.removesuffix("_1_preprocessed.txt")
+
     # Find the corresponding new version
     new_file = preprocessed_dir / f"{base_name}_2_preprocessed.txt"
+
     # Ensure the corresponding new version exists
-    if not new_file.is_file():
+    # and was generated during the current run
+    if new_file not in processed_files or not new_file.is_file():
         print(f"Missing corresponding file: {new_file}")
         continue
+
     # Generate a unique JSON output filename
-    output_path = f"diff_output/{base_name}_mapping_output.json"
+    output_path = mapping_dir / f"{base_name}_mapping_output.json"
+
     # Detect unchanged lines
     detect_unchanged_lines(old_file, new_file, output_path)
 
+    # Record the mapping file generated during this run
+    mapping_files.append(output_path)
+
+
 # Step 3: Generate candidate matches
-mapping_dir = Path("diff_output")
 
 # Create final resolution output directory
-resolution_dir = Path("resolution_results")
-resolution_dir.mkdir(parents=True, exist_ok=True)
+# Directory is already created during Step 1
 
-for mapping_file in mapping_dir.glob("*_mapping_output.json"):
+for mapping_file in mapping_files:
+
     # Retrieve base filename
     base_name = mapping_file.name.removesuffix("_mapping_output.json")
+
+    print("-" * 100)
+    print(f"Processing file pair: {base_name}")
 
     # Read JSON
     with open(mapping_file, "r", encoding="utf-8") as file:
@@ -70,17 +126,15 @@ for mapping_file in mapping_dir.glob("*_mapping_output.json"):
     candidates_FileA = generate_candidate_list(
         file_A,
         file_B,
-        num_candidates=5,
-        threshold=0.2
+        num_candidates=NUM_CANDIDATES,
+        threshold=CANDIDATE_THRESHOLD
     )
 
     # Step 4: Resolve conflicts using Hungarian
     resolved = resolve_conflicts(
         candidates_FileA,
-        threshold=0.4
+        threshold=CONFLICT_THRESHOLD
     )
-
-    # Step 4.5: Retrieve unchanged line mappings
 
     # Normalize resolved mappings to integers
     resolved = {
@@ -94,22 +148,6 @@ for mapping_file in mapping_dir.glob("*_mapping_output.json"):
         resolved,
         file_B
     )
-
-    if base_name == "ArrayReference":
-        print("Original line:")
-        print(file_A.get("167"))
-
-        print("Expected corresponding line:")
-        print(file_B.get("165"))
-
-        print("Generated candidates:")
-        print(candidates_FileA.get(167, candidates_FileA.get("167")))
-
-        print("Resolved mapping:")
-        print(resolved.get(167))
-
-        print("Revised mapping:")
-        print(revised.get(167))
 
     # Step 6: Construct final mapping
     final_mapping = {}
@@ -145,7 +183,5 @@ for mapping_file in mapping_dir.glob("*_mapping_output.json"):
         print(f"Ground truth XML not found: {xml_path}")
 
 
-
-# print("Candidates:", candidates_FileA)
-# print("Resolved:", resolved)
-# print("Revised:", revised)
+print("-" * 100)
+print("Pipeline execution complete!")

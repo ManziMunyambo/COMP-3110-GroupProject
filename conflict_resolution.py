@@ -37,7 +37,7 @@ def resolve_conflicts(candidates_FileA, threshold):
             # 2. Calculate textual context similarity
             # 3. Combine them using the selected weights
             # The higher combined similarity the better
-            if not line_data["context"] or not candidate_data["context"]: # case in which context does not exist
+            if not line_data["context"].strip() or not candidate_data["context"].strip(): # case in which context does not exist
                 similarity_score = content_similarity
             else:
                 context_similarity = textual_similarity(

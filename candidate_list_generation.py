@@ -1,3 +1,9 @@
+#* potential accuracy issue: already match lines that take p place in the top 5 candidat list, pushing out valid condidates
+#* seems like there is a bug with missing context, we need to modify the following way:
+#*  both available: 60% content, 40% content
+#*  one missing: 100% content
+#*  both missing: 100% content
+
 #This file defines methods to use with simhashing and hamming distance
 #Note: the final method, create_full_candidate_list, will be the one called externally to create the full candidate list
     # All other functions are helper functions to get to the final candidate list

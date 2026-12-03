@@ -1,3 +1,37 @@
+"""
+Python Preprocessor - Revised Implementation
+
+Changes from the original implementation:
+
+1. Preserved comments in their original positions instead of
+   separating and reconstructing them. This prevents characters
+   such as '#' inside string literals from being treated as comments.
+
+2. Removed internal whitespace normalization to prevent
+   unintended modifications to string literals and source content.
+
+3. Retained original indentation because indentation carries
+   syntactic meaning in Python.
+
+4. Improved line-number preservation by explicitly appending
+   a newline after each processed line, including blank lines.
+
+5. Retained trailing whitespace removal to reduce unnecessary
+   formatting differences between source files.
+
+6. Retained syntax validation using Python's compile() function,
+   which does not require resolving external dependencies.
+
+7. Changed the default output extension from .py to .txt
+   for consistency with the Java preprocessor and main driver.
+
+These changes ensure that preprocessing preserves original
+line positions required for comparison and ground-truth evaluation.
+
+Additional textual normalization is handled by similarity_utils.py
+during conflict resolution and line-split detection.
+"""
+
 from pathlib import Path
 from typing import Optional, Union
 

@@ -48,7 +48,7 @@ def evaluate_tool(xml_path, json_path):
         #if our tool split one line into two, `actual` will be a list.
         if isinstance(actual, list):
             #check the first line of the split to see if it matches the expected answer
-            actual_new = actual[0] 
+            actual_new = actual[0] if actual else None
         else:
             #if it's a normal mapping, we just use the number they gave us
             actual_new = actual
@@ -60,6 +60,11 @@ def evaluate_tool(xml_path, json_path):
             errors.append(f"Old {old_line}: Expected {expected_new}, Got {actual}")
 
     # Print Results
+    if total == 0:
+            raise ValueError(
+                f"No ground-truth mappings found in {xml_path}"
+            )
+    
     accuracy = (correct / total) * 100 if total > 0 else 0 #prevents a crash if xml file is empty
 
     output_dir = Path("evaluation_results")

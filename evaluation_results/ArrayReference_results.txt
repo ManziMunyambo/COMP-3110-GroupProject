@@ -1,11 +1,6 @@
 Evaluation Results for test_files/ArrayReference.xml
-Correct Mappings: 6/12
-Accuracy: 50.00%
+Correct Mappings: 11/12
+Accuracy: 91.67%
 
 Errors:
-Old 167: Expected 165, Got -1
-Old 169: Expected 166, Got -1
-Old 170: Expected 169, Got -1
-Old 173: Expected 172, Got -1
-Old 174: Expected 173, Got -1
-Old 177: Expected 167, Got -1
+Old 177: Expected 167, Got 176
