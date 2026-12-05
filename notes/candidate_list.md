@@ -23,7 +23,8 @@ Input for generate_candidate_list():
             - If the line in difflib.Differ().compare(fileA, fileB) begins with "- ", then it is in File A only - increment file A's index marker
             - If the line in difflib.Differ().compare(fileA, fileB) begins with "+ ", then it is in File B only - increment file B's index marker
         - "content" is filled with the line that was returned in difflib.Differ().compare(fileA, fileB), but removing the first 2 characters
-        - Once all lines are added to the dictionary, "context" should be filled in only for the lines which have no value for "matching_line"
+        - Once all lines are added to the dictionary, "context" should be filled in only for the lines which have no value for "matching_line", and "matching_line" should be set to -1
+            - Using matching_line = NULL was tried, but sometimes Python had trouble making the comparison. -1 is a safer flag
             - Concatenate the line's content for all lines N before and N after the one that requires the context
 
 - FileB: 
@@ -45,7 +46,7 @@ Input for generate_candidate_list():
 - threshold
     - The maximum threshold of the hamming distance that is acceptable
     - Ranges from 0-1: 0 is identical, 1 is not similar at all
-    - Even if the num_candidates is not reached, if there are no more possible matchings that are below the threshold, then no other possibole matchings will be added to the candidate list for that line in FileA - they are too different to be considered
+    - Even if the num_candidates is not reached, if there are no more possible matchings that are below the threshold, then no other possible matchings will be added to the candidate list for that line in FileA - they are too different to be considered
 
 
 Output for generate_candidate_list():
@@ -64,4 +65,5 @@ Output for generate_candidate_list():
         }
     }
 - Note: hamming_distance is the distance from the line in File A to the line in File B
+- Note: File A and File B are now filtered so that only lines which have changed (were not matched during comparison.py) are considered to be in the candidate list
 - Not sure if context is necessary for further steps yet, but most likely not

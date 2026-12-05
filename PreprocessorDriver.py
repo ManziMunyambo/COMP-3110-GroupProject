@@ -1,5 +1,5 @@
 from pathlib import Path 
-from PythonPreprocessor import preprocess
+from Preprocessor import preprocess
 
 PROJECT_DIR = Path(__file__).resolve().parent 
 
@@ -7,8 +7,7 @@ def main(input_dir, file_name):
     sample_file = PROJECT_DIR / input_dir / file_name 
 
     output_dir = PROJECT_DIR / "preprocessed_files"
-    # file name + _preprocessed
-    output_file = output_dir / f"{Path(file_name).stem}_preprocessed.txt"
+    output_file = output_dir / "sample_preprocessed.py"
 
     preprocessed_file = preprocess(sample_file, output_file)
 
