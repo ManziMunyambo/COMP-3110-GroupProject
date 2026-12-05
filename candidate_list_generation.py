@@ -82,22 +82,27 @@ def candidate_pairings_one_line(lineA_values, FileB, candidate_length, threshold
 def generate_candidate_list(FileA, FileB, num_candidates, threshold):
     #Define dictionary that will hold all candidate lists
     total_candidate_list = {}
+    #Filter FileB's lines to include only those which have not been matched
+    filtered_FileB = {
+        line_num: line_data
+        for line_num, line_data in FileB.items()
+        if line_data.get("matching_line") == -1
+    }
     # Iterate through each line in File A
     for line_num, line_data in FileA.items():
         #Call candidate_pairing_one_line for lines which have not yet been matched - returns candidates for that line in File A
         if FileA[line_num]["matching_line"] == -1:
-            print(line_num)
             #Creat the entry in the dictionary
             if line_num not in total_candidate_list:
                 total_candidate_list[line_num] = {"content":"",
                                                 "context":"",
                                                 "candidate_list":{}
                                                 }
-            candidates = candidate_pairings_one_line(line_data, FileB, num_candidates, threshold)
-            print(candidates)
+            candidates = candidate_pairings_one_line(line_data, filtered_FileB, num_candidates, threshold)
             #Convert the candidates into the proper dictionary format and add to the total candidates dictionary
             total_candidate_list[line_num]["content"] = FileA[line_num]["content"]
             total_candidate_list[line_num]["context"] = FileA[line_num]["context"]
             total_candidate_list[line_num]["candidate_list"] = candidates
     #Return the full candidate list
+    print(total_candidate_list)
     return total_candidate_list
