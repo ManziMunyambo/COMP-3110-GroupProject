@@ -1,0 +1,126 @@
+{
+  "file_A": {
+    "1": {
+      "content": "package test_files;",
+      "matching_line": -1,
+      "context": "public class asdf {"
+    },
+    "2": {
+      "content": "public class asdf",
+      "matching_line": 1,
+      "context": ""
+    },
+    "3": {
+      "content": "{",
+      "matching_line": 2,
+      "context": ""
+    },
+    "4": {
+      "content": "public void f();",
+      "matching_line": 3,
+      "context": ""
+    },
+    "5": {
+      "content": "",
+      "matching_line": 4,
+      "context": ""
+    },
+    "6": {
+      "content": "public void g();",
+      "matching_line": -1,
+      "context": "public void f();   public void h();"
+    },
+    "7": {
+      "content": "",
+      "matching_line": 6,
+      "context": ""
+    },
+    "8": {
+      "content": "public void h();",
+      "matching_line": -1,
+      "context": "public void g();   integerthisthingisawesome x;"
+    },
+    "9": {
+      "content": "",
+      "matching_line": -1,
+      "context": " public void h(); integerthisthingisawesome x; "
+    },
+    "10": {
+      "content": "integerthisthingisawesome x;",
+      "matching_line": -1,
+      "context": "public void h();   String s1;"
+    },
+    "11": {
+      "content": "",
+      "matching_line": 8,
+      "context": ""
+    },
+    "12": {
+      "content": "String s1;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "13": {
+      "content": "}",
+      "matching_line": 11,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "public class asdf",
+      "matching_line": 2,
+      "context": ""
+    },
+    "2": {
+      "content": "{",
+      "matching_line": 3,
+      "context": ""
+    },
+    "3": {
+      "content": "public void f();",
+      "matching_line": 4,
+      "context": ""
+    },
+    "4": {
+      "content": "",
+      "matching_line": 5,
+      "context": ""
+    },
+    "5": {
+      "content": "public void g3333333333333333333();",
+      "matching_line": -1,
+      "context": "public void f();   integerthisthingisawesomenotit y;"
+    },
+    "6": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "7": {
+      "content": "integerthisthingisawesomenotit y;",
+      "matching_line": -1,
+      "context": "public void g3333333333333333333();   String s1;"
+    },
+    "8": {
+      "content": "",
+      "matching_line": 11,
+      "context": ""
+    },
+    "9": {
+      "content": "String s1;",
+      "matching_line": 12,
+      "context": ""
+    },
+    "10": {
+      "content": "String s2;",
+      "matching_line": -1,
+      "context": " String s1; }"
+    },
+    "11": {
+      "content": "}",
+      "matching_line": 13,
+      "context": ""
+    }
+  }
+}

@@ -1,4 +1,4 @@
-from PythonDriver import main as preprocess_python_data
+from PreprocessorDriver import main as preprocess_python_data
 from comparison import final_step as detect_unchanged_lines
 from candidate_list_generation import generate_candidate_list
 from conflict_resolution import resolve_conflicts
@@ -162,9 +162,8 @@ for mapping_file in mapping_files:
         elif len(new_lines) > 1:
             final_mapping[str(old_line)] = new_lines
 
-        else:
-            # Unchanged mapping or -1 if unmatched
-            final_mapping[str(old_line)] = line_data["matching_line"]
+        elif line_data["matching_line"] == -1:
+            final_mapping[str(old_line)] = -1
 
     # Step 7: Export final mapping to JSON
     output_path = resolution_dir / f"{base_name}_revised.json"

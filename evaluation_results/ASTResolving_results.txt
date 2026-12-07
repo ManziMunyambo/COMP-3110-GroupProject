@@ -1,0 +1,10 @@
+Evaluation Results for test_files/ASTResolving.xml
+Correct Mappings: 13/18
+Accuracy: 72.22%
+
+Errors:
+Old 114: Expected 112, Got [111, 112]
+Old 115: Expected 112, Got 114
+Old 117: Expected 118, Got -1
+Old 124: Expected 126, Got -1
+Old 130: Expected 133, Got -1

@@ -1,0 +1,10 @@
+Evaluation Results for test_files/asdf.xml
+Correct Mappings: 1/6
+Accuracy: 16.67%
+
+Errors:
+Old 1: Expected 1, Got -1
+Old 2: Expected 2, Got None
+Old 3: Expected 3, Got None
+Old 5: Expected 5, Got None
+Old 7: Expected -1, Got None

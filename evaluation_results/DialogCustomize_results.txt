@@ -1,0 +1,4 @@
+Evaluation Results for test_files/DialogCustomize.xml
+Correct Mappings: 8/8
+Accuracy: 100.00%
+Perfect score! :D
