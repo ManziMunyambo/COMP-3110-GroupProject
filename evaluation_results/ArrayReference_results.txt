@@ -1,4 +1,4 @@
-Evaluation Results for test_files/ArrayReference.xml
+Evaluation Results for test2/ArrayReference.xml
 Correct Mappings: 10/12
 Accuracy: 83.33%
 

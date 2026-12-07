@@ -1,4 +1,4 @@
-from PreprocessorDriver import main as preprocess_python_data
+from preprocessor.PreprocessorDriver import main as preprocess_python_data
 from comparison import final_step as detect_unchanged_lines
 from candidate_list_generation import generate_candidate_list
 from conflict_resolution import resolve_conflicts
@@ -17,14 +17,14 @@ CONFLICT_THRESHOLD = 0.4
 
 # compile java processor and driver
 subprocess.run(
-    ["javac", "Driver.java", "JavaPreprocessor.java"],
+    ["javac", "preprocessor/Driver.java", "preprocessor/JavaPreprocessor.java"],
     check=True
 )
 
 
 # Step 1: Preprocess data
 # change test_files to any directory we want
-files_dir = Path("test_files")
+files_dir = Path("test2")
 
 # Define and create output directories
 preprocessed_dir = Path("preprocessed_files")
@@ -45,7 +45,7 @@ for item in sorted(files_dir.iterdir()):
 
         if item.suffix == ".java":
             subprocess.run(
-                ["java", "Driver", str(files_dir), item.name],
+                ["java", "preprocessor/Driver", str(files_dir), item.name],
                 check=True
             )
 
@@ -122,6 +122,9 @@ for mapping_file in mapping_files:
     file_A = file_overview["file_A"]
     file_B = file_overview["file_B"]
 
+    print("fileA")
+    print(file_A)
+
     # Step 3: Generate candidate matches
     candidates_FileA = generate_candidate_list(
         file_A,
@@ -176,6 +179,7 @@ for mapping_file in mapping_files:
     # Step 8: Evaluate final mappings
     xml_path = files_dir / f"{base_name}.xml"
 
+    #* todo: make sure to pass the whole dictionary and not the ifltered version
     if xml_path.is_file():
         evaluate_tool(xml_path, output_path)
     else:
