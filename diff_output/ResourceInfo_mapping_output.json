@@ -1,0 +1,3171 @@
+{
+  "file_A": {
+    "1": {
+      "content": "package org.eclipse.core.internal.resources;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "/*",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* (c) Copyright IBM Corp. 2000, 2001.",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "* All Rights Reserved.",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "*/",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.core.resources.IResource;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "import org.eclipse.core.runtime.QualifiedName;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.core.internal.properties.PropertyStore;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "import org.eclipse.core.internal.utils.Assert;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "import org.eclipse.core.internal.watson.IElementTreeData;",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "import java.io.*;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "import java.util.*;",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "public class ResourceInfo implements IElementTreeData, ICoreConstants {",
+      "matching_line": 16,
+      "context": ""
+    },
+    "17": {
+      "content": "",
+      "matching_line": 17,
+      "context": ""
+    },
+    "18": {
+      "content": "/** Set of flags which reflect various states of the info (dirty, transient, ...). */",
+      "matching_line": 18,
+      "context": ""
+    },
+    "19": {
+      "content": "protected int flags = 0;",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "/** Unique content identifier */",
+      "matching_line": 21,
+      "context": ""
+    },
+    "22": {
+      "content": "protected int contentId = 0;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "23": {
+      "content": "",
+      "matching_line": 23,
+      "context": ""
+    },
+    "24": {
+      "content": "/** Unique modification stamp */",
+      "matching_line": 24,
+      "context": ""
+    },
+    "25": {
+      "content": "// thread safety: (Concurrency004)",
+      "matching_line": 25,
+      "context": ""
+    },
+    "26": {
+      "content": "protected volatile long modificationStamp = IResource.NULL_STAMP;",
+      "matching_line": 26,
+      "context": ""
+    },
+    "27": {
+      "content": "",
+      "matching_line": 27,
+      "context": ""
+    },
+    "28": {
+      "content": "/** Unique node identifier */",
+      "matching_line": 28,
+      "context": ""
+    },
+    "29": {
+      "content": "// thread safety: (Concurrency004)",
+      "matching_line": 29,
+      "context": ""
+    },
+    "30": {
+      "content": "protected volatile long nodeId = 0;",
+      "matching_line": 30,
+      "context": ""
+    },
+    "31": {
+      "content": "",
+      "matching_line": 31,
+      "context": ""
+    },
+    "32": {
+      "content": "/** Local sync info */",
+      "matching_line": 32,
+      "context": ""
+    },
+    "33": {
+      "content": "// thread safety: (Concurrency004)",
+      "matching_line": 33,
+      "context": ""
+    },
+    "34": {
+      "content": "protected volatile long localInfo = I_NULL_SYNC_INFO;",
+      "matching_line": 34,
+      "context": ""
+    },
+    "35": {
+      "content": "",
+      "matching_line": 35,
+      "context": ""
+    },
+    "36": {
+      "content": "/** The generation count for sync info changes. */",
+      "matching_line": 36,
+      "context": ""
+    },
+    "37": {
+      "content": "protected int syncInfoGenerationCount = 0;",
+      "matching_line": 37,
+      "context": ""
+    },
+    "38": {
+      "content": "",
+      "matching_line": 38,
+      "context": ""
+    },
+    "39": {
+      "content": "/** The table of sync infos */",
+      "matching_line": 39,
+      "context": ""
+    },
+    "40": {
+      "content": "protected HashMap syncInfo = null;",
+      "matching_line": 40,
+      "context": ""
+    },
+    "41": {
+      "content": "",
+      "matching_line": 41,
+      "context": ""
+    },
+    "42": {
+      "content": "/** The properties which are maintained for the lifecycle of the workspace */",
+      "matching_line": 42,
+      "context": ""
+    },
+    "43": {
+      "content": "protected HashMap sessionProperties = null;",
+      "matching_line": 43,
+      "context": ""
+    },
+    "44": {
+      "content": "",
+      "matching_line": 44,
+      "context": ""
+    },
+    "45": {
+      "content": "/** The generation count for marker changes. */",
+      "matching_line": 45,
+      "context": ""
+    },
+    "46": {
+      "content": "protected int markerGenerationCount = 0;",
+      "matching_line": 46,
+      "context": ""
+    },
+    "47": {
+      "content": "",
+      "matching_line": 47,
+      "context": ""
+    },
+    "48": {
+      "content": "/** The collection of markers for this resource. */",
+      "matching_line": 48,
+      "context": ""
+    },
+    "49": {
+      "content": "protected MarkerSet markers = null;",
+      "matching_line": 49,
+      "context": ""
+    },
+    "50": {
+      "content": "/**",
+      "matching_line": 50,
+      "context": ""
+    },
+    "51": {
+      "content": "* Clears all of the bits indicated by the mask.",
+      "matching_line": 51,
+      "context": ""
+    },
+    "52": {
+      "content": "*/",
+      "matching_line": 52,
+      "context": ""
+    },
+    "53": {
+      "content": "public void clear(int mask) {",
+      "matching_line": 53,
+      "context": ""
+    },
+    "54": {
+      "content": "flags &= ~mask;",
+      "matching_line": 54,
+      "context": ""
+    },
+    "55": {
+      "content": "}",
+      "matching_line": 55,
+      "context": ""
+    },
+    "56": {
+      "content": "public synchronized void clearSessionProperties() {",
+      "matching_line": 56,
+      "context": ""
+    },
+    "57": {
+      "content": "sessionProperties = null;",
+      "matching_line": 57,
+      "context": ""
+    },
+    "58": {
+      "content": "}",
+      "matching_line": 58,
+      "context": ""
+    },
+    "59": {
+      "content": "public Object clone() {",
+      "matching_line": 59,
+      "context": ""
+    },
+    "60": {
+      "content": "try {",
+      "matching_line": 60,
+      "context": ""
+    },
+    "61": {
+      "content": "return super.clone();",
+      "matching_line": 61,
+      "context": ""
+    },
+    "62": {
+      "content": "} catch (CloneNotSupportedException e) {",
+      "matching_line": 62,
+      "context": ""
+    },
+    "63": {
+      "content": "return null; // never gets here.",
+      "matching_line": 63,
+      "context": ""
+    },
+    "64": {
+      "content": "}",
+      "matching_line": 64,
+      "context": ""
+    },
+    "65": {
+      "content": "}",
+      "matching_line": 65,
+      "context": ""
+    },
+    "66": {
+      "content": "/**",
+      "matching_line": 66,
+      "context": ""
+    },
+    "67": {
+      "content": "* Returns the integer value stored in the indicated part of this info's flags.",
+      "matching_line": 67,
+      "context": ""
+    },
+    "68": {
+      "content": "*/",
+      "matching_line": 68,
+      "context": ""
+    },
+    "69": {
+      "content": "protected static int getBits(int flags, int mask, int start) {",
+      "matching_line": 69,
+      "context": ""
+    },
+    "70": {
+      "content": "return (flags & mask) >> start;",
+      "matching_line": 70,
+      "context": ""
+    },
+    "71": {
+      "content": "}",
+      "matching_line": 71,
+      "context": ""
+    },
+    "72": {
+      "content": "public int getContentId() {",
+      "matching_line": 72,
+      "context": ""
+    },
+    "73": {
+      "content": "return contentId;",
+      "matching_line": 73,
+      "context": ""
+    },
+    "74": {
+      "content": "}",
+      "matching_line": 74,
+      "context": ""
+    },
+    "75": {
+      "content": "/**",
+      "matching_line": 75,
+      "context": ""
+    },
+    "76": {
+      "content": "* Returns the set of flags for this info.",
+      "matching_line": 76,
+      "context": ""
+    },
+    "77": {
+      "content": "*/",
+      "matching_line": 77,
+      "context": ""
+    },
+    "78": {
+      "content": "public int getFlags() {",
+      "matching_line": 78,
+      "context": ""
+    },
+    "79": {
+      "content": "return flags;",
+      "matching_line": 79,
+      "context": ""
+    },
+    "80": {
+      "content": "}",
+      "matching_line": 80,
+      "context": ""
+    },
+    "81": {
+      "content": "/**",
+      "matching_line": 81,
+      "context": ""
+    },
+    "82": {
+      "content": "* Gets the local-relative sync information.",
+      "matching_line": 82,
+      "context": ""
+    },
+    "83": {
+      "content": "*/",
+      "matching_line": 83,
+      "context": ""
+    },
+    "84": {
+      "content": "public long getLocalSyncInfo() {",
+      "matching_line": 84,
+      "context": ""
+    },
+    "85": {
+      "content": "return localInfo;",
+      "matching_line": 85,
+      "context": ""
+    },
+    "86": {
+      "content": "}",
+      "matching_line": 86,
+      "context": ""
+    },
+    "87": {
+      "content": "/**",
+      "matching_line": 87,
+      "context": ""
+    },
+    "88": {
+      "content": "* Returns the marker generation count.",
+      "matching_line": 88,
+      "context": ""
+    },
+    "89": {
+      "content": "* The count is incremented whenever markers on the resource change.",
+      "matching_line": 89,
+      "context": ""
+    },
+    "90": {
+      "content": "*/",
+      "matching_line": 90,
+      "context": ""
+    },
+    "91": {
+      "content": "public int getMarkerGenerationCount() {",
+      "matching_line": 91,
+      "context": ""
+    },
+    "92": {
+      "content": "return markerGenerationCount;",
+      "matching_line": 92,
+      "context": ""
+    },
+    "93": {
+      "content": "}",
+      "matching_line": 93,
+      "context": ""
+    },
+    "94": {
+      "content": "/**",
+      "matching_line": 94,
+      "context": ""
+    },
+    "95": {
+      "content": "* Returns the collection of makers on this resource.",
+      "matching_line": 95,
+      "context": ""
+    },
+    "96": {
+      "content": "* <code>null</code> is returned if there are none.",
+      "matching_line": 96,
+      "context": ""
+    },
+    "97": {
+      "content": "*/",
+      "matching_line": 97,
+      "context": ""
+    },
+    "98": {
+      "content": "public MarkerSet getMarkers() {",
+      "matching_line": 98,
+      "context": ""
+    },
+    "99": {
+      "content": "return markers;",
+      "matching_line": 99,
+      "context": ""
+    },
+    "100": {
+      "content": "}",
+      "matching_line": 100,
+      "context": ""
+    },
+    "101": {
+      "content": "public long getModificationStamp() {",
+      "matching_line": 101,
+      "context": ""
+    },
+    "102": {
+      "content": "return modificationStamp;",
+      "matching_line": 102,
+      "context": ""
+    },
+    "103": {
+      "content": "}",
+      "matching_line": 103,
+      "context": ""
+    },
+    "104": {
+      "content": "public long getNodeId() {",
+      "matching_line": 104,
+      "context": ""
+    },
+    "105": {
+      "content": "return nodeId;",
+      "matching_line": 105,
+      "context": ""
+    },
+    "106": {
+      "content": "}",
+      "matching_line": 106,
+      "context": ""
+    },
+    "107": {
+      "content": "/**",
+      "matching_line": 107,
+      "context": ""
+    },
+    "108": {
+      "content": "* Returns the property store associated with this info.  The return value may be null.",
+      "matching_line": 108,
+      "context": ""
+    },
+    "109": {
+      "content": "*/",
+      "matching_line": 109,
+      "context": ""
+    },
+    "110": {
+      "content": "public PropertyStore getPropertyStore() {",
+      "matching_line": 110,
+      "context": ""
+    },
+    "111": {
+      "content": "return null;",
+      "matching_line": 111,
+      "context": ""
+    },
+    "112": {
+      "content": "}",
+      "matching_line": 112,
+      "context": ""
+    },
+    "113": {
+      "content": "/**",
+      "matching_line": 113,
+      "context": ""
+    },
+    "114": {
+      "content": "* Returns the value of the identified session property",
+      "matching_line": 114,
+      "context": ""
+    },
+    "115": {
+      "content": "*/",
+      "matching_line": 115,
+      "context": ""
+    },
+    "116": {
+      "content": "public Object getSessionProperty(QualifiedName name) {",
+      "matching_line": 116,
+      "context": ""
+    },
+    "117": {
+      "content": "// thread safety: (Concurrency001)",
+      "matching_line": 117,
+      "context": ""
+    },
+    "118": {
+      "content": "HashMap temp = sessionProperties;",
+      "matching_line": 118,
+      "context": ""
+    },
+    "119": {
+      "content": "if (temp == null)",
+      "matching_line": 119,
+      "context": ""
+    },
+    "120": {
+      "content": "return null;",
+      "matching_line": 120,
+      "context": ""
+    },
+    "121": {
+      "content": "return temp.get(name);",
+      "matching_line": 121,
+      "context": ""
+    },
+    "122": {
+      "content": "}",
+      "matching_line": 122,
+      "context": ""
+    },
+    "123": {
+      "content": "public byte[] getSyncInfo(QualifiedName id, boolean makeCopy) {",
+      "matching_line": 123,
+      "context": ""
+    },
+    "124": {
+      "content": "// thread safety: (Concurrency001)",
+      "matching_line": 124,
+      "context": ""
+    },
+    "125": {
+      "content": "HashMap temp = syncInfo;",
+      "matching_line": 125,
+      "context": ""
+    },
+    "126": {
+      "content": "if (temp == null)",
+      "matching_line": 126,
+      "context": ""
+    },
+    "127": {
+      "content": "return null;",
+      "matching_line": 127,
+      "context": ""
+    },
+    "128": {
+      "content": "byte[] b = (byte[]) temp.get(id);",
+      "matching_line": 128,
+      "context": ""
+    },
+    "129": {
+      "content": "return b == null ? null : (makeCopy ? (byte[]) b.clone() : b);",
+      "matching_line": 129,
+      "context": ""
+    },
+    "130": {
+      "content": "}",
+      "matching_line": 130,
+      "context": ""
+    },
+    "131": {
+      "content": "public HashMap getSyncInfo(boolean makeCopy) {",
+      "matching_line": 131,
+      "context": ""
+    },
+    "132": {
+      "content": "if (syncInfo == null)",
+      "matching_line": 132,
+      "context": ""
+    },
+    "133": {
+      "content": "return null;",
+      "matching_line": 133,
+      "context": ""
+    },
+    "134": {
+      "content": "return makeCopy ? (HashMap) syncInfo.clone() : syncInfo;",
+      "matching_line": 134,
+      "context": ""
+    },
+    "135": {
+      "content": "}",
+      "matching_line": 135,
+      "context": ""
+    },
+    "136": {
+      "content": "/**",
+      "matching_line": 136,
+      "context": ""
+    },
+    "137": {
+      "content": "* Returns the sync information generation count.",
+      "matching_line": 137,
+      "context": ""
+    },
+    "138": {
+      "content": "* The count is incremented whenever sync info on the resource changes.",
+      "matching_line": 138,
+      "context": ""
+    },
+    "139": {
+      "content": "*/",
+      "matching_line": 139,
+      "context": ""
+    },
+    "140": {
+      "content": "public int getSyncInfoGenerationCount() {",
+      "matching_line": 140,
+      "context": ""
+    },
+    "141": {
+      "content": "return syncInfoGenerationCount;",
+      "matching_line": 141,
+      "context": ""
+    },
+    "142": {
+      "content": "}",
+      "matching_line": 142,
+      "context": ""
+    },
+    "143": {
+      "content": "/**",
+      "matching_line": 143,
+      "context": ""
+    },
+    "144": {
+      "content": "* Returns the type setting for this info.  Valid values are",
+      "matching_line": 144,
+      "context": ""
+    },
+    "145": {
+      "content": "* FILE, FOLDER, PROJECT,",
+      "matching_line": 145,
+      "context": ""
+    },
+    "146": {
+      "content": "*/",
+      "matching_line": 146,
+      "context": ""
+    },
+    "147": {
+      "content": "public int getType() {",
+      "matching_line": 147,
+      "context": ""
+    },
+    "148": {
+      "content": "return getType(flags);",
+      "matching_line": 148,
+      "context": ""
+    },
+    "149": {
+      "content": "}",
+      "matching_line": 149,
+      "context": ""
+    },
+    "150": {
+      "content": "/**",
+      "matching_line": 150,
+      "context": ""
+    },
+    "151": {
+      "content": "* Returns the type setting for this info.  Valid values are",
+      "matching_line": 151,
+      "context": ""
+    },
+    "152": {
+      "content": "* FILE, FOLDER, PROJECT,",
+      "matching_line": 152,
+      "context": ""
+    },
+    "153": {
+      "content": "*/",
+      "matching_line": 153,
+      "context": ""
+    },
+    "154": {
+      "content": "public static int getType(int flags) {",
+      "matching_line": 154,
+      "context": ""
+    },
+    "155": {
+      "content": "return getBits(flags, M_TYPE, M_TYPE_START);",
+      "matching_line": 155,
+      "context": ""
+    },
+    "156": {
+      "content": "}",
+      "matching_line": 156,
+      "context": ""
+    },
+    "157": {
+      "content": "/**",
+      "matching_line": 157,
+      "context": ""
+    },
+    "158": {
+      "content": "* Mark this resource info as having changed content",
+      "matching_line": 158,
+      "context": ""
+    },
+    "159": {
+      "content": "*/",
+      "matching_line": 159,
+      "context": ""
+    },
+    "160": {
+      "content": "public void incrementContentId() {",
+      "matching_line": 160,
+      "context": ""
+    },
+    "161": {
+      "content": "contentId += 1;",
+      "matching_line": 161,
+      "context": ""
+    },
+    "162": {
+      "content": "}",
+      "matching_line": 162,
+      "context": ""
+    },
+    "163": {
+      "content": "/**",
+      "matching_line": 163,
+      "context": ""
+    },
+    "164": {
+      "content": "* Increments the marker generation count.",
+      "matching_line": 164,
+      "context": ""
+    },
+    "165": {
+      "content": "* The count is incremented whenever markers on the resource change.",
+      "matching_line": 165,
+      "context": ""
+    },
+    "166": {
+      "content": "*/",
+      "matching_line": 166,
+      "context": ""
+    },
+    "167": {
+      "content": "public void incrementMarkerGenerationCount() {",
+      "matching_line": 167,
+      "context": ""
+    },
+    "168": {
+      "content": "++markerGenerationCount;",
+      "matching_line": 168,
+      "context": ""
+    },
+    "169": {
+      "content": "}",
+      "matching_line": 169,
+      "context": ""
+    },
+    "170": {
+      "content": "/**",
+      "matching_line": 170,
+      "context": ""
+    },
+    "171": {
+      "content": "* Increments the sync information generation count.",
+      "matching_line": 171,
+      "context": ""
+    },
+    "172": {
+      "content": "* The count is incremented whenever sync info on the resource changes.",
+      "matching_line": 172,
+      "context": ""
+    },
+    "173": {
+      "content": "*/",
+      "matching_line": 173,
+      "context": ""
+    },
+    "174": {
+      "content": "public void incrementSyncInfoGenerationCount() {",
+      "matching_line": 174,
+      "context": ""
+    },
+    "175": {
+      "content": "++syncInfoGenerationCount;",
+      "matching_line": 175,
+      "context": ""
+    },
+    "176": {
+      "content": "}",
+      "matching_line": 176,
+      "context": ""
+    },
+    "177": {
+      "content": "/**",
+      "matching_line": 177,
+      "context": ""
+    },
+    "178": {
+      "content": "* Returns true if all of the bits indicated by the mask are set.",
+      "matching_line": 178,
+      "context": ""
+    },
+    "179": {
+      "content": "*/",
+      "matching_line": 179,
+      "context": ""
+    },
+    "180": {
+      "content": "public boolean isSet(int mask) {",
+      "matching_line": 180,
+      "context": ""
+    },
+    "181": {
+      "content": "return isSet(flags, mask);",
+      "matching_line": 181,
+      "context": ""
+    },
+    "182": {
+      "content": "}",
+      "matching_line": 182,
+      "context": ""
+    },
+    "183": {
+      "content": "/**",
+      "matching_line": 183,
+      "context": ""
+    },
+    "184": {
+      "content": "* Returns true if all of the bits indicated by the mask are set.",
+      "matching_line": 184,
+      "context": ""
+    },
+    "185": {
+      "content": "*/",
+      "matching_line": 185,
+      "context": ""
+    },
+    "186": {
+      "content": "public static boolean isSet(int flags, int mask) {",
+      "matching_line": 186,
+      "context": ""
+    },
+    "187": {
+      "content": "return (flags & mask) != 0;",
+      "matching_line": 187,
+      "context": ""
+    },
+    "188": {
+      "content": "}",
+      "matching_line": 188,
+      "context": ""
+    },
+    "189": {
+      "content": "public void readFrom(int flags, DataInput input) throws IOException {",
+      "matching_line": 189,
+      "context": ""
+    },
+    "190": {
+      "content": "// The flags for this info are read by the visitor (flattener).",
+      "matching_line": 190,
+      "context": ""
+    },
+    "191": {
+      "content": "// See Workspace.readElement().  This allows the reader to look ahead",
+      "matching_line": 191,
+      "context": ""
+    },
+    "192": {
+      "content": "// and see what type of info is being loaded.",
+      "matching_line": 192,
+      "context": ""
+    },
+    "193": {
+      "content": "this.flags = flags;",
+      "matching_line": 193,
+      "context": ""
+    },
+    "194": {
+      "content": "localInfo = input.readLong();",
+      "matching_line": 194,
+      "context": ""
+    },
+    "195": {
+      "content": "nodeId = input.readLong();",
+      "matching_line": 195,
+      "context": ""
+    },
+    "196": {
+      "content": "contentId = input.readInt();",
+      "matching_line": 196,
+      "context": ""
+    },
+    "197": {
+      "content": "modificationStamp = input.readLong();",
+      "matching_line": 197,
+      "context": ""
+    },
+    "198": {
+      "content": "}",
+      "matching_line": 198,
+      "context": ""
+    },
+    "199": {
+      "content": "/**",
+      "matching_line": 199,
+      "context": ""
+    },
+    "200": {
+      "content": "* Sets all of the bits indicated by the mask.",
+      "matching_line": 200,
+      "context": ""
+    },
+    "201": {
+      "content": "*/",
+      "matching_line": 201,
+      "context": ""
+    },
+    "202": {
+      "content": "public void set(int mask) {",
+      "matching_line": 202,
+      "context": ""
+    },
+    "203": {
+      "content": "flags |= mask;",
+      "matching_line": 203,
+      "context": ""
+    },
+    "204": {
+      "content": "}",
+      "matching_line": 204,
+      "context": ""
+    },
+    "205": {
+      "content": "/**",
+      "matching_line": 205,
+      "context": ""
+    },
+    "206": {
+      "content": "* Sets the value of the indicated bits to be the given value.",
+      "matching_line": 206,
+      "context": ""
+    },
+    "207": {
+      "content": "*/",
+      "matching_line": 207,
+      "context": ""
+    },
+    "208": {
+      "content": "protected void setBits(int mask, int start, int value) {",
+      "matching_line": 208,
+      "context": ""
+    },
+    "209": {
+      "content": "int baseMask = mask >> start;",
+      "matching_line": 209,
+      "context": ""
+    },
+    "210": {
+      "content": "int newValue = (value & baseMask) << start;",
+      "matching_line": 210,
+      "context": ""
+    },
+    "211": {
+      "content": "// thread safety: (guarantee atomicity)",
+      "matching_line": 211,
+      "context": ""
+    },
+    "212": {
+      "content": "int temp = flags;",
+      "matching_line": 212,
+      "context": ""
+    },
+    "213": {
+      "content": "temp &= ~mask;",
+      "matching_line": 213,
+      "context": ""
+    },
+    "214": {
+      "content": "temp |= newValue;",
+      "matching_line": 214,
+      "context": ""
+    },
+    "215": {
+      "content": "flags = temp;",
+      "matching_line": 215,
+      "context": ""
+    },
+    "216": {
+      "content": "}",
+      "matching_line": 216,
+      "context": ""
+    },
+    "217": {
+      "content": "/**",
+      "matching_line": 217,
+      "context": ""
+    },
+    "218": {
+      "content": "* Sets the flags for this info.",
+      "matching_line": 218,
+      "context": ""
+    },
+    "219": {
+      "content": "*/",
+      "matching_line": 219,
+      "context": ""
+    },
+    "220": {
+      "content": "protected void setFlags(int value) {",
+      "matching_line": 220,
+      "context": ""
+    },
+    "221": {
+      "content": "flags = value;",
+      "matching_line": 221,
+      "context": ""
+    },
+    "222": {
+      "content": "}",
+      "matching_line": 222,
+      "context": ""
+    },
+    "223": {
+      "content": "/**",
+      "matching_line": 223,
+      "context": ""
+    },
+    "224": {
+      "content": "* Sets the local-relative sync information.",
+      "matching_line": 224,
+      "context": ""
+    },
+    "225": {
+      "content": "*/",
+      "matching_line": 225,
+      "context": ""
+    },
+    "226": {
+      "content": "public void setLocalSyncInfo(long info) {",
+      "matching_line": 226,
+      "context": ""
+    },
+    "227": {
+      "content": "localInfo = info;",
+      "matching_line": 227,
+      "context": ""
+    },
+    "228": {
+      "content": "}",
+      "matching_line": 228,
+      "context": ""
+    },
+    "229": {
+      "content": "/**",
+      "matching_line": 229,
+      "context": ""
+    },
+    "230": {
+      "content": "* Sets the collection of makers for this resource.",
+      "matching_line": 230,
+      "context": ""
+    },
+    "231": {
+      "content": "* <code>null</code> is passed in if there are no markers.",
+      "matching_line": 231,
+      "context": ""
+    },
+    "232": {
+      "content": "*/",
+      "matching_line": 232,
+      "context": ""
+    },
+    "233": {
+      "content": "public void setMarkers(MarkerSet value) {",
+      "matching_line": 233,
+      "context": ""
+    },
+    "234": {
+      "content": "markers = value;",
+      "matching_line": 234,
+      "context": ""
+    },
+    "235": {
+      "content": "}",
+      "matching_line": 235,
+      "context": ""
+    },
+    "236": {
+      "content": "/**",
+      "matching_line": 236,
+      "context": ""
+    },
+    "237": {
+      "content": "*",
+      "matching_line": 237,
+      "context": ""
+    },
+    "238": {
+      "content": "*/",
+      "matching_line": 238,
+      "context": ""
+    },
+    "239": {
+      "content": "public void setModificationStamp(long stamp) {",
+      "matching_line": 239,
+      "context": ""
+    },
+    "240": {
+      "content": "modificationStamp = stamp;",
+      "matching_line": 240,
+      "context": ""
+    },
+    "241": {
+      "content": "}",
+      "matching_line": 241,
+      "context": ""
+    },
+    "242": {
+      "content": "/**",
+      "matching_line": 242,
+      "context": ""
+    },
+    "243": {
+      "content": "*",
+      "matching_line": 243,
+      "context": ""
+    },
+    "244": {
+      "content": "*/",
+      "matching_line": 244,
+      "context": ""
+    },
+    "245": {
+      "content": "public void setNodeId(long id) {",
+      "matching_line": 245,
+      "context": ""
+    },
+    "246": {
+      "content": "nodeId = id;",
+      "matching_line": 246,
+      "context": ""
+    },
+    "247": {
+      "content": "}",
+      "matching_line": 247,
+      "context": ""
+    },
+    "248": {
+      "content": "/**",
+      "matching_line": 248,
+      "context": ""
+    },
+    "249": {
+      "content": "* Sets the property store associated with this info.  The value may be null.",
+      "matching_line": 249,
+      "context": ""
+    },
+    "250": {
+      "content": "*/",
+      "matching_line": 250,
+      "context": ""
+    },
+    "251": {
+      "content": "public void setPropertyStore(PropertyStore value) {",
+      "matching_line": 251,
+      "context": ""
+    },
+    "252": {
+      "content": "// needs to be implemented on subclasses",
+      "matching_line": 252,
+      "context": ""
+    },
+    "253": {
+      "content": "}",
+      "matching_line": 253,
+      "context": ""
+    },
+    "254": {
+      "content": "/**",
+      "matching_line": 254,
+      "context": ""
+    },
+    "255": {
+      "content": "* Sets the identified session property to the given value.  If",
+      "matching_line": 255,
+      "context": ""
+    },
+    "256": {
+      "content": "* the value is null, the property is removed.",
+      "matching_line": 256,
+      "context": ""
+    },
+    "257": {
+      "content": "*/",
+      "matching_line": 257,
+      "context": ""
+    },
+    "258": {
+      "content": "public synchronized void setSessionProperty(QualifiedName name, Object value) {",
+      "matching_line": 258,
+      "context": ""
+    },
+    "259": {
+      "content": "// thread safety: (Concurrency001)",
+      "matching_line": 259,
+      "context": ""
+    },
+    "260": {
+      "content": "if (value == null) {",
+      "matching_line": 260,
+      "context": ""
+    },
+    "261": {
+      "content": "if (sessionProperties == null)",
+      "matching_line": 261,
+      "context": ""
+    },
+    "262": {
+      "content": "return;",
+      "matching_line": 262,
+      "context": ""
+    },
+    "263": {
+      "content": "HashMap temp = (HashMap) sessionProperties.clone();",
+      "matching_line": 263,
+      "context": ""
+    },
+    "264": {
+      "content": "temp.remove(name);",
+      "matching_line": 264,
+      "context": ""
+    },
+    "265": {
+      "content": "if (temp.isEmpty())",
+      "matching_line": 265,
+      "context": ""
+    },
+    "266": {
+      "content": "sessionProperties = null;",
+      "matching_line": 266,
+      "context": ""
+    },
+    "267": {
+      "content": "else",
+      "matching_line": 267,
+      "context": ""
+    },
+    "268": {
+      "content": "sessionProperties = temp;",
+      "matching_line": 268,
+      "context": ""
+    },
+    "269": {
+      "content": "} else {",
+      "matching_line": 269,
+      "context": ""
+    },
+    "270": {
+      "content": "HashMap temp = sessionProperties;",
+      "matching_line": 270,
+      "context": ""
+    },
+    "271": {
+      "content": "if (temp == null)",
+      "matching_line": 271,
+      "context": ""
+    },
+    "272": {
+      "content": "temp = new HashMap(5);",
+      "matching_line": 272,
+      "context": ""
+    },
+    "273": {
+      "content": "else",
+      "matching_line": 273,
+      "context": ""
+    },
+    "274": {
+      "content": "temp = (HashMap) sessionProperties.clone();",
+      "matching_line": 274,
+      "context": ""
+    },
+    "275": {
+      "content": "temp.put(name, value);",
+      "matching_line": 275,
+      "context": ""
+    },
+    "276": {
+      "content": "sessionProperties = temp;",
+      "matching_line": 276,
+      "context": ""
+    },
+    "277": {
+      "content": "}",
+      "matching_line": 277,
+      "context": ""
+    },
+    "278": {
+      "content": "}",
+      "matching_line": 278,
+      "context": ""
+    },
+    "279": {
+      "content": "protected void setSyncInfo(HashMap syncInfo) {",
+      "matching_line": 279,
+      "context": ""
+    },
+    "280": {
+      "content": "this.syncInfo = syncInfo;",
+      "matching_line": 280,
+      "context": ""
+    },
+    "281": {
+      "content": "}",
+      "matching_line": 281,
+      "context": ""
+    },
+    "282": {
+      "content": "public synchronized void setSyncInfo(QualifiedName id, byte[] value) {",
+      "matching_line": 282,
+      "context": ""
+    },
+    "283": {
+      "content": "// thread safety: (Concurrency001)",
+      "matching_line": 283,
+      "context": ""
+    },
+    "284": {
+      "content": "if (value == null) {",
+      "matching_line": 284,
+      "context": ""
+    },
+    "285": {
+      "content": "if (syncInfo == null)",
+      "matching_line": 286,
+      "context": ""
+    },
+    "286": {
+      "content": "return;",
+      "matching_line": 287,
+      "context": ""
+    },
+    "287": {
+      "content": "HashMap temp = (HashMap) syncInfo.clone();",
+      "matching_line": -1,
+      "context": "if (syncInfo == null) return; temp.remove(id); if (temp.isEmpty())"
+    },
+    "288": {
+      "content": "temp.remove(id);",
+      "matching_line": -1,
+      "context": "return; HashMap temp = (HashMap) syncInfo.clone(); if (temp.isEmpty()) syncInfo = null;"
+    },
+    "289": {
+      "content": "if (temp.isEmpty())",
+      "matching_line": -1,
+      "context": "HashMap temp = (HashMap) syncInfo.clone(); temp.remove(id); syncInfo = null; else"
+    },
+    "290": {
+      "content": "syncInfo = null;",
+      "matching_line": 290,
+      "context": ""
+    },
+    "291": {
+      "content": "else",
+      "matching_line": -1,
+      "context": "if (temp.isEmpty()) syncInfo = null; syncInfo = temp; } else {"
+    },
+    "292": {
+      "content": "syncInfo = temp;",
+      "matching_line": -1,
+      "context": "syncInfo = null; else } else { HashMap temp = syncInfo;"
+    },
+    "293": {
+      "content": "} else {",
+      "matching_line": 291,
+      "context": ""
+    },
+    "294": {
+      "content": "HashMap temp = syncInfo;",
+      "matching_line": -1,
+      "context": "syncInfo = temp; } else { if (temp == null) temp = new HashMap(5);"
+    },
+    "295": {
+      "content": "if (temp == null)",
+      "matching_line": -1,
+      "context": "} else { HashMap temp = syncInfo; temp = new HashMap(5); else"
+    },
+    "296": {
+      "content": "temp = new HashMap(5);",
+      "matching_line": -1,
+      "context": "HashMap temp = syncInfo; if (temp == null) else temp = (HashMap) syncInfo.clone();"
+    },
+    "297": {
+      "content": "else",
+      "matching_line": -1,
+      "context": "if (temp == null) temp = new HashMap(5); temp = (HashMap) syncInfo.clone(); temp.put(id, value.clone());"
+    },
+    "298": {
+      "content": "temp = (HashMap) syncInfo.clone();",
+      "matching_line": -1,
+      "context": "temp = new HashMap(5); else temp.put(id, value.clone()); syncInfo = temp;"
+    },
+    "299": {
+      "content": "temp.put(id, value.clone());",
+      "matching_line": -1,
+      "context": "else temp = (HashMap) syncInfo.clone(); syncInfo = temp; }"
+    },
+    "300": {
+      "content": "syncInfo = temp;",
+      "matching_line": -1,
+      "context": "temp = (HashMap) syncInfo.clone(); temp.put(id, value.clone()); } }"
+    },
+    "301": {
+      "content": "}",
+      "matching_line": 296,
+      "context": ""
+    },
+    "302": {
+      "content": "}",
+      "matching_line": 297,
+      "context": ""
+    },
+    "303": {
+      "content": "/**",
+      "matching_line": 298,
+      "context": ""
+    },
+    "304": {
+      "content": "* Sets the type for this info to the given value.  Valid values are",
+      "matching_line": 299,
+      "context": ""
+    },
+    "305": {
+      "content": "* FILE, FOLDER, PROJECT",
+      "matching_line": 300,
+      "context": ""
+    },
+    "306": {
+      "content": "*/",
+      "matching_line": 301,
+      "context": ""
+    },
+    "307": {
+      "content": "public void setType(int value) {",
+      "matching_line": 302,
+      "context": ""
+    },
+    "308": {
+      "content": "setBits(M_TYPE, M_TYPE_START, value);",
+      "matching_line": 303,
+      "context": ""
+    },
+    "309": {
+      "content": "}",
+      "matching_line": 304,
+      "context": ""
+    },
+    "310": {
+      "content": "public void writeTo(DataOutput output) throws IOException {",
+      "matching_line": 305,
+      "context": ""
+    },
+    "311": {
+      "content": "// The flags for this info are written by the visitor (flattener).",
+      "matching_line": 306,
+      "context": ""
+    },
+    "312": {
+      "content": "// See Workspace.writeElement().  This allows the reader to look ahead",
+      "matching_line": 307,
+      "context": ""
+    },
+    "313": {
+      "content": "// and see what type of info is being loaded.",
+      "matching_line": 308,
+      "context": ""
+    },
+    "314": {
+      "content": "output.writeLong(localInfo);",
+      "matching_line": 309,
+      "context": ""
+    },
+    "315": {
+      "content": "output.writeLong(nodeId);",
+      "matching_line": 310,
+      "context": ""
+    },
+    "316": {
+      "content": "output.writeInt(contentId);",
+      "matching_line": 311,
+      "context": ""
+    },
+    "317": {
+      "content": "output.writeLong(modificationStamp);",
+      "matching_line": 312,
+      "context": ""
+    },
+    "318": {
+      "content": "}",
+      "matching_line": 313,
+      "context": ""
+    },
+    "319": {
+      "content": "}",
+      "matching_line": 314,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "package org.eclipse.core.internal.resources;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "/*",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* (c) Copyright IBM Corp. 2000, 2001.",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "* All Rights Reserved.",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "*/",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.core.resources.IResource;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "import org.eclipse.core.runtime.QualifiedName;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.core.internal.properties.PropertyStore;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "import org.eclipse.core.internal.utils.Assert;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "import org.eclipse.core.internal.watson.IElementTreeData;",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "import java.io.*;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "import java.util.*;",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "public class ResourceInfo implements IElementTreeData, ICoreConstants {",
+      "matching_line": 16,
+      "context": ""
+    },
+    "17": {
+      "content": "",
+      "matching_line": 17,
+      "context": ""
+    },
+    "18": {
+      "content": "/** Set of flags which reflect various states of the info (dirty, transient, ...). */",
+      "matching_line": 18,
+      "context": ""
+    },
+    "19": {
+      "content": "protected int flags = 0;",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "/** Unique content identifier */",
+      "matching_line": 21,
+      "context": ""
+    },
+    "22": {
+      "content": "protected int contentId = 0;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "23": {
+      "content": "",
+      "matching_line": 23,
+      "context": ""
+    },
+    "24": {
+      "content": "/** Unique modification stamp */",
+      "matching_line": 24,
+      "context": ""
+    },
+    "25": {
+      "content": "// thread safety: (Concurrency004)",
+      "matching_line": 25,
+      "context": ""
+    },
+    "26": {
+      "content": "protected volatile long modificationStamp = IResource.NULL_STAMP;",
+      "matching_line": 26,
+      "context": ""
+    },
+    "27": {
+      "content": "",
+      "matching_line": 27,
+      "context": ""
+    },
+    "28": {
+      "content": "/** Unique node identifier */",
+      "matching_line": 28,
+      "context": ""
+    },
+    "29": {
+      "content": "// thread safety: (Concurrency004)",
+      "matching_line": 29,
+      "context": ""
+    },
+    "30": {
+      "content": "protected volatile long nodeId = 0;",
+      "matching_line": 30,
+      "context": ""
+    },
+    "31": {
+      "content": "",
+      "matching_line": 31,
+      "context": ""
+    },
+    "32": {
+      "content": "/** Local sync info */",
+      "matching_line": 32,
+      "context": ""
+    },
+    "33": {
+      "content": "// thread safety: (Concurrency004)",
+      "matching_line": 33,
+      "context": ""
+    },
+    "34": {
+      "content": "protected volatile long localInfo = I_NULL_SYNC_INFO;",
+      "matching_line": 34,
+      "context": ""
+    },
+    "35": {
+      "content": "",
+      "matching_line": 35,
+      "context": ""
+    },
+    "36": {
+      "content": "/** The generation count for sync info changes. */",
+      "matching_line": 36,
+      "context": ""
+    },
+    "37": {
+      "content": "protected int syncInfoGenerationCount = 0;",
+      "matching_line": 37,
+      "context": ""
+    },
+    "38": {
+      "content": "",
+      "matching_line": 38,
+      "context": ""
+    },
+    "39": {
+      "content": "/** The table of sync infos */",
+      "matching_line": 39,
+      "context": ""
+    },
+    "40": {
+      "content": "protected HashMap syncInfo = null;",
+      "matching_line": 40,
+      "context": ""
+    },
+    "41": {
+      "content": "",
+      "matching_line": 41,
+      "context": ""
+    },
+    "42": {
+      "content": "/** The properties which are maintained for the lifecycle of the workspace */",
+      "matching_line": 42,
+      "context": ""
+    },
+    "43": {
+      "content": "protected HashMap sessionProperties = null;",
+      "matching_line": 43,
+      "context": ""
+    },
+    "44": {
+      "content": "",
+      "matching_line": 44,
+      "context": ""
+    },
+    "45": {
+      "content": "/** The generation count for marker changes. */",
+      "matching_line": 45,
+      "context": ""
+    },
+    "46": {
+      "content": "protected int markerGenerationCount = 0;",
+      "matching_line": 46,
+      "context": ""
+    },
+    "47": {
+      "content": "",
+      "matching_line": 47,
+      "context": ""
+    },
+    "48": {
+      "content": "/** The collection of markers for this resource. */",
+      "matching_line": 48,
+      "context": ""
+    },
+    "49": {
+      "content": "protected MarkerSet markers = null;",
+      "matching_line": 49,
+      "context": ""
+    },
+    "50": {
+      "content": "/**",
+      "matching_line": 50,
+      "context": ""
+    },
+    "51": {
+      "content": "* Clears all of the bits indicated by the mask.",
+      "matching_line": 51,
+      "context": ""
+    },
+    "52": {
+      "content": "*/",
+      "matching_line": 52,
+      "context": ""
+    },
+    "53": {
+      "content": "public void clear(int mask) {",
+      "matching_line": 53,
+      "context": ""
+    },
+    "54": {
+      "content": "flags &= ~mask;",
+      "matching_line": 54,
+      "context": ""
+    },
+    "55": {
+      "content": "}",
+      "matching_line": 55,
+      "context": ""
+    },
+    "56": {
+      "content": "public synchronized void clearSessionProperties() {",
+      "matching_line": 56,
+      "context": ""
+    },
+    "57": {
+      "content": "sessionProperties = null;",
+      "matching_line": 57,
+      "context": ""
+    },
+    "58": {
+      "content": "}",
+      "matching_line": 58,
+      "context": ""
+    },
+    "59": {
+      "content": "public Object clone() {",
+      "matching_line": 59,
+      "context": ""
+    },
+    "60": {
+      "content": "try {",
+      "matching_line": 60,
+      "context": ""
+    },
+    "61": {
+      "content": "return super.clone();",
+      "matching_line": 61,
+      "context": ""
+    },
+    "62": {
+      "content": "} catch (CloneNotSupportedException e) {",
+      "matching_line": 62,
+      "context": ""
+    },
+    "63": {
+      "content": "return null; // never gets here.",
+      "matching_line": 63,
+      "context": ""
+    },
+    "64": {
+      "content": "}",
+      "matching_line": 64,
+      "context": ""
+    },
+    "65": {
+      "content": "}",
+      "matching_line": 65,
+      "context": ""
+    },
+    "66": {
+      "content": "/**",
+      "matching_line": 66,
+      "context": ""
+    },
+    "67": {
+      "content": "* Returns the integer value stored in the indicated part of this info's flags.",
+      "matching_line": 67,
+      "context": ""
+    },
+    "68": {
+      "content": "*/",
+      "matching_line": 68,
+      "context": ""
+    },
+    "69": {
+      "content": "protected static int getBits(int flags, int mask, int start) {",
+      "matching_line": 69,
+      "context": ""
+    },
+    "70": {
+      "content": "return (flags & mask) >> start;",
+      "matching_line": 70,
+      "context": ""
+    },
+    "71": {
+      "content": "}",
+      "matching_line": 71,
+      "context": ""
+    },
+    "72": {
+      "content": "public int getContentId() {",
+      "matching_line": 72,
+      "context": ""
+    },
+    "73": {
+      "content": "return contentId;",
+      "matching_line": 73,
+      "context": ""
+    },
+    "74": {
+      "content": "}",
+      "matching_line": 74,
+      "context": ""
+    },
+    "75": {
+      "content": "/**",
+      "matching_line": 75,
+      "context": ""
+    },
+    "76": {
+      "content": "* Returns the set of flags for this info.",
+      "matching_line": 76,
+      "context": ""
+    },
+    "77": {
+      "content": "*/",
+      "matching_line": 77,
+      "context": ""
+    },
+    "78": {
+      "content": "public int getFlags() {",
+      "matching_line": 78,
+      "context": ""
+    },
+    "79": {
+      "content": "return flags;",
+      "matching_line": 79,
+      "context": ""
+    },
+    "80": {
+      "content": "}",
+      "matching_line": 80,
+      "context": ""
+    },
+    "81": {
+      "content": "/**",
+      "matching_line": 81,
+      "context": ""
+    },
+    "82": {
+      "content": "* Gets the local-relative sync information.",
+      "matching_line": 82,
+      "context": ""
+    },
+    "83": {
+      "content": "*/",
+      "matching_line": 83,
+      "context": ""
+    },
+    "84": {
+      "content": "public long getLocalSyncInfo() {",
+      "matching_line": 84,
+      "context": ""
+    },
+    "85": {
+      "content": "return localInfo;",
+      "matching_line": 85,
+      "context": ""
+    },
+    "86": {
+      "content": "}",
+      "matching_line": 86,
+      "context": ""
+    },
+    "87": {
+      "content": "/**",
+      "matching_line": 87,
+      "context": ""
+    },
+    "88": {
+      "content": "* Returns the marker generation count.",
+      "matching_line": 88,
+      "context": ""
+    },
+    "89": {
+      "content": "* The count is incremented whenever markers on the resource change.",
+      "matching_line": 89,
+      "context": ""
+    },
+    "90": {
+      "content": "*/",
+      "matching_line": 90,
+      "context": ""
+    },
+    "91": {
+      "content": "public int getMarkerGenerationCount() {",
+      "matching_line": 91,
+      "context": ""
+    },
+    "92": {
+      "content": "return markerGenerationCount;",
+      "matching_line": 92,
+      "context": ""
+    },
+    "93": {
+      "content": "}",
+      "matching_line": 93,
+      "context": ""
+    },
+    "94": {
+      "content": "/**",
+      "matching_line": 94,
+      "context": ""
+    },
+    "95": {
+      "content": "* Returns the collection of makers on this resource.",
+      "matching_line": 95,
+      "context": ""
+    },
+    "96": {
+      "content": "* <code>null</code> is returned if there are none.",
+      "matching_line": 96,
+      "context": ""
+    },
+    "97": {
+      "content": "*/",
+      "matching_line": 97,
+      "context": ""
+    },
+    "98": {
+      "content": "public MarkerSet getMarkers() {",
+      "matching_line": 98,
+      "context": ""
+    },
+    "99": {
+      "content": "return markers;",
+      "matching_line": 99,
+      "context": ""
+    },
+    "100": {
+      "content": "}",
+      "matching_line": 100,
+      "context": ""
+    },
+    "101": {
+      "content": "public long getModificationStamp() {",
+      "matching_line": 101,
+      "context": ""
+    },
+    "102": {
+      "content": "return modificationStamp;",
+      "matching_line": 102,
+      "context": ""
+    },
+    "103": {
+      "content": "}",
+      "matching_line": 103,
+      "context": ""
+    },
+    "104": {
+      "content": "public long getNodeId() {",
+      "matching_line": 104,
+      "context": ""
+    },
+    "105": {
+      "content": "return nodeId;",
+      "matching_line": 105,
+      "context": ""
+    },
+    "106": {
+      "content": "}",
+      "matching_line": 106,
+      "context": ""
+    },
+    "107": {
+      "content": "/**",
+      "matching_line": 107,
+      "context": ""
+    },
+    "108": {
+      "content": "* Returns the property store associated with this info.  The return value may be null.",
+      "matching_line": 108,
+      "context": ""
+    },
+    "109": {
+      "content": "*/",
+      "matching_line": 109,
+      "context": ""
+    },
+    "110": {
+      "content": "public PropertyStore getPropertyStore() {",
+      "matching_line": 110,
+      "context": ""
+    },
+    "111": {
+      "content": "return null;",
+      "matching_line": 111,
+      "context": ""
+    },
+    "112": {
+      "content": "}",
+      "matching_line": 112,
+      "context": ""
+    },
+    "113": {
+      "content": "/**",
+      "matching_line": 113,
+      "context": ""
+    },
+    "114": {
+      "content": "* Returns the value of the identified session property",
+      "matching_line": 114,
+      "context": ""
+    },
+    "115": {
+      "content": "*/",
+      "matching_line": 115,
+      "context": ""
+    },
+    "116": {
+      "content": "public Object getSessionProperty(QualifiedName name) {",
+      "matching_line": 116,
+      "context": ""
+    },
+    "117": {
+      "content": "// thread safety: (Concurrency001)",
+      "matching_line": 117,
+      "context": ""
+    },
+    "118": {
+      "content": "HashMap temp = sessionProperties;",
+      "matching_line": 118,
+      "context": ""
+    },
+    "119": {
+      "content": "if (temp == null)",
+      "matching_line": 119,
+      "context": ""
+    },
+    "120": {
+      "content": "return null;",
+      "matching_line": 120,
+      "context": ""
+    },
+    "121": {
+      "content": "return temp.get(name);",
+      "matching_line": 121,
+      "context": ""
+    },
+    "122": {
+      "content": "}",
+      "matching_line": 122,
+      "context": ""
+    },
+    "123": {
+      "content": "public byte[] getSyncInfo(QualifiedName id, boolean makeCopy) {",
+      "matching_line": 123,
+      "context": ""
+    },
+    "124": {
+      "content": "// thread safety: (Concurrency001)",
+      "matching_line": 124,
+      "context": ""
+    },
+    "125": {
+      "content": "HashMap temp = syncInfo;",
+      "matching_line": 125,
+      "context": ""
+    },
+    "126": {
+      "content": "if (temp == null)",
+      "matching_line": 126,
+      "context": ""
+    },
+    "127": {
+      "content": "return null;",
+      "matching_line": 127,
+      "context": ""
+    },
+    "128": {
+      "content": "byte[] b = (byte[]) temp.get(id);",
+      "matching_line": 128,
+      "context": ""
+    },
+    "129": {
+      "content": "return b == null ? null : (makeCopy ? (byte[]) b.clone() : b);",
+      "matching_line": 129,
+      "context": ""
+    },
+    "130": {
+      "content": "}",
+      "matching_line": 130,
+      "context": ""
+    },
+    "131": {
+      "content": "public HashMap getSyncInfo(boolean makeCopy) {",
+      "matching_line": 131,
+      "context": ""
+    },
+    "132": {
+      "content": "if (syncInfo == null)",
+      "matching_line": 132,
+      "context": ""
+    },
+    "133": {
+      "content": "return null;",
+      "matching_line": 133,
+      "context": ""
+    },
+    "134": {
+      "content": "return makeCopy ? (HashMap) syncInfo.clone() : syncInfo;",
+      "matching_line": 134,
+      "context": ""
+    },
+    "135": {
+      "content": "}",
+      "matching_line": 135,
+      "context": ""
+    },
+    "136": {
+      "content": "/**",
+      "matching_line": 136,
+      "context": ""
+    },
+    "137": {
+      "content": "* Returns the sync information generation count.",
+      "matching_line": 137,
+      "context": ""
+    },
+    "138": {
+      "content": "* The count is incremented whenever sync info on the resource changes.",
+      "matching_line": 138,
+      "context": ""
+    },
+    "139": {
+      "content": "*/",
+      "matching_line": 139,
+      "context": ""
+    },
+    "140": {
+      "content": "public int getSyncInfoGenerationCount() {",
+      "matching_line": 140,
+      "context": ""
+    },
+    "141": {
+      "content": "return syncInfoGenerationCount;",
+      "matching_line": 141,
+      "context": ""
+    },
+    "142": {
+      "content": "}",
+      "matching_line": 142,
+      "context": ""
+    },
+    "143": {
+      "content": "/**",
+      "matching_line": 143,
+      "context": ""
+    },
+    "144": {
+      "content": "* Returns the type setting for this info.  Valid values are",
+      "matching_line": 144,
+      "context": ""
+    },
+    "145": {
+      "content": "* FILE, FOLDER, PROJECT,",
+      "matching_line": 145,
+      "context": ""
+    },
+    "146": {
+      "content": "*/",
+      "matching_line": 146,
+      "context": ""
+    },
+    "147": {
+      "content": "public int getType() {",
+      "matching_line": 147,
+      "context": ""
+    },
+    "148": {
+      "content": "return getType(flags);",
+      "matching_line": 148,
+      "context": ""
+    },
+    "149": {
+      "content": "}",
+      "matching_line": 149,
+      "context": ""
+    },
+    "150": {
+      "content": "/**",
+      "matching_line": 150,
+      "context": ""
+    },
+    "151": {
+      "content": "* Returns the type setting for this info.  Valid values are",
+      "matching_line": 151,
+      "context": ""
+    },
+    "152": {
+      "content": "* FILE, FOLDER, PROJECT,",
+      "matching_line": 152,
+      "context": ""
+    },
+    "153": {
+      "content": "*/",
+      "matching_line": 153,
+      "context": ""
+    },
+    "154": {
+      "content": "public static int getType(int flags) {",
+      "matching_line": 154,
+      "context": ""
+    },
+    "155": {
+      "content": "return getBits(flags, M_TYPE, M_TYPE_START);",
+      "matching_line": 155,
+      "context": ""
+    },
+    "156": {
+      "content": "}",
+      "matching_line": 156,
+      "context": ""
+    },
+    "157": {
+      "content": "/**",
+      "matching_line": 157,
+      "context": ""
+    },
+    "158": {
+      "content": "* Mark this resource info as having changed content",
+      "matching_line": 158,
+      "context": ""
+    },
+    "159": {
+      "content": "*/",
+      "matching_line": 159,
+      "context": ""
+    },
+    "160": {
+      "content": "public void incrementContentId() {",
+      "matching_line": 160,
+      "context": ""
+    },
+    "161": {
+      "content": "contentId += 1;",
+      "matching_line": 161,
+      "context": ""
+    },
+    "162": {
+      "content": "}",
+      "matching_line": 162,
+      "context": ""
+    },
+    "163": {
+      "content": "/**",
+      "matching_line": 163,
+      "context": ""
+    },
+    "164": {
+      "content": "* Increments the marker generation count.",
+      "matching_line": 164,
+      "context": ""
+    },
+    "165": {
+      "content": "* The count is incremented whenever markers on the resource change.",
+      "matching_line": 165,
+      "context": ""
+    },
+    "166": {
+      "content": "*/",
+      "matching_line": 166,
+      "context": ""
+    },
+    "167": {
+      "content": "public void incrementMarkerGenerationCount() {",
+      "matching_line": 167,
+      "context": ""
+    },
+    "168": {
+      "content": "++markerGenerationCount;",
+      "matching_line": 168,
+      "context": ""
+    },
+    "169": {
+      "content": "}",
+      "matching_line": 169,
+      "context": ""
+    },
+    "170": {
+      "content": "/**",
+      "matching_line": 170,
+      "context": ""
+    },
+    "171": {
+      "content": "* Increments the sync information generation count.",
+      "matching_line": 171,
+      "context": ""
+    },
+    "172": {
+      "content": "* The count is incremented whenever sync info on the resource changes.",
+      "matching_line": 172,
+      "context": ""
+    },
+    "173": {
+      "content": "*/",
+      "matching_line": 173,
+      "context": ""
+    },
+    "174": {
+      "content": "public void incrementSyncInfoGenerationCount() {",
+      "matching_line": 174,
+      "context": ""
+    },
+    "175": {
+      "content": "++syncInfoGenerationCount;",
+      "matching_line": 175,
+      "context": ""
+    },
+    "176": {
+      "content": "}",
+      "matching_line": 176,
+      "context": ""
+    },
+    "177": {
+      "content": "/**",
+      "matching_line": 177,
+      "context": ""
+    },
+    "178": {
+      "content": "* Returns true if all of the bits indicated by the mask are set.",
+      "matching_line": 178,
+      "context": ""
+    },
+    "179": {
+      "content": "*/",
+      "matching_line": 179,
+      "context": ""
+    },
+    "180": {
+      "content": "public boolean isSet(int mask) {",
+      "matching_line": 180,
+      "context": ""
+    },
+    "181": {
+      "content": "return isSet(flags, mask);",
+      "matching_line": 181,
+      "context": ""
+    },
+    "182": {
+      "content": "}",
+      "matching_line": 182,
+      "context": ""
+    },
+    "183": {
+      "content": "/**",
+      "matching_line": 183,
+      "context": ""
+    },
+    "184": {
+      "content": "* Returns true if all of the bits indicated by the mask are set.",
+      "matching_line": 184,
+      "context": ""
+    },
+    "185": {
+      "content": "*/",
+      "matching_line": 185,
+      "context": ""
+    },
+    "186": {
+      "content": "public static boolean isSet(int flags, int mask) {",
+      "matching_line": 186,
+      "context": ""
+    },
+    "187": {
+      "content": "return (flags & mask) != 0;",
+      "matching_line": 187,
+      "context": ""
+    },
+    "188": {
+      "content": "}",
+      "matching_line": 188,
+      "context": ""
+    },
+    "189": {
+      "content": "public void readFrom(int flags, DataInput input) throws IOException {",
+      "matching_line": 189,
+      "context": ""
+    },
+    "190": {
+      "content": "// The flags for this info are read by the visitor (flattener).",
+      "matching_line": 190,
+      "context": ""
+    },
+    "191": {
+      "content": "// See Workspace.readElement().  This allows the reader to look ahead",
+      "matching_line": 191,
+      "context": ""
+    },
+    "192": {
+      "content": "// and see what type of info is being loaded.",
+      "matching_line": 192,
+      "context": ""
+    },
+    "193": {
+      "content": "this.flags = flags;",
+      "matching_line": 193,
+      "context": ""
+    },
+    "194": {
+      "content": "localInfo = input.readLong();",
+      "matching_line": 194,
+      "context": ""
+    },
+    "195": {
+      "content": "nodeId = input.readLong();",
+      "matching_line": 195,
+      "context": ""
+    },
+    "196": {
+      "content": "contentId = input.readInt();",
+      "matching_line": 196,
+      "context": ""
+    },
+    "197": {
+      "content": "modificationStamp = input.readLong();",
+      "matching_line": 197,
+      "context": ""
+    },
+    "198": {
+      "content": "}",
+      "matching_line": 198,
+      "context": ""
+    },
+    "199": {
+      "content": "/**",
+      "matching_line": 199,
+      "context": ""
+    },
+    "200": {
+      "content": "* Sets all of the bits indicated by the mask.",
+      "matching_line": 200,
+      "context": ""
+    },
+    "201": {
+      "content": "*/",
+      "matching_line": 201,
+      "context": ""
+    },
+    "202": {
+      "content": "public void set(int mask) {",
+      "matching_line": 202,
+      "context": ""
+    },
+    "203": {
+      "content": "flags |= mask;",
+      "matching_line": 203,
+      "context": ""
+    },
+    "204": {
+      "content": "}",
+      "matching_line": 204,
+      "context": ""
+    },
+    "205": {
+      "content": "/**",
+      "matching_line": 205,
+      "context": ""
+    },
+    "206": {
+      "content": "* Sets the value of the indicated bits to be the given value.",
+      "matching_line": 206,
+      "context": ""
+    },
+    "207": {
+      "content": "*/",
+      "matching_line": 207,
+      "context": ""
+    },
+    "208": {
+      "content": "protected void setBits(int mask, int start, int value) {",
+      "matching_line": 208,
+      "context": ""
+    },
+    "209": {
+      "content": "int baseMask = mask >> start;",
+      "matching_line": 209,
+      "context": ""
+    },
+    "210": {
+      "content": "int newValue = (value & baseMask) << start;",
+      "matching_line": 210,
+      "context": ""
+    },
+    "211": {
+      "content": "// thread safety: (guarantee atomicity)",
+      "matching_line": 211,
+      "context": ""
+    },
+    "212": {
+      "content": "int temp = flags;",
+      "matching_line": 212,
+      "context": ""
+    },
+    "213": {
+      "content": "temp &= ~mask;",
+      "matching_line": 213,
+      "context": ""
+    },
+    "214": {
+      "content": "temp |= newValue;",
+      "matching_line": 214,
+      "context": ""
+    },
+    "215": {
+      "content": "flags = temp;",
+      "matching_line": 215,
+      "context": ""
+    },
+    "216": {
+      "content": "}",
+      "matching_line": 216,
+      "context": ""
+    },
+    "217": {
+      "content": "/**",
+      "matching_line": 217,
+      "context": ""
+    },
+    "218": {
+      "content": "* Sets the flags for this info.",
+      "matching_line": 218,
+      "context": ""
+    },
+    "219": {
+      "content": "*/",
+      "matching_line": 219,
+      "context": ""
+    },
+    "220": {
+      "content": "protected void setFlags(int value) {",
+      "matching_line": 220,
+      "context": ""
+    },
+    "221": {
+      "content": "flags = value;",
+      "matching_line": 221,
+      "context": ""
+    },
+    "222": {
+      "content": "}",
+      "matching_line": 222,
+      "context": ""
+    },
+    "223": {
+      "content": "/**",
+      "matching_line": 223,
+      "context": ""
+    },
+    "224": {
+      "content": "* Sets the local-relative sync information.",
+      "matching_line": 224,
+      "context": ""
+    },
+    "225": {
+      "content": "*/",
+      "matching_line": 225,
+      "context": ""
+    },
+    "226": {
+      "content": "public void setLocalSyncInfo(long info) {",
+      "matching_line": 226,
+      "context": ""
+    },
+    "227": {
+      "content": "localInfo = info;",
+      "matching_line": 227,
+      "context": ""
+    },
+    "228": {
+      "content": "}",
+      "matching_line": 228,
+      "context": ""
+    },
+    "229": {
+      "content": "/**",
+      "matching_line": 229,
+      "context": ""
+    },
+    "230": {
+      "content": "* Sets the collection of makers for this resource.",
+      "matching_line": 230,
+      "context": ""
+    },
+    "231": {
+      "content": "* <code>null</code> is passed in if there are no markers.",
+      "matching_line": 231,
+      "context": ""
+    },
+    "232": {
+      "content": "*/",
+      "matching_line": 232,
+      "context": ""
+    },
+    "233": {
+      "content": "public void setMarkers(MarkerSet value) {",
+      "matching_line": 233,
+      "context": ""
+    },
+    "234": {
+      "content": "markers = value;",
+      "matching_line": 234,
+      "context": ""
+    },
+    "235": {
+      "content": "}",
+      "matching_line": 235,
+      "context": ""
+    },
+    "236": {
+      "content": "/**",
+      "matching_line": 236,
+      "context": ""
+    },
+    "237": {
+      "content": "*",
+      "matching_line": 237,
+      "context": ""
+    },
+    "238": {
+      "content": "*/",
+      "matching_line": 238,
+      "context": ""
+    },
+    "239": {
+      "content": "public void setModificationStamp(long stamp) {",
+      "matching_line": 239,
+      "context": ""
+    },
+    "240": {
+      "content": "modificationStamp = stamp;",
+      "matching_line": 240,
+      "context": ""
+    },
+    "241": {
+      "content": "}",
+      "matching_line": 241,
+      "context": ""
+    },
+    "242": {
+      "content": "/**",
+      "matching_line": 242,
+      "context": ""
+    },
+    "243": {
+      "content": "*",
+      "matching_line": 243,
+      "context": ""
+    },
+    "244": {
+      "content": "*/",
+      "matching_line": 244,
+      "context": ""
+    },
+    "245": {
+      "content": "public void setNodeId(long id) {",
+      "matching_line": 245,
+      "context": ""
+    },
+    "246": {
+      "content": "nodeId = id;",
+      "matching_line": 246,
+      "context": ""
+    },
+    "247": {
+      "content": "}",
+      "matching_line": 247,
+      "context": ""
+    },
+    "248": {
+      "content": "/**",
+      "matching_line": 248,
+      "context": ""
+    },
+    "249": {
+      "content": "* Sets the property store associated with this info.  The value may be null.",
+      "matching_line": 249,
+      "context": ""
+    },
+    "250": {
+      "content": "*/",
+      "matching_line": 250,
+      "context": ""
+    },
+    "251": {
+      "content": "public void setPropertyStore(PropertyStore value) {",
+      "matching_line": 251,
+      "context": ""
+    },
+    "252": {
+      "content": "// needs to be implemented on subclasses",
+      "matching_line": 252,
+      "context": ""
+    },
+    "253": {
+      "content": "}",
+      "matching_line": 253,
+      "context": ""
+    },
+    "254": {
+      "content": "/**",
+      "matching_line": 254,
+      "context": ""
+    },
+    "255": {
+      "content": "* Sets the identified session property to the given value.  If",
+      "matching_line": 255,
+      "context": ""
+    },
+    "256": {
+      "content": "* the value is null, the property is removed.",
+      "matching_line": 256,
+      "context": ""
+    },
+    "257": {
+      "content": "*/",
+      "matching_line": 257,
+      "context": ""
+    },
+    "258": {
+      "content": "public synchronized void setSessionProperty(QualifiedName name, Object value) {",
+      "matching_line": 258,
+      "context": ""
+    },
+    "259": {
+      "content": "// thread safety: (Concurrency001)",
+      "matching_line": 259,
+      "context": ""
+    },
+    "260": {
+      "content": "if (value == null) {",
+      "matching_line": 260,
+      "context": ""
+    },
+    "261": {
+      "content": "if (sessionProperties == null)",
+      "matching_line": 261,
+      "context": ""
+    },
+    "262": {
+      "content": "return;",
+      "matching_line": 262,
+      "context": ""
+    },
+    "263": {
+      "content": "HashMap temp = (HashMap) sessionProperties.clone();",
+      "matching_line": 263,
+      "context": ""
+    },
+    "264": {
+      "content": "temp.remove(name);",
+      "matching_line": 264,
+      "context": ""
+    },
+    "265": {
+      "content": "if (temp.isEmpty())",
+      "matching_line": 265,
+      "context": ""
+    },
+    "266": {
+      "content": "sessionProperties = null;",
+      "matching_line": 266,
+      "context": ""
+    },
+    "267": {
+      "content": "else",
+      "matching_line": 267,
+      "context": ""
+    },
+    "268": {
+      "content": "sessionProperties = temp;",
+      "matching_line": 268,
+      "context": ""
+    },
+    "269": {
+      "content": "} else {",
+      "matching_line": 269,
+      "context": ""
+    },
+    "270": {
+      "content": "HashMap temp = sessionProperties;",
+      "matching_line": 270,
+      "context": ""
+    },
+    "271": {
+      "content": "if (temp == null)",
+      "matching_line": 271,
+      "context": ""
+    },
+    "272": {
+      "content": "temp = new HashMap(5);",
+      "matching_line": 272,
+      "context": ""
+    },
+    "273": {
+      "content": "else",
+      "matching_line": 273,
+      "context": ""
+    },
+    "274": {
+      "content": "temp = (HashMap) sessionProperties.clone();",
+      "matching_line": 274,
+      "context": ""
+    },
+    "275": {
+      "content": "temp.put(name, value);",
+      "matching_line": 275,
+      "context": ""
+    },
+    "276": {
+      "content": "sessionProperties = temp;",
+      "matching_line": 276,
+      "context": ""
+    },
+    "277": {
+      "content": "}",
+      "matching_line": 277,
+      "context": ""
+    },
+    "278": {
+      "content": "}",
+      "matching_line": 278,
+      "context": ""
+    },
+    "279": {
+      "content": "protected void setSyncInfo(HashMap syncInfo) {",
+      "matching_line": 279,
+      "context": ""
+    },
+    "280": {
+      "content": "this.syncInfo = syncInfo;",
+      "matching_line": 280,
+      "context": ""
+    },
+    "281": {
+      "content": "}",
+      "matching_line": 281,
+      "context": ""
+    },
+    "282": {
+      "content": "public synchronized void setSyncInfo(QualifiedName id, byte[] value) {",
+      "matching_line": 282,
+      "context": ""
+    },
+    "283": {
+      "content": "// thread safety: (Concurrency001)",
+      "matching_line": 283,
+      "context": ""
+    },
+    "284": {
+      "content": "if (value == null) {",
+      "matching_line": 284,
+      "context": ""
+    },
+    "285": {
+      "content": "//delete sync info",
+      "matching_line": -1,
+      "context": "// thread safety: (Concurrency001) if (value == null) { if (syncInfo == null) return;"
+    },
+    "286": {
+      "content": "if (syncInfo == null)",
+      "matching_line": 285,
+      "context": ""
+    },
+    "287": {
+      "content": "return;",
+      "matching_line": 286,
+      "context": ""
+    },
+    "288": {
+      "content": "syncInfo.remove(id);",
+      "matching_line": -1,
+      "context": "if (syncInfo == null) return; if (syncInfo.isEmpty()) syncInfo = null;"
+    },
+    "289": {
+      "content": "if (syncInfo.isEmpty())",
+      "matching_line": -1,
+      "context": "return; syncInfo.remove(id); syncInfo = null; } else {"
+    },
+    "290": {
+      "content": "syncInfo = null;",
+      "matching_line": 290,
+      "context": ""
+    },
+    "291": {
+      "content": "} else {",
+      "matching_line": 293,
+      "context": ""
+    },
+    "292": {
+      "content": "//add sync info",
+      "matching_line": -1,
+      "context": "syncInfo = null; } else { if (syncInfo == null) syncInfo = new HashMap(5);"
+    },
+    "293": {
+      "content": "if (syncInfo == null)",
+      "matching_line": -1,
+      "context": "} else { //add sync info syncInfo = new HashMap(5); syncInfo.put(id, value.clone());"
+    },
+    "294": {
+      "content": "syncInfo = new HashMap(5);",
+      "matching_line": -1,
+      "context": "//add sync info if (syncInfo == null) syncInfo.put(id, value.clone()); }"
+    },
+    "295": {
+      "content": "syncInfo.put(id, value.clone());",
+      "matching_line": -1,
+      "context": "if (syncInfo == null) syncInfo = new HashMap(5); } }"
+    },
+    "296": {
+      "content": "}",
+      "matching_line": 301,
+      "context": ""
+    },
+    "297": {
+      "content": "}",
+      "matching_line": 302,
+      "context": ""
+    },
+    "298": {
+      "content": "/**",
+      "matching_line": 303,
+      "context": ""
+    },
+    "299": {
+      "content": "* Sets the type for this info to the given value.  Valid values are",
+      "matching_line": 304,
+      "context": ""
+    },
+    "300": {
+      "content": "* FILE, FOLDER, PROJECT",
+      "matching_line": 305,
+      "context": ""
+    },
+    "301": {
+      "content": "*/",
+      "matching_line": 306,
+      "context": ""
+    },
+    "302": {
+      "content": "public void setType(int value) {",
+      "matching_line": 307,
+      "context": ""
+    },
+    "303": {
+      "content": "setBits(M_TYPE, M_TYPE_START, value);",
+      "matching_line": 308,
+      "context": ""
+    },
+    "304": {
+      "content": "}",
+      "matching_line": 309,
+      "context": ""
+    },
+    "305": {
+      "content": "public void writeTo(DataOutput output) throws IOException {",
+      "matching_line": 310,
+      "context": ""
+    },
+    "306": {
+      "content": "// The flags for this info are written by the visitor (flattener).",
+      "matching_line": 311,
+      "context": ""
+    },
+    "307": {
+      "content": "// See Workspace.writeElement().  This allows the reader to look ahead",
+      "matching_line": 312,
+      "context": ""
+    },
+    "308": {
+      "content": "// and see what type of info is being loaded.",
+      "matching_line": 313,
+      "context": ""
+    },
+    "309": {
+      "content": "output.writeLong(localInfo);",
+      "matching_line": 314,
+      "context": ""
+    },
+    "310": {
+      "content": "output.writeLong(nodeId);",
+      "matching_line": 315,
+      "context": ""
+    },
+    "311": {
+      "content": "output.writeInt(contentId);",
+      "matching_line": 316,
+      "context": ""
+    },
+    "312": {
+      "content": "output.writeLong(modificationStamp);",
+      "matching_line": 317,
+      "context": ""
+    },
+    "313": {
+      "content": "}",
+      "matching_line": 318,
+      "context": ""
+    },
+    "314": {
+      "content": "}",
+      "matching_line": 319,
+      "context": ""
+    }
+  }
+}

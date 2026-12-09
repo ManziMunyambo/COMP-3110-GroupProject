@@ -1,0 +1,6 @@
+Evaluation Results for test_files/CPListLabelProvider.xml
+Correct Mappings: 11/12
+Accuracy: 91.67%
+
+Errors:
+Old 149: Expected -1, Got 174

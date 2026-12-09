@@ -1,0 +1,1191 @@
+{
+  "file_A": {
+    "1": {
+      "content": "package org.eclipse.jdt.internal.ui.text.java;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "/*",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* (c) Copyright IBM Corp. 2000, 2001.",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "* All Rights Reserved.",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "*/",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "import java.util.ArrayList;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "9": {
+      "content": "import java.util.List;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "10": {
+      "content": "",
+      "matching_line": 11,
+      "context": ""
+    },
+    "11": {
+      "content": "import org.eclipse.jface.text.TextAttribute;",
+      "matching_line": -1,
+      "context": "import java.util.List;  import org.eclipse.jface.text.rules.EndOfLineRule; import org.eclipse.jface.text.rules.IRule;"
+    },
+    "12": {
+      "content": "import org.eclipse.jface.text.rules.EndOfLineRule;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "13": {
+      "content": "import org.eclipse.jface.text.rules.IRule;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jface.text.TextAttribute; import org.eclipse.jface.text.rules.EndOfLineRule; import org.eclipse.jface.text.rules.IToken; import org.eclipse.jface.text.rules.RuleBasedScanner;"
+    },
+    "14": {
+      "content": "import org.eclipse.jface.text.rules.IToken;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jface.text.rules.EndOfLineRule; import org.eclipse.jface.text.rules.IRule; import org.eclipse.jface.text.rules.RuleBasedScanner; import org.eclipse.jface.text.rules.SingleLineRule;"
+    },
+    "15": {
+      "content": "import org.eclipse.jface.text.rules.RuleBasedScanner;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jface.text.rules.IRule; import org.eclipse.jface.text.rules.IToken; import org.eclipse.jface.text.rules.SingleLineRule; import org.eclipse.jface.text.rules.Token;"
+    },
+    "16": {
+      "content": "import org.eclipse.jface.text.rules.SingleLineRule;",
+      "matching_line": 14,
+      "context": ""
+    },
+    "17": {
+      "content": "import org.eclipse.jface.text.rules.Token;",
+      "matching_line": 15,
+      "context": ""
+    },
+    "18": {
+      "content": "import org.eclipse.jface.text.rules.WhitespaceRule;",
+      "matching_line": 16,
+      "context": ""
+    },
+    "19": {
+      "content": "import org.eclipse.jface.text.rules.WordRule;",
+      "matching_line": 17,
+      "context": ""
+    },
+    "20": {
+      "content": "",
+      "matching_line": 18,
+      "context": ""
+    },
+    "21": {
+      "content": "import org.eclipse.swt.SWT;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jface.text.rules.WordRule;  import org.eclipse.jdt.ui.text.IColorManager; import org.eclipse.jdt.ui.text.IJavaColorConstants;"
+    },
+    "22": {
+      "content": "import org.eclipse.jdt.ui.text.IColorManager;",
+      "matching_line": 19,
+      "context": ""
+    },
+    "23": {
+      "content": "import org.eclipse.jdt.ui.text.IJavaColorConstants;",
+      "matching_line": 20,
+      "context": ""
+    },
+    "24": {
+      "content": "",
+      "matching_line": 21,
+      "context": ""
+    },
+    "25": {
+      "content": "import org.eclipse.jdt.internal.ui.text.JavaWhitespaceDetector;",
+      "matching_line": 23,
+      "context": ""
+    },
+    "26": {
+      "content": "import org.eclipse.jdt.internal.ui.text.JavaWordDetector;",
+      "matching_line": 24,
+      "context": ""
+    },
+    "27": {
+      "content": "",
+      "matching_line": 25,
+      "context": ""
+    },
+    "28": {
+      "content": "",
+      "matching_line": 26,
+      "context": ""
+    },
+    "29": {
+      "content": "/**",
+      "matching_line": 27,
+      "context": ""
+    },
+    "30": {
+      "content": "* A Java code scanner.",
+      "matching_line": 28,
+      "context": ""
+    },
+    "31": {
+      "content": "*/",
+      "matching_line": 29,
+      "context": ""
+    },
+    "32": {
+      "content": "public class JavaCodeScanner extends RuleBasedScanner {",
+      "matching_line": -1,
+      "context": "* A Java code scanner. */  "
+    },
+    "33": {
+      "content": "",
+      "matching_line": 31,
+      "context": ""
+    },
+    "34": {
+      "content": "",
+      "matching_line": 32,
+      "context": ""
+    },
+    "35": {
+      "content": "private static String[] fgKeywords= {",
+      "matching_line": 33,
+      "context": ""
+    },
+    "36": {
+      "content": "\"abstract\", //$NON-NLS-1$",
+      "matching_line": 34,
+      "context": ""
+    },
+    "37": {
+      "content": "\"break\", //$NON-NLS-1$",
+      "matching_line": 35,
+      "context": ""
+    },
+    "38": {
+      "content": "\"case\", \"catch\", \"class\", \"const\", \"continue\", //$NON-NLS-5$ //$NON-NLS-4$ //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 36,
+      "context": ""
+    },
+    "39": {
+      "content": "\"default\", \"do\", //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 37,
+      "context": ""
+    },
+    "40": {
+      "content": "\"else\", \"extends\", //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 38,
+      "context": ""
+    },
+    "41": {
+      "content": "\"final\", \"finally\", \"for\", //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 39,
+      "context": ""
+    },
+    "42": {
+      "content": "\"goto\", //$NON-NLS-1$",
+      "matching_line": 40,
+      "context": ""
+    },
+    "43": {
+      "content": "\"if\", \"implements\", \"import\", \"instanceof\", \"interface\", //$NON-NLS-5$ //$NON-NLS-4$ //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 41,
+      "context": ""
+    },
+    "44": {
+      "content": "\"native\", \"new\", //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 42,
+      "context": ""
+    },
+    "45": {
+      "content": "\"package\", \"private\", \"protected\", \"public\", //$NON-NLS-4$ //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 43,
+      "context": ""
+    },
+    "46": {
+      "content": "\"return\", //$NON-NLS-1$",
+      "matching_line": 44,
+      "context": ""
+    },
+    "47": {
+      "content": "\"static\", \"super\", \"switch\", \"synchronized\", //$NON-NLS-4$ //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 45,
+      "context": ""
+    },
+    "48": {
+      "content": "\"this\", \"throw\", \"throws\", \"transient\", \"try\", //$NON-NLS-5$ //$NON-NLS-4$ //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 46,
+      "context": ""
+    },
+    "49": {
+      "content": "\"volatile\", //$NON-NLS-1$",
+      "matching_line": 47,
+      "context": ""
+    },
+    "50": {
+      "content": "\"while\" //$NON-NLS-1$",
+      "matching_line": 48,
+      "context": ""
+    },
+    "51": {
+      "content": "};",
+      "matching_line": 49,
+      "context": ""
+    },
+    "52": {
+      "content": "",
+      "matching_line": 50,
+      "context": ""
+    },
+    "53": {
+      "content": "private static String[] fgTypes= { \"void\", \"boolean\", \"char\", \"byte\", \"short\", \"strictfp\", \"int\", \"long\", \"float\", \"double\" }; //$NON-NLS-1$ //$NON-NLS-5$ //$NON-NLS-7$ //$NON-NLS-6$ //$NON-NLS-8$ //$NON-NLS-9$  //$NON-NLS-10$ //$NON-NLS-3$ //$NON-NLS-4$ //$NON-NLS-2$",
+      "matching_line": 51,
+      "context": ""
+    },
+    "54": {
+      "content": "",
+      "matching_line": 52,
+      "context": ""
+    },
+    "55": {
+      "content": "private static String[] fgConstants= { \"false\", \"null\", \"true\" }; //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 53,
+      "context": ""
+    },
+    "56": {
+      "content": "",
+      "matching_line": 54,
+      "context": ""
+    },
+    "57": {
+      "content": "",
+      "matching_line": 55,
+      "context": ""
+    },
+    "58": {
+      "content": "private Token fKeyword;",
+      "matching_line": -1,
+      "context": "  private Token fType; private Token fString;"
+    },
+    "59": {
+      "content": "private Token fType;",
+      "matching_line": -1,
+      "context": " private Token fKeyword; private Token fString; private Token fComment;"
+    },
+    "60": {
+      "content": "private Token fString;",
+      "matching_line": -1,
+      "context": "private Token fKeyword; private Token fType; private Token fComment; "
+    },
+    "61": {
+      "content": "private Token fComment;",
+      "matching_line": -1,
+      "context": "private Token fType; private Token fString;  private IColorManager fColorManager;"
+    },
+    "62": {
+      "content": "",
+      "matching_line": -1,
+      "context": "private Token fString; private Token fComment; private IColorManager fColorManager; "
+    },
+    "63": {
+      "content": "private IColorManager fColorManager;",
+      "matching_line": -1,
+      "context": "private Token fComment;   /**"
+    },
+    "64": {
+      "content": "",
+      "matching_line": 62,
+      "context": ""
+    },
+    "65": {
+      "content": "/**",
+      "matching_line": 63,
+      "context": ""
+    },
+    "66": {
+      "content": "* Creates a Java code scanner",
+      "matching_line": 64,
+      "context": ""
+    },
+    "67": {
+      "content": "*/",
+      "matching_line": 65,
+      "context": ""
+    },
+    "68": {
+      "content": "public JavaCodeScanner(IColorManager manager) {",
+      "matching_line": -1,
+      "context": "* Creates a Java code scanner */ super(); "
+    },
+    "69": {
+      "content": "super();",
+      "matching_line": -1,
+      "context": "*/ public JavaCodeScanner(IColorManager manager) {  setDefaultReturnToken(new Token(new TextAttribute(manager.getColor(IJavaColorConstants.JAVA_DEFAULT))));"
+    },
+    "70": {
+      "content": "",
+      "matching_line": -1,
+      "context": "public JavaCodeScanner(IColorManager manager) { super(); setDefaultReturnToken(new Token(new TextAttribute(manager.getColor(IJavaColorConstants.JAVA_DEFAULT)))); "
+    },
+    "71": {
+      "content": "setDefaultReturnToken(new Token(new TextAttribute(manager.getColor(IJavaColorConstants.JAVA_DEFAULT))));",
+      "matching_line": -1,
+      "context": "super();   fColorManager= manager;"
+    },
+    "72": {
+      "content": "",
+      "matching_line": -1,
+      "context": " setDefaultReturnToken(new Token(new TextAttribute(manager.getColor(IJavaColorConstants.JAVA_DEFAULT)))); fColorManager= manager; "
+    },
+    "73": {
+      "content": "fColorManager= manager;",
+      "matching_line": -1,
+      "context": "setDefaultReturnToken(new Token(new TextAttribute(manager.getColor(IJavaColorConstants.JAVA_DEFAULT))));   fKeyword= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_KEYWORD), null, SWT.BOLD));"
+    },
+    "74": {
+      "content": "",
+      "matching_line": -1,
+      "context": " fColorManager= manager; fKeyword= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_KEYWORD), null, SWT.BOLD)); fType= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_TYPE), null, SWT.BOLD));"
+    },
+    "75": {
+      "content": "fKeyword= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_KEYWORD), null, SWT.BOLD));",
+      "matching_line": -1,
+      "context": "fColorManager= manager;  fType= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_TYPE), null, SWT.BOLD)); fString= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_STRING)));"
+    },
+    "76": {
+      "content": "fType= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_TYPE), null, SWT.BOLD));",
+      "matching_line": -1,
+      "context": " fKeyword= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_KEYWORD), null, SWT.BOLD)); fString= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_STRING))); fComment= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_SINGLE_LINE_COMMENT)));"
+    },
+    "77": {
+      "content": "fString= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_STRING)));",
+      "matching_line": -1,
+      "context": "fKeyword= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_KEYWORD), null, SWT.BOLD)); fType= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_TYPE), null, SWT.BOLD)); fComment= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_SINGLE_LINE_COMMENT))); "
+    },
+    "78": {
+      "content": "fComment= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_SINGLE_LINE_COMMENT)));",
+      "matching_line": -1,
+      "context": "fType= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_TYPE), null, SWT.BOLD)); fString= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_STRING)));  initializeRules();"
+    },
+    "79": {
+      "content": "",
+      "matching_line": -1,
+      "context": "fString= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_STRING))); fComment= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_SINGLE_LINE_COMMENT))); initializeRules(); "
+    },
+    "80": {
+      "content": "initializeRules();",
+      "matching_line": -1,
+      "context": "fComment= new Token(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_SINGLE_LINE_COMMENT)));   }"
+    },
+    "81": {
+      "content": "",
+      "matching_line": -1,
+      "context": " initializeRules(); } "
+    },
+    "82": {
+      "content": "}",
+      "matching_line": 69,
+      "context": ""
+    },
+    "83": {
+      "content": "",
+      "matching_line": 70,
+      "context": ""
+    },
+    "84": {
+      "content": "private void initializeRules() {",
+      "matching_line": -1,
+      "context": "}  List rules= new ArrayList(); "
+    },
+    "85": {
+      "content": "List rules= new ArrayList();",
+      "matching_line": 83,
+      "context": ""
+    },
+    "86": {
+      "content": "",
+      "matching_line": 84,
+      "context": ""
+    },
+    "87": {
+      "content": "// Add rule for single line comments.",
+      "matching_line": -1,
+      "context": "List rules= new ArrayList();  rules.add(new EndOfLineRule(\"//\", fComment)); //$NON-NLS-1$ "
+    },
+    "88": {
+      "content": "rules.add(new EndOfLineRule(\"//\", fComment)); //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": " // Add rule for single line comments.  // Add rule for strings and character constants."
+    },
+    "89": {
+      "content": "",
+      "matching_line": 89,
+      "context": ""
+    },
+    "90": {
+      "content": "// Add rule for strings and character constants.",
+      "matching_line": -1,
+      "context": "rules.add(new EndOfLineRule(\"//\", fComment)); //$NON-NLS-1$  rules.add(new SingleLineRule(\"\\\"\", \"\\\"\", fString, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$ rules.add(new SingleLineRule(\"'\", \"'\", fString, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$"
+    },
+    "91": {
+      "content": "rules.add(new SingleLineRule(\"\\\"\", \"\\\"\", fString, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": " // Add rule for strings and character constants. rules.add(new SingleLineRule(\"'\", \"'\", fString, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$ "
+    },
+    "92": {
+      "content": "rules.add(new SingleLineRule(\"'\", \"'\", fString, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "// Add rule for strings and character constants. rules.add(new SingleLineRule(\"\\\"\", \"\\\"\", fString, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$  // Add generic whitespace rule."
+    },
+    "93": {
+      "content": "",
+      "matching_line": 90,
+      "context": ""
+    },
+    "94": {
+      "content": "// Add generic whitespace rule.",
+      "matching_line": 91,
+      "context": ""
+    },
+    "95": {
+      "content": "rules.add(new WhitespaceRule(new JavaWhitespaceDetector()));",
+      "matching_line": 92,
+      "context": ""
+    },
+    "96": {
+      "content": "",
+      "matching_line": 93,
+      "context": ""
+    },
+    "97": {
+      "content": "// Add word rule for keywords, types, and constants.",
+      "matching_line": 95,
+      "context": ""
+    },
+    "98": {
+      "content": "WordRule wordRule= new WordRule(new JavaWordDetector(), getDefaultReturnToken());",
+      "matching_line": -1,
+      "context": " // Add word rule for keywords, types, and constants. for (int i=0; i<fgKeywords.length; i++) wordRule.addWord(fgKeywords[i], fKeyword);"
+    },
+    "99": {
+      "content": "for (int i=0; i<fgKeywords.length; i++)",
+      "matching_line": 100,
+      "context": ""
+    },
+    "100": {
+      "content": "wordRule.addWord(fgKeywords[i], fKeyword);",
+      "matching_line": -1,
+      "context": "WordRule wordRule= new WordRule(new JavaWordDetector(), getDefaultReturnToken()); for (int i=0; i<fgKeywords.length; i++) for (int i=0; i<fgTypes.length; i++) wordRule.addWord(fgTypes[i], fType);"
+    },
+    "101": {
+      "content": "for (int i=0; i<fgTypes.length; i++)",
+      "matching_line": 104,
+      "context": ""
+    },
+    "102": {
+      "content": "wordRule.addWord(fgTypes[i], fType);",
+      "matching_line": -1,
+      "context": "wordRule.addWord(fgKeywords[i], fKeyword); for (int i=0; i<fgTypes.length; i++) for (int i=0; i<fgConstants.length; i++) wordRule.addWord(fgConstants[i], fType);"
+    },
+    "103": {
+      "content": "for (int i=0; i<fgConstants.length; i++)",
+      "matching_line": 106,
+      "context": ""
+    },
+    "104": {
+      "content": "wordRule.addWord(fgConstants[i], fType);",
+      "matching_line": -1,
+      "context": "wordRule.addWord(fgTypes[i], fType); for (int i=0; i<fgConstants.length; i++) rules.add(wordRule); "
+    },
+    "105": {
+      "content": "rules.add(wordRule);",
+      "matching_line": 109,
+      "context": ""
+    },
+    "106": {
+      "content": "",
+      "matching_line": 110,
+      "context": ""
+    },
+    "107": {
+      "content": "IRule[] result= new IRule[rules.size()];",
+      "matching_line": -1,
+      "context": "rules.add(wordRule);  rules.toArray(result); setRules(result);"
+    },
+    "108": {
+      "content": "rules.toArray(result);",
+      "matching_line": -1,
+      "context": " IRule[] result= new IRule[rules.size()]; setRules(result); }"
+    },
+    "109": {
+      "content": "setRules(result);",
+      "matching_line": -1,
+      "context": "IRule[] result= new IRule[rules.size()]; rules.toArray(result); } "
+    },
+    "110": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "rules.toArray(result); setRules(result);  public void colorManagerChanged() {"
+    },
+    "111": {
+      "content": "",
+      "matching_line": -1,
+      "context": "setRules(result); } public void colorManagerChanged() { "
+    },
+    "112": {
+      "content": "public void colorManagerChanged() {",
+      "matching_line": -1,
+      "context": "}   IToken token= getDefaultReturnToken();"
+    },
+    "113": {
+      "content": "",
+      "matching_line": -1,
+      "context": " public void colorManagerChanged() { IToken token= getDefaultReturnToken(); if (token instanceof Token)"
+    },
+    "114": {
+      "content": "IToken token= getDefaultReturnToken();",
+      "matching_line": -1,
+      "context": "public void colorManagerChanged() {  if (token instanceof Token) ((Token) token).setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_DEFAULT)));"
+    },
+    "115": {
+      "content": "if (token instanceof Token)",
+      "matching_line": -1,
+      "context": " IToken token= getDefaultReturnToken(); ((Token) token).setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_DEFAULT))); "
+    },
+    "116": {
+      "content": "((Token) token).setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_DEFAULT)));",
+      "matching_line": -1,
+      "context": "IToken token= getDefaultReturnToken(); if (token instanceof Token)  fKeyword.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_KEYWORD), null, SWT.BOLD));"
+    },
+    "117": {
+      "content": "",
+      "matching_line": -1,
+      "context": "if (token instanceof Token) ((Token) token).setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_DEFAULT))); fKeyword.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_KEYWORD), null, SWT.BOLD)); fType.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_TYPE), null, SWT.BOLD));"
+    },
+    "118": {
+      "content": "fKeyword.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_KEYWORD), null, SWT.BOLD));",
+      "matching_line": -1,
+      "context": "((Token) token).setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_DEFAULT)));  fType.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_TYPE), null, SWT.BOLD)); fString.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_STRING)));"
+    },
+    "119": {
+      "content": "fType.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_TYPE), null, SWT.BOLD));",
+      "matching_line": -1,
+      "context": " fKeyword.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_KEYWORD), null, SWT.BOLD)); fString.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_STRING))); fComment.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_SINGLE_LINE_COMMENT)));"
+    },
+    "120": {
+      "content": "fString.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_STRING)));",
+      "matching_line": -1,
+      "context": "fKeyword.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_KEYWORD), null, SWT.BOLD)); fType.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_TYPE), null, SWT.BOLD)); fComment.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_SINGLE_LINE_COMMENT))); }"
+    },
+    "121": {
+      "content": "fComment.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_SINGLE_LINE_COMMENT)));",
+      "matching_line": -1,
+      "context": "fType.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_TYPE), null, SWT.BOLD)); fString.setData(new TextAttribute(fColorManager.getColor(IJavaColorConstants.JAVA_STRING))); } }"
+    },
+    "122": {
+      "content": "}",
+      "matching_line": 113,
+      "context": ""
+    },
+    "123": {
+      "content": "}",
+      "matching_line": 114,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "package org.eclipse.jdt.internal.ui.text.java;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "/*",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* (c) Copyright IBM Corp. 2000, 2001.",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "* All Rights Reserved.",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "*/",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "",
+      "matching_line": -1,
+      "context": "*/  import java.util.ArrayList; import java.util.List;"
+    },
+    "9": {
+      "content": "import java.util.ArrayList;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "10": {
+      "content": "import java.util.List;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "11": {
+      "content": "",
+      "matching_line": 10,
+      "context": ""
+    },
+    "12": {
+      "content": "import org.eclipse.jface.preference.IPreferenceStore;",
+      "matching_line": -1,
+      "context": "import java.util.List;  import org.eclipse.jface.text.rules.EndOfLineRule; import org.eclipse.jface.text.rules.SingleLineRule;"
+    },
+    "13": {
+      "content": "import org.eclipse.jface.text.rules.EndOfLineRule;",
+      "matching_line": 12,
+      "context": ""
+    },
+    "14": {
+      "content": "import org.eclipse.jface.text.rules.SingleLineRule;",
+      "matching_line": 16,
+      "context": ""
+    },
+    "15": {
+      "content": "import org.eclipse.jface.text.rules.Token;",
+      "matching_line": 17,
+      "context": ""
+    },
+    "16": {
+      "content": "import org.eclipse.jface.text.rules.WhitespaceRule;",
+      "matching_line": 18,
+      "context": ""
+    },
+    "17": {
+      "content": "import org.eclipse.jface.text.rules.WordRule;",
+      "matching_line": 19,
+      "context": ""
+    },
+    "18": {
+      "content": "",
+      "matching_line": 20,
+      "context": ""
+    },
+    "19": {
+      "content": "import org.eclipse.jdt.ui.text.IColorManager;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "20": {
+      "content": "import org.eclipse.jdt.ui.text.IJavaColorConstants;",
+      "matching_line": 23,
+      "context": ""
+    },
+    "21": {
+      "content": "",
+      "matching_line": 24,
+      "context": ""
+    },
+    "22": {
+      "content": "import org.eclipse.jdt.internal.ui.text.AbstractJavaScanner;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jdt.ui.text.IJavaColorConstants;  import org.eclipse.jdt.internal.ui.text.JavaWhitespaceDetector; import org.eclipse.jdt.internal.ui.text.JavaWordDetector;"
+    },
+    "23": {
+      "content": "import org.eclipse.jdt.internal.ui.text.JavaWhitespaceDetector;",
+      "matching_line": 25,
+      "context": ""
+    },
+    "24": {
+      "content": "import org.eclipse.jdt.internal.ui.text.JavaWordDetector;",
+      "matching_line": 26,
+      "context": ""
+    },
+    "25": {
+      "content": "",
+      "matching_line": 27,
+      "context": ""
+    },
+    "26": {
+      "content": "",
+      "matching_line": 28,
+      "context": ""
+    },
+    "27": {
+      "content": "/**",
+      "matching_line": 29,
+      "context": ""
+    },
+    "28": {
+      "content": "* A Java code scanner.",
+      "matching_line": 30,
+      "context": ""
+    },
+    "29": {
+      "content": "*/",
+      "matching_line": 31,
+      "context": ""
+    },
+    "30": {
+      "content": "public final class JavaCodeScanner extends AbstractJavaScanner {",
+      "matching_line": -1,
+      "context": "* A Java code scanner. */  "
+    },
+    "31": {
+      "content": "",
+      "matching_line": 33,
+      "context": ""
+    },
+    "32": {
+      "content": "",
+      "matching_line": 34,
+      "context": ""
+    },
+    "33": {
+      "content": "private static String[] fgKeywords= {",
+      "matching_line": 35,
+      "context": ""
+    },
+    "34": {
+      "content": "\"abstract\", //$NON-NLS-1$",
+      "matching_line": 36,
+      "context": ""
+    },
+    "35": {
+      "content": "\"break\", //$NON-NLS-1$",
+      "matching_line": 37,
+      "context": ""
+    },
+    "36": {
+      "content": "\"case\", \"catch\", \"class\", \"const\", \"continue\", //$NON-NLS-5$ //$NON-NLS-4$ //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 38,
+      "context": ""
+    },
+    "37": {
+      "content": "\"default\", \"do\", //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 39,
+      "context": ""
+    },
+    "38": {
+      "content": "\"else\", \"extends\", //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 40,
+      "context": ""
+    },
+    "39": {
+      "content": "\"final\", \"finally\", \"for\", //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 41,
+      "context": ""
+    },
+    "40": {
+      "content": "\"goto\", //$NON-NLS-1$",
+      "matching_line": 42,
+      "context": ""
+    },
+    "41": {
+      "content": "\"if\", \"implements\", \"import\", \"instanceof\", \"interface\", //$NON-NLS-5$ //$NON-NLS-4$ //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 43,
+      "context": ""
+    },
+    "42": {
+      "content": "\"native\", \"new\", //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 44,
+      "context": ""
+    },
+    "43": {
+      "content": "\"package\", \"private\", \"protected\", \"public\", //$NON-NLS-4$ //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 45,
+      "context": ""
+    },
+    "44": {
+      "content": "\"return\", //$NON-NLS-1$",
+      "matching_line": 46,
+      "context": ""
+    },
+    "45": {
+      "content": "\"static\", \"super\", \"switch\", \"synchronized\", //$NON-NLS-4$ //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 47,
+      "context": ""
+    },
+    "46": {
+      "content": "\"this\", \"throw\", \"throws\", \"transient\", \"try\", //$NON-NLS-5$ //$NON-NLS-4$ //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 48,
+      "context": ""
+    },
+    "47": {
+      "content": "\"volatile\", //$NON-NLS-1$",
+      "matching_line": 49,
+      "context": ""
+    },
+    "48": {
+      "content": "\"while\" //$NON-NLS-1$",
+      "matching_line": 50,
+      "context": ""
+    },
+    "49": {
+      "content": "};",
+      "matching_line": 51,
+      "context": ""
+    },
+    "50": {
+      "content": "",
+      "matching_line": 52,
+      "context": ""
+    },
+    "51": {
+      "content": "private static String[] fgTypes= { \"void\", \"boolean\", \"char\", \"byte\", \"short\", \"strictfp\", \"int\", \"long\", \"float\", \"double\" }; //$NON-NLS-1$ //$NON-NLS-5$ //$NON-NLS-7$ //$NON-NLS-6$ //$NON-NLS-8$ //$NON-NLS-9$  //$NON-NLS-10$ //$NON-NLS-3$ //$NON-NLS-4$ //$NON-NLS-2$",
+      "matching_line": 53,
+      "context": ""
+    },
+    "52": {
+      "content": "",
+      "matching_line": 54,
+      "context": ""
+    },
+    "53": {
+      "content": "private static String[] fgConstants= { \"false\", \"null\", \"true\" }; //$NON-NLS-3$ //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": 55,
+      "context": ""
+    },
+    "54": {
+      "content": "",
+      "matching_line": 56,
+      "context": ""
+    },
+    "55": {
+      "content": "",
+      "matching_line": 57,
+      "context": ""
+    },
+    "56": {
+      "content": "private String[] fgTokenProperties= {",
+      "matching_line": -1,
+      "context": "  IJavaColorConstants.JAVA_KEYWORD, IJavaColorConstants.JAVA_TYPE,"
+    },
+    "57": {
+      "content": "IJavaColorConstants.JAVA_KEYWORD,",
+      "matching_line": -1,
+      "context": " private String[] fgTokenProperties= { IJavaColorConstants.JAVA_TYPE, IJavaColorConstants.JAVA_STRING,"
+    },
+    "58": {
+      "content": "IJavaColorConstants.JAVA_TYPE,",
+      "matching_line": -1,
+      "context": "private String[] fgTokenProperties= { IJavaColorConstants.JAVA_KEYWORD, IJavaColorConstants.JAVA_STRING, IJavaColorConstants.JAVA_DEFAULT"
+    },
+    "59": {
+      "content": "IJavaColorConstants.JAVA_STRING,",
+      "matching_line": -1,
+      "context": "IJavaColorConstants.JAVA_KEYWORD, IJavaColorConstants.JAVA_TYPE, IJavaColorConstants.JAVA_DEFAULT };"
+    },
+    "60": {
+      "content": "IJavaColorConstants.JAVA_DEFAULT",
+      "matching_line": -1,
+      "context": "IJavaColorConstants.JAVA_TYPE, IJavaColorConstants.JAVA_STRING, }; "
+    },
+    "61": {
+      "content": "};",
+      "matching_line": -1,
+      "context": "IJavaColorConstants.JAVA_STRING, IJavaColorConstants.JAVA_DEFAULT  /**"
+    },
+    "62": {
+      "content": "",
+      "matching_line": 64,
+      "context": ""
+    },
+    "63": {
+      "content": "/**",
+      "matching_line": 65,
+      "context": ""
+    },
+    "64": {
+      "content": "* Creates a Java code scanner",
+      "matching_line": 66,
+      "context": ""
+    },
+    "65": {
+      "content": "*/",
+      "matching_line": 67,
+      "context": ""
+    },
+    "66": {
+      "content": "public JavaCodeScanner(IColorManager manager, IPreferenceStore store) {",
+      "matching_line": -1,
+      "context": "* Creates a Java code scanner */ super(manager, store); initialize();"
+    },
+    "67": {
+      "content": "super(manager, store);",
+      "matching_line": -1,
+      "context": "*/ public JavaCodeScanner(IColorManager manager, IPreferenceStore store) { initialize(); }"
+    },
+    "68": {
+      "content": "initialize();",
+      "matching_line": -1,
+      "context": "public JavaCodeScanner(IColorManager manager, IPreferenceStore store) { super(manager, store); } "
+    },
+    "69": {
+      "content": "}",
+      "matching_line": 82,
+      "context": ""
+    },
+    "70": {
+      "content": "",
+      "matching_line": 83,
+      "context": ""
+    },
+    "71": {
+      "content": "/*",
+      "matching_line": -1,
+      "context": "}  * @see AbstractJavaScanner#getTokenProperties() */"
+    },
+    "72": {
+      "content": "* @see AbstractJavaScanner#getTokenProperties()",
+      "matching_line": -1,
+      "context": " /* */ protected String[] getTokenProperties() {"
+    },
+    "73": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/* * @see AbstractJavaScanner#getTokenProperties() protected String[] getTokenProperties() { return fgTokenProperties;"
+    },
+    "74": {
+      "content": "protected String[] getTokenProperties() {",
+      "matching_line": -1,
+      "context": "* @see AbstractJavaScanner#getTokenProperties() */ return fgTokenProperties; }"
+    },
+    "75": {
+      "content": "return fgTokenProperties;",
+      "matching_line": -1,
+      "context": "*/ protected String[] getTokenProperties() { } "
+    },
+    "76": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "protected String[] getTokenProperties() { return fgTokenProperties;  /*"
+    },
+    "77": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return fgTokenProperties; } /* * @see AbstractJavaScanner#createRules()"
+    },
+    "78": {
+      "content": "/*",
+      "matching_line": -1,
+      "context": "}  * @see AbstractJavaScanner#createRules() */"
+    },
+    "79": {
+      "content": "* @see AbstractJavaScanner#createRules()",
+      "matching_line": -1,
+      "context": " /* */ protected List createRules() {"
+    },
+    "80": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/* * @see AbstractJavaScanner#createRules() protected List createRules() { "
+    },
+    "81": {
+      "content": "protected List createRules() {",
+      "matching_line": -1,
+      "context": "* @see AbstractJavaScanner#createRules() */  List rules= new ArrayList();"
+    },
+    "82": {
+      "content": "",
+      "matching_line": -1,
+      "context": "*/ protected List createRules() { List rules= new ArrayList(); "
+    },
+    "83": {
+      "content": "List rules= new ArrayList();",
+      "matching_line": 85,
+      "context": ""
+    },
+    "84": {
+      "content": "",
+      "matching_line": 86,
+      "context": ""
+    },
+    "85": {
+      "content": "// Add rule for strings and character constants.",
+      "matching_line": -1,
+      "context": "List rules= new ArrayList();  Token token= getToken(IJavaColorConstants.JAVA_STRING); rules.add(new SingleLineRule(\"\\\"\", \"\\\"\", token, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$"
+    },
+    "86": {
+      "content": "Token token= getToken(IJavaColorConstants.JAVA_STRING);",
+      "matching_line": -1,
+      "context": " // Add rule for strings and character constants. rules.add(new SingleLineRule(\"\\\"\", \"\\\"\", token, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$ rules.add(new SingleLineRule(\"'\", \"'\", token, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$"
+    },
+    "87": {
+      "content": "rules.add(new SingleLineRule(\"\\\"\", \"\\\"\", token, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "// Add rule for strings and character constants. Token token= getToken(IJavaColorConstants.JAVA_STRING); rules.add(new SingleLineRule(\"'\", \"'\", token, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$ "
+    },
+    "88": {
+      "content": "rules.add(new SingleLineRule(\"'\", \"'\", token, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "Token token= getToken(IJavaColorConstants.JAVA_STRING); rules.add(new SingleLineRule(\"\\\"\", \"\\\"\", token, '\\\\')); //$NON-NLS-2$ //$NON-NLS-1$  "
+    },
+    "89": {
+      "content": "",
+      "matching_line": 89,
+      "context": ""
+    },
+    "90": {
+      "content": "",
+      "matching_line": 93,
+      "context": ""
+    },
+    "91": {
+      "content": "// Add generic whitespace rule.",
+      "matching_line": 94,
+      "context": ""
+    },
+    "92": {
+      "content": "rules.add(new WhitespaceRule(new JavaWhitespaceDetector()));",
+      "matching_line": 95,
+      "context": ""
+    },
+    "93": {
+      "content": "",
+      "matching_line": 96,
+      "context": ""
+    },
+    "94": {
+      "content": "",
+      "matching_line": -1,
+      "context": "rules.add(new WhitespaceRule(new JavaWhitespaceDetector()));  // Add word rule for keywords, types, and constants. token= getToken(IJavaColorConstants.JAVA_DEFAULT);"
+    },
+    "95": {
+      "content": "// Add word rule for keywords, types, and constants.",
+      "matching_line": 97,
+      "context": ""
+    },
+    "96": {
+      "content": "token= getToken(IJavaColorConstants.JAVA_DEFAULT);",
+      "matching_line": -1,
+      "context": " // Add word rule for keywords, types, and constants. WordRule wordRule= new WordRule(new JavaWordDetector(), token); "
+    },
+    "97": {
+      "content": "WordRule wordRule= new WordRule(new JavaWordDetector(), token);",
+      "matching_line": -1,
+      "context": "// Add word rule for keywords, types, and constants. token= getToken(IJavaColorConstants.JAVA_DEFAULT);  token= getToken(IJavaColorConstants.JAVA_KEYWORD);"
+    },
+    "98": {
+      "content": "",
+      "matching_line": -1,
+      "context": "token= getToken(IJavaColorConstants.JAVA_DEFAULT); WordRule wordRule= new WordRule(new JavaWordDetector(), token); token= getToken(IJavaColorConstants.JAVA_KEYWORD); for (int i=0; i<fgKeywords.length; i++)"
+    },
+    "99": {
+      "content": "token= getToken(IJavaColorConstants.JAVA_KEYWORD);",
+      "matching_line": -1,
+      "context": "WordRule wordRule= new WordRule(new JavaWordDetector(), token);  for (int i=0; i<fgKeywords.length; i++) wordRule.addWord(fgKeywords[i], token);"
+    },
+    "100": {
+      "content": "for (int i=0; i<fgKeywords.length; i++)",
+      "matching_line": 99,
+      "context": ""
+    },
+    "101": {
+      "content": "wordRule.addWord(fgKeywords[i], token);",
+      "matching_line": -1,
+      "context": "token= getToken(IJavaColorConstants.JAVA_KEYWORD); for (int i=0; i<fgKeywords.length; i++)  token= getToken(IJavaColorConstants.JAVA_TYPE);"
+    },
+    "102": {
+      "content": "",
+      "matching_line": -1,
+      "context": "for (int i=0; i<fgKeywords.length; i++) wordRule.addWord(fgKeywords[i], token); token= getToken(IJavaColorConstants.JAVA_TYPE); for (int i=0; i<fgTypes.length; i++)"
+    },
+    "103": {
+      "content": "token= getToken(IJavaColorConstants.JAVA_TYPE);",
+      "matching_line": -1,
+      "context": "wordRule.addWord(fgKeywords[i], token);  for (int i=0; i<fgTypes.length; i++) wordRule.addWord(fgTypes[i], token);"
+    },
+    "104": {
+      "content": "for (int i=0; i<fgTypes.length; i++)",
+      "matching_line": 101,
+      "context": ""
+    },
+    "105": {
+      "content": "wordRule.addWord(fgTypes[i], token);",
+      "matching_line": -1,
+      "context": "token= getToken(IJavaColorConstants.JAVA_TYPE); for (int i=0; i<fgTypes.length; i++) for (int i=0; i<fgConstants.length; i++) wordRule.addWord(fgConstants[i], token);"
+    },
+    "106": {
+      "content": "for (int i=0; i<fgConstants.length; i++)",
+      "matching_line": 103,
+      "context": ""
+    },
+    "107": {
+      "content": "wordRule.addWord(fgConstants[i], token);",
+      "matching_line": -1,
+      "context": "wordRule.addWord(fgTypes[i], token); for (int i=0; i<fgConstants.length; i++)  rules.add(wordRule);"
+    },
+    "108": {
+      "content": "",
+      "matching_line": -1,
+      "context": "for (int i=0; i<fgConstants.length; i++) wordRule.addWord(fgConstants[i], token); rules.add(wordRule); "
+    },
+    "109": {
+      "content": "rules.add(wordRule);",
+      "matching_line": 105,
+      "context": ""
+    },
+    "110": {
+      "content": "",
+      "matching_line": 106,
+      "context": ""
+    },
+    "111": {
+      "content": "setDefaultReturnToken(getToken(IJavaColorConstants.JAVA_DEFAULT));",
+      "matching_line": -1,
+      "context": "rules.add(wordRule);  return rules; }"
+    },
+    "112": {
+      "content": "return rules;",
+      "matching_line": -1,
+      "context": " setDefaultReturnToken(getToken(IJavaColorConstants.JAVA_DEFAULT)); } }"
+    },
+    "113": {
+      "content": "}",
+      "matching_line": 122,
+      "context": ""
+    },
+    "114": {
+      "content": "}",
+      "matching_line": 123,
+      "context": ""
+    }
+  }
+}

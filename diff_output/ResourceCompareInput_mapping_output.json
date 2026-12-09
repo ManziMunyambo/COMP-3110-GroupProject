@@ -1,0 +1,1656 @@
+{
+  "file_A": {
+    "1": {
+      "content": "/*",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "* Licensed Materials - Property of IBM,",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "* WebSphere Studio Workbench",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* (c) Copyright IBM Corp 2001",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "*/",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "package org.eclipse.compare.internal;",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.jface.viewers.ISelection;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.core.resources.*;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "import org.eclipse.core.runtime.IProgressMonitor;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "import org.eclipse.compare.*;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "import org.eclipse.compare.structuremergeviewer.*;",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "",
+      "matching_line": 16,
+      "context": ""
+    },
+    "17": {
+      "content": "/**",
+      "matching_line": 17,
+      "context": ""
+    },
+    "18": {
+      "content": "* A two-way or three-way compare for arbitrary IResources.",
+      "matching_line": 18,
+      "context": ""
+    },
+    "19": {
+      "content": "*/",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "class ResourceCompareInput extends CompareEditorInput {",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "",
+      "matching_line": 21,
+      "context": ""
+    },
+    "22": {
+      "content": "private ISelection fSelection;",
+      "matching_line": -1,
+      "context": "class ResourceCompareInput extends CompareEditorInput {   private class MyDiffNode extends DiffNode {"
+    },
+    "23": {
+      "content": "",
+      "matching_line": 32,
+      "context": ""
+    },
+    "24": {
+      "content": "private class MyDiffNode extends DiffNode {",
+      "matching_line": 33,
+      "context": ""
+    },
+    "25": {
+      "content": "public MyDiffNode(IDiffContainer parent, int description, ITypedElement ancestor, ITypedElement left, ITypedElement right) {",
+      "matching_line": 34,
+      "context": ""
+    },
+    "26": {
+      "content": "super(parent, description, ancestor, left, right);",
+      "matching_line": 35,
+      "context": ""
+    },
+    "27": {
+      "content": "}",
+      "matching_line": 36,
+      "context": ""
+    },
+    "28": {
+      "content": "protected void fireChange() {",
+      "matching_line": 37,
+      "context": ""
+    },
+    "29": {
+      "content": "super.fireChange();",
+      "matching_line": 38,
+      "context": ""
+    },
+    "30": {
+      "content": "setDirty(true);",
+      "matching_line": 39,
+      "context": ""
+    },
+    "31": {
+      "content": "}",
+      "matching_line": 40,
+      "context": ""
+    },
+    "32": {
+      "content": "}",
+      "matching_line": 41,
+      "context": ""
+    },
+    "33": {
+      "content": "",
+      "matching_line": 42,
+      "context": ""
+    },
+    "34": {
+      "content": "/**",
+      "matching_line": 43,
+      "context": ""
+    },
+    "35": {
+      "content": "* Creates an compare editor input for the given selection.",
+      "matching_line": 44,
+      "context": ""
+    },
+    "36": {
+      "content": "*/",
+      "matching_line": 45,
+      "context": ""
+    },
+    "37": {
+      "content": "ResourceCompareInput(CompareConfiguration config, ISelection selection) {",
+      "matching_line": -1,
+      "context": "* Creates an compare editor input for the given selection. */ super(config); fSelection= selection;"
+    },
+    "38": {
+      "content": "super(config);",
+      "matching_line": 47,
+      "context": ""
+    },
+    "39": {
+      "content": "fSelection= selection;",
+      "matching_line": -1,
+      "context": "ResourceCompareInput(CompareConfiguration config, ISelection selection) { super(config); } "
+    },
+    "40": {
+      "content": "}",
+      "matching_line": 48,
+      "context": ""
+    },
+    "41": {
+      "content": "",
+      "matching_line": 49,
+      "context": ""
+    },
+    "42": {
+      "content": "/**",
+      "matching_line": 50,
+      "context": ""
+    },
+    "43": {
+      "content": "* Performs a two-way or three-way diff on the current selection.",
+      "matching_line": -1,
+      "context": " /** */ public Object prepareInput(IProgressMonitor pm) {"
+    },
+    "44": {
+      "content": "*/",
+      "matching_line": 52,
+      "context": ""
+    },
+    "45": {
+      "content": "public Object prepareInput(IProgressMonitor pm) {",
+      "matching_line": -1,
+      "context": "* Performs a two-way or three-way diff on the current selection. */  try {"
+    },
+    "46": {
+      "content": "",
+      "matching_line": 54,
+      "context": ""
+    },
+    "47": {
+      "content": "try {",
+      "matching_line": -1,
+      "context": "public Object prepareInput(IProgressMonitor pm) {  pm.beginTask(\"Comparing:\", IProgressMonitor.UNKNOWN); "
+    },
+    "48": {
+      "content": "pm.beginTask(\"Comparing:\", IProgressMonitor.UNKNOWN);",
+      "matching_line": -1,
+      "context": " try {  IResource[] selection= Utilities.getResources(fSelection);"
+    },
+    "49": {
+      "content": "",
+      "matching_line": 58,
+      "context": ""
+    },
+    "50": {
+      "content": "IResource[] selection= Utilities.getResources(fSelection);",
+      "matching_line": -1,
+      "context": "pm.beginTask(\"Comparing:\", IProgressMonitor.UNKNOWN);   if (selection.length < 2 || selection.length > 3) {"
+    },
+    "51": {
+      "content": "",
+      "matching_line": 60,
+      "context": ""
+    },
+    "52": {
+      "content": "if (selection.length < 2 || selection.length > 3) {",
+      "matching_line": -1,
+      "context": "IResource[] selection= Utilities.getResources(fSelection);  setMessage(\"Selection must contain two or three resources\"); return null;"
+    },
+    "53": {
+      "content": "setMessage(\"Selection must contain two or three resources\");",
+      "matching_line": -1,
+      "context": " if (selection.length < 2 || selection.length > 3) { return null; }"
+    },
+    "54": {
+      "content": "return null;",
+      "matching_line": -1,
+      "context": "if (selection.length < 2 || selection.length > 3) { setMessage(\"Selection must contain two or three resources\"); } "
+    },
+    "55": {
+      "content": "}",
+      "matching_line": 66,
+      "context": ""
+    },
+    "56": {
+      "content": "",
+      "matching_line": 67,
+      "context": ""
+    },
+    "57": {
+      "content": "boolean threeWay= selection.length == 3;",
+      "matching_line": -1,
+      "context": "}   IResource lr= selection[0];"
+    },
+    "58": {
+      "content": "",
+      "matching_line": 71,
+      "context": ""
+    },
+    "59": {
+      "content": "IResource lr= selection[0];",
+      "matching_line": -1,
+      "context": "boolean threeWay= selection.length == 3;  IResource rr= selection[1]; if (threeWay) {"
+    },
+    "60": {
+      "content": "IResource rr= selection[1];",
+      "matching_line": -1,
+      "context": " IResource lr= selection[0]; if (threeWay) { lr= selection[1];"
+    },
+    "61": {
+      "content": "if (threeWay) {",
+      "matching_line": -1,
+      "context": "IResource lr= selection[0]; IResource rr= selection[1]; lr= selection[1]; rr= selection[2];"
+    },
+    "62": {
+      "content": "lr= selection[1];",
+      "matching_line": -1,
+      "context": "IResource rr= selection[1]; if (threeWay) { rr= selection[2]; }"
+    },
+    "63": {
+      "content": "rr= selection[2];",
+      "matching_line": -1,
+      "context": "if (threeWay) { lr= selection[1]; } "
+    },
+    "64": {
+      "content": "}",
+      "matching_line": 81,
+      "context": ""
+    },
+    "65": {
+      "content": "",
+      "matching_line": 82,
+      "context": ""
+    },
+    "66": {
+      "content": "IStructureComparator ancestor= null;",
+      "matching_line": -1,
+      "context": "}  IStructureComparator left= getStructure(lr); IStructureComparator right= getStructure(rr);"
+    },
+    "67": {
+      "content": "IStructureComparator left= getStructure(lr);",
+      "matching_line": -1,
+      "context": " IStructureComparator ancestor= null; IStructureComparator right= getStructure(rr); "
+    },
+    "68": {
+      "content": "IStructureComparator right= getStructure(rr);",
+      "matching_line": -1,
+      "context": "IStructureComparator ancestor= null; IStructureComparator left= getStructure(lr);  if (right == null || left == null) {"
+    },
+    "69": {
+      "content": "",
+      "matching_line": -1,
+      "context": "IStructureComparator left= getStructure(lr); IStructureComparator right= getStructure(rr); if (right == null || left == null) { setMessage(\"Selected resources must be of same type\");"
+    },
+    "70": {
+      "content": "if (right == null || left == null) {",
+      "matching_line": -1,
+      "context": "IStructureComparator right= getStructure(rr);  setMessage(\"Selected resources must be of same type\"); return null;"
+    },
+    "71": {
+      "content": "setMessage(\"Selected resources must be of same type\");",
+      "matching_line": -1,
+      "context": " if (right == null || left == null) { return null; }"
+    },
+    "72": {
+      "content": "return null;",
+      "matching_line": -1,
+      "context": "if (right == null || left == null) { setMessage(\"Selected resources must be of same type\"); } "
+    },
+    "73": {
+      "content": "}",
+      "matching_line": 84,
+      "context": ""
+    },
+    "74": {
+      "content": "",
+      "matching_line": 85,
+      "context": ""
+    },
+    "75": {
+      "content": "CompareConfiguration cc= (CompareConfiguration) getCompareConfiguration();",
+      "matching_line": -1,
+      "context": "}   String leftLabel= lr.getName();"
+    },
+    "76": {
+      "content": "",
+      "matching_line": 94,
+      "context": ""
+    },
+    "77": {
+      "content": "String leftLabel= lr.getName();",
+      "matching_line": -1,
+      "context": "CompareConfiguration cc= (CompareConfiguration) getCompareConfiguration();  cc.setLeftLabel(leftLabel); cc.setLeftImage(CompareUIPlugin.getImage(lr));"
+    },
+    "78": {
+      "content": "cc.setLeftLabel(leftLabel);",
+      "matching_line": -1,
+      "context": " String leftLabel= lr.getName(); cc.setLeftImage(CompareUIPlugin.getImage(lr)); "
+    },
+    "79": {
+      "content": "cc.setLeftImage(CompareUIPlugin.getImage(lr));",
+      "matching_line": -1,
+      "context": "String leftLabel= lr.getName(); cc.setLeftLabel(leftLabel);  String rightLabel= rr.getName();"
+    },
+    "80": {
+      "content": "",
+      "matching_line": -1,
+      "context": "cc.setLeftLabel(leftLabel); cc.setLeftImage(CompareUIPlugin.getImage(lr)); String rightLabel= rr.getName(); cc.setRightLabel(rightLabel);"
+    },
+    "81": {
+      "content": "String rightLabel= rr.getName();",
+      "matching_line": -1,
+      "context": "cc.setLeftImage(CompareUIPlugin.getImage(lr));  cc.setRightLabel(rightLabel); cc.setRightImage(CompareUIPlugin.getImage(rr));"
+    },
+    "82": {
+      "content": "cc.setRightLabel(rightLabel);",
+      "matching_line": -1,
+      "context": " String rightLabel= rr.getName(); cc.setRightImage(CompareUIPlugin.getImage(rr)); "
+    },
+    "83": {
+      "content": "cc.setRightImage(CompareUIPlugin.getImage(rr));",
+      "matching_line": -1,
+      "context": "String rightLabel= rr.getName(); cc.setRightLabel(rightLabel);  StringBuffer title= new StringBuffer();"
+    },
+    "84": {
+      "content": "",
+      "matching_line": -1,
+      "context": "cc.setRightLabel(rightLabel); cc.setRightImage(CompareUIPlugin.getImage(rr)); StringBuffer title= new StringBuffer(); title.append(\"Compare (\");"
+    },
+    "85": {
+      "content": "StringBuffer title= new StringBuffer();",
+      "matching_line": -1,
+      "context": "cc.setRightImage(CompareUIPlugin.getImage(rr));  title.append(\"Compare (\"); if (threeWay) {"
+    },
+    "86": {
+      "content": "title.append(\"Compare (\");",
+      "matching_line": -1,
+      "context": " StringBuffer title= new StringBuffer(); if (threeWay) { IResource ar= selection[0];"
+    },
+    "87": {
+      "content": "if (threeWay) {",
+      "matching_line": -1,
+      "context": "StringBuffer title= new StringBuffer(); title.append(\"Compare (\"); IResource ar= selection[0]; ancestor= getStructure(ar);"
+    },
+    "88": {
+      "content": "IResource ar= selection[0];",
+      "matching_line": -1,
+      "context": "title.append(\"Compare (\"); if (threeWay) { ancestor= getStructure(ar); String ancestorLabel= ar.getName();"
+    },
+    "89": {
+      "content": "ancestor= getStructure(ar);",
+      "matching_line": -1,
+      "context": "if (threeWay) { IResource ar= selection[0]; String ancestorLabel= ar.getName(); cc.setAncestorLabel(ancestorLabel);"
+    },
+    "90": {
+      "content": "String ancestorLabel= ar.getName();",
+      "matching_line": -1,
+      "context": "IResource ar= selection[0]; ancestor= getStructure(ar); cc.setAncestorLabel(ancestorLabel); cc.setAncestorImage(CompareUIPlugin.getImage(ar));"
+    },
+    "91": {
+      "content": "cc.setAncestorLabel(ancestorLabel);",
+      "matching_line": -1,
+      "context": "ancestor= getStructure(ar); String ancestorLabel= ar.getName(); cc.setAncestorImage(CompareUIPlugin.getImage(ar)); title.append(ancestorLabel);"
+    },
+    "92": {
+      "content": "cc.setAncestorImage(CompareUIPlugin.getImage(ar));",
+      "matching_line": -1,
+      "context": "String ancestorLabel= ar.getName(); cc.setAncestorLabel(ancestorLabel); title.append(ancestorLabel); title.append(\"-\");"
+    },
+    "93": {
+      "content": "title.append(ancestorLabel);",
+      "matching_line": -1,
+      "context": "cc.setAncestorLabel(ancestorLabel); cc.setAncestorImage(CompareUIPlugin.getImage(ar)); title.append(\"-\"); }"
+    },
+    "94": {
+      "content": "title.append(\"-\");",
+      "matching_line": -1,
+      "context": "cc.setAncestorImage(CompareUIPlugin.getImage(ar)); title.append(ancestorLabel); } title.append(leftLabel);"
+    },
+    "95": {
+      "content": "}",
+      "matching_line": 102,
+      "context": ""
+    },
+    "96": {
+      "content": "title.append(leftLabel);",
+      "matching_line": -1,
+      "context": "title.append(\"-\"); } title.append(\"-\"); title.append(rightLabel);"
+    },
+    "97": {
+      "content": "title.append(\"-\");",
+      "matching_line": -1,
+      "context": "} title.append(leftLabel); title.append(rightLabel); title.append(\")\");"
+    },
+    "98": {
+      "content": "title.append(rightLabel);",
+      "matching_line": -1,
+      "context": "title.append(leftLabel); title.append(\"-\"); title.append(\")\"); setTitle(title.toString());"
+    },
+    "99": {
+      "content": "title.append(\")\");",
+      "matching_line": -1,
+      "context": "title.append(\"-\"); title.append(rightLabel); setTitle(title.toString()); "
+    },
+    "100": {
+      "content": "setTitle(title.toString());",
+      "matching_line": -1,
+      "context": "title.append(rightLabel); title.append(\")\");  Differencer d= new Differencer() {"
+    },
+    "101": {
+      "content": "",
+      "matching_line": -1,
+      "context": "title.append(\")\"); setTitle(title.toString()); Differencer d= new Differencer() { protected Object visit(Object parent, int description, Object ancestor, Object left, Object right) {"
+    },
+    "102": {
+      "content": "Differencer d= new Differencer() {",
+      "matching_line": -1,
+      "context": "setTitle(title.toString());  protected Object visit(Object parent, int description, Object ancestor, Object left, Object right) { return new MyDiffNode((IDiffContainer) parent, description, (ITypedElement)ancestor, (ITypedElement)left, (ITypedElement)right);"
+    },
+    "103": {
+      "content": "protected Object visit(Object parent, int description, Object ancestor, Object left, Object right) {",
+      "matching_line": -1,
+      "context": " Differencer d= new Differencer() { return new MyDiffNode((IDiffContainer) parent, description, (ITypedElement)ancestor, (ITypedElement)left, (ITypedElement)right); }"
+    },
+    "104": {
+      "content": "return new MyDiffNode((IDiffContainer) parent, description, (ITypedElement)ancestor, (ITypedElement)left, (ITypedElement)right);",
+      "matching_line": -1,
+      "context": "Differencer d= new Differencer() { protected Object visit(Object parent, int description, Object ancestor, Object left, Object right) { } };"
+    },
+    "105": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "protected Object visit(Object parent, int description, Object ancestor, Object left, Object right) { return new MyDiffNode((IDiffContainer) parent, description, (ITypedElement)ancestor, (ITypedElement)left, (ITypedElement)right); }; "
+    },
+    "106": {
+      "content": "};",
+      "matching_line": -1,
+      "context": "return new MyDiffNode((IDiffContainer) parent, description, (ITypedElement)ancestor, (ITypedElement)left, (ITypedElement)right); }  return d.findDifferences(threeWay, pm, null, ancestor, left, right);"
+    },
+    "107": {
+      "content": "",
+      "matching_line": -1,
+      "context": "} }; return d.findDifferences(threeWay, pm, null, ancestor, left, right); "
+    },
+    "108": {
+      "content": "return d.findDifferences(threeWay, pm, null, ancestor, left, right);",
+      "matching_line": -1,
+      "context": "};   } finally {"
+    },
+    "109": {
+      "content": "",
+      "matching_line": -1,
+      "context": " return d.findDifferences(threeWay, pm, null, ancestor, left, right); } finally { pm.done();"
+    },
+    "110": {
+      "content": "} finally {",
+      "matching_line": -1,
+      "context": "return d.findDifferences(threeWay, pm, null, ancestor, left, right);  pm.done(); }"
+    },
+    "111": {
+      "content": "pm.done();",
+      "matching_line": -1,
+      "context": " } finally { } }"
+    },
+    "112": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} finally { pm.done(); } "
+    },
+    "113": {
+      "content": "}",
+      "matching_line": 104,
+      "context": ""
+    },
+    "114": {
+      "content": "",
+      "matching_line": 105,
+      "context": ""
+    },
+    "115": {
+      "content": "/**",
+      "matching_line": 106,
+      "context": ""
+    },
+    "116": {
+      "content": "* Creates a <code>IStructureComparator</code> for the given input.",
+      "matching_line": 107,
+      "context": ""
+    },
+    "117": {
+      "content": "* Returns <code>null</code> if no <code>IStructureComparator</code>",
+      "matching_line": 108,
+      "context": ""
+    },
+    "118": {
+      "content": "* can be found for the <code>IResource</code>.",
+      "matching_line": 109,
+      "context": ""
+    },
+    "119": {
+      "content": "*/",
+      "matching_line": 110,
+      "context": ""
+    },
+    "120": {
+      "content": "private IStructureComparator getStructure(IResource input) {",
+      "matching_line": 111,
+      "context": ""
+    },
+    "121": {
+      "content": "",
+      "matching_line": 112,
+      "context": ""
+    },
+    "122": {
+      "content": "if (input instanceof IContainer)",
+      "matching_line": 113,
+      "context": ""
+    },
+    "123": {
+      "content": "return new ResourceNode(input);",
+      "matching_line": 114,
+      "context": ""
+    },
+    "124": {
+      "content": "",
+      "matching_line": 115,
+      "context": ""
+    },
+    "125": {
+      "content": "if (input instanceof IFile) {",
+      "matching_line": 116,
+      "context": ""
+    },
+    "126": {
+      "content": "ResourceNode rn= new ResourceNode(input);",
+      "matching_line": 117,
+      "context": ""
+    },
+    "127": {
+      "content": "IFile file= (IFile) input;",
+      "matching_line": 118,
+      "context": ""
+    },
+    "128": {
+      "content": "String type= normalizeCase(file.getFileExtension());",
+      "matching_line": 119,
+      "context": ""
+    },
+    "129": {
+      "content": "if (\"JAR\".equals(type) || \"ZIP\".equals(type)) {\t// FIXME",
+      "matching_line": -1,
+      "context": "IFile file= (IFile) input; String type= normalizeCase(file.getFileExtension());  return new ZipStructureCreator().getStructure(rn);"
+    },
+    "130": {
+      "content": "",
+      "matching_line": -1,
+      "context": "String type= normalizeCase(file.getFileExtension()); if (\"JAR\".equals(type) || \"ZIP\".equals(type)) {\t// FIXME return new ZipStructureCreator().getStructure(rn); "
+    },
+    "131": {
+      "content": "return new ZipStructureCreator().getStructure(rn);",
+      "matching_line": 121,
+      "context": ""
+    },
+    "132": {
+      "content": "",
+      "matching_line": -1,
+      "context": " return new ZipStructureCreator().getStructure(rn); //\t\t\t\tIStructureCreatorDescriptor scd= CompareUIPlugin.getStructureCreator(type); //\t\t\t\tif (scd != null) {"
+    },
+    "133": {
+      "content": "//\t\t\t\tIStructureCreatorDescriptor scd= CompareUIPlugin.getStructureCreator(type);",
+      "matching_line": -1,
+      "context": "return new ZipStructureCreator().getStructure(rn);  //\t\t\t\tif (scd != null) { //\t\t\t\t\tIStructureCreator sc= scd.createStructureCreator();"
+    },
+    "134": {
+      "content": "//\t\t\t\tif (scd != null) {",
+      "matching_line": -1,
+      "context": " //\t\t\t\tIStructureCreatorDescriptor scd= CompareUIPlugin.getStructureCreator(type); //\t\t\t\t\tIStructureCreator sc= scd.createStructureCreator(); //\t\t\t\t\tif (sc != null)"
+    },
+    "135": {
+      "content": "//\t\t\t\t\tIStructureCreator sc= scd.createStructureCreator();",
+      "matching_line": -1,
+      "context": "//\t\t\t\tIStructureCreatorDescriptor scd= CompareUIPlugin.getStructureCreator(type); //\t\t\t\tif (scd != null) { //\t\t\t\t\tif (sc != null) //\t\t\t\t\t\treturn sc.getStructure(rn);"
+    },
+    "136": {
+      "content": "//\t\t\t\t\tif (sc != null)",
+      "matching_line": -1,
+      "context": "//\t\t\t\tif (scd != null) { //\t\t\t\t\tIStructureCreator sc= scd.createStructureCreator(); //\t\t\t\t\t\treturn sc.getStructure(rn); //\t\t\t\t}"
+    },
+    "137": {
+      "content": "//\t\t\t\t\t\treturn sc.getStructure(rn);",
+      "matching_line": -1,
+      "context": "//\t\t\t\t\tIStructureCreator sc= scd.createStructureCreator(); //\t\t\t\t\tif (sc != null) //\t\t\t\t} }"
+    },
+    "138": {
+      "content": "//\t\t\t\t}",
+      "matching_line": -1,
+      "context": "//\t\t\t\t\tif (sc != null) //\t\t\t\t\t\treturn sc.getStructure(rn); } return rn;"
+    },
+    "139": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "//\t\t\t\t\t\treturn sc.getStructure(rn); //\t\t\t\t} return rn; }"
+    },
+    "140": {
+      "content": "return rn;",
+      "matching_line": 122,
+      "context": ""
+    },
+    "141": {
+      "content": "}",
+      "matching_line": 123,
+      "context": ""
+    },
+    "142": {
+      "content": "return null;",
+      "matching_line": 124,
+      "context": ""
+    },
+    "143": {
+      "content": "}",
+      "matching_line": 125,
+      "context": ""
+    },
+    "144": {
+      "content": "",
+      "matching_line": 126,
+      "context": ""
+    },
+    "145": {
+      "content": "private static final boolean NORMALIZE_CASE= true;",
+      "matching_line": -1,
+      "context": "}   private static String normalizeCase(String s) {"
+    },
+    "146": {
+      "content": "",
+      "matching_line": 172,
+      "context": ""
+    },
+    "147": {
+      "content": "private static String normalizeCase(String s) {",
+      "matching_line": 173,
+      "context": ""
+    },
+    "148": {
+      "content": "if (NORMALIZE_CASE && s != null)",
+      "matching_line": 174,
+      "context": ""
+    },
+    "149": {
+      "content": "return s.toUpperCase();",
+      "matching_line": 175,
+      "context": ""
+    },
+    "150": {
+      "content": "return s;",
+      "matching_line": 176,
+      "context": ""
+    },
+    "151": {
+      "content": "}",
+      "matching_line": 177,
+      "context": ""
+    },
+    "152": {
+      "content": "}",
+      "matching_line": 178,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "/*",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "* Licensed Materials - Property of IBM,",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "* WebSphere Studio Workbench",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* (c) Copyright IBM Corp 2001",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "*/",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "package org.eclipse.compare.internal;",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.jface.viewers.ISelection;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.core.resources.*;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "import org.eclipse.core.runtime.IProgressMonitor;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "import org.eclipse.compare.*;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "import org.eclipse.compare.structuremergeviewer.*;",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "",
+      "matching_line": 16,
+      "context": ""
+    },
+    "17": {
+      "content": "/**",
+      "matching_line": 17,
+      "context": ""
+    },
+    "18": {
+      "content": "* A two-way or three-way compare for arbitrary IResources.",
+      "matching_line": 18,
+      "context": ""
+    },
+    "19": {
+      "content": "*/",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "class ResourceCompareInput extends CompareEditorInput {",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "",
+      "matching_line": 21,
+      "context": ""
+    },
+    "22": {
+      "content": "private static final boolean NORMALIZE_CASE= true;",
+      "matching_line": -1,
+      "context": "class ResourceCompareInput extends CompareEditorInput {   private boolean fThreeWay= false;"
+    },
+    "23": {
+      "content": "",
+      "matching_line": -1,
+      "context": " private static final boolean NORMALIZE_CASE= true; private boolean fThreeWay= false; private IStructureComparator fAncestor;"
+    },
+    "24": {
+      "content": "private boolean fThreeWay= false;",
+      "matching_line": -1,
+      "context": "private static final boolean NORMALIZE_CASE= true;  private IStructureComparator fAncestor; private IStructureComparator fLeft;"
+    },
+    "25": {
+      "content": "private IStructureComparator fAncestor;",
+      "matching_line": -1,
+      "context": " private boolean fThreeWay= false; private IStructureComparator fLeft; private IStructureComparator fRight;"
+    },
+    "26": {
+      "content": "private IStructureComparator fLeft;",
+      "matching_line": -1,
+      "context": "private boolean fThreeWay= false; private IStructureComparator fAncestor; private IStructureComparator fRight; private IResource fAncestorResource;"
+    },
+    "27": {
+      "content": "private IStructureComparator fRight;",
+      "matching_line": -1,
+      "context": "private IStructureComparator fAncestor; private IStructureComparator fLeft; private IResource fAncestorResource; private IResource fLeftResource;"
+    },
+    "28": {
+      "content": "private IResource fAncestorResource;",
+      "matching_line": -1,
+      "context": "private IStructureComparator fLeft; private IStructureComparator fRight; private IResource fLeftResource; private IResource fRightResource;"
+    },
+    "29": {
+      "content": "private IResource fLeftResource;",
+      "matching_line": -1,
+      "context": "private IStructureComparator fRight; private IResource fAncestorResource; private IResource fRightResource; "
+    },
+    "30": {
+      "content": "private IResource fRightResource;",
+      "matching_line": -1,
+      "context": "private IResource fAncestorResource; private IResource fLeftResource;  "
+    },
+    "31": {
+      "content": "",
+      "matching_line": -1,
+      "context": "private IResource fLeftResource; private IResource fRightResource;  private class MyDiffNode extends DiffNode {"
+    },
+    "32": {
+      "content": "",
+      "matching_line": 23,
+      "context": ""
+    },
+    "33": {
+      "content": "private class MyDiffNode extends DiffNode {",
+      "matching_line": 24,
+      "context": ""
+    },
+    "34": {
+      "content": "public MyDiffNode(IDiffContainer parent, int description, ITypedElement ancestor, ITypedElement left, ITypedElement right) {",
+      "matching_line": 25,
+      "context": ""
+    },
+    "35": {
+      "content": "super(parent, description, ancestor, left, right);",
+      "matching_line": 26,
+      "context": ""
+    },
+    "36": {
+      "content": "}",
+      "matching_line": 27,
+      "context": ""
+    },
+    "37": {
+      "content": "protected void fireChange() {",
+      "matching_line": 28,
+      "context": ""
+    },
+    "38": {
+      "content": "super.fireChange();",
+      "matching_line": 29,
+      "context": ""
+    },
+    "39": {
+      "content": "setDirty(true);",
+      "matching_line": 30,
+      "context": ""
+    },
+    "40": {
+      "content": "}",
+      "matching_line": 31,
+      "context": ""
+    },
+    "41": {
+      "content": "}",
+      "matching_line": 32,
+      "context": ""
+    },
+    "42": {
+      "content": "",
+      "matching_line": 33,
+      "context": ""
+    },
+    "43": {
+      "content": "/**",
+      "matching_line": 34,
+      "context": ""
+    },
+    "44": {
+      "content": "* Creates an compare editor input for the given selection.",
+      "matching_line": 35,
+      "context": ""
+    },
+    "45": {
+      "content": "*/",
+      "matching_line": 36,
+      "context": ""
+    },
+    "46": {
+      "content": "ResourceCompareInput(CompareConfiguration config) {",
+      "matching_line": -1,
+      "context": "* Creates an compare editor input for the given selection. */ super(config); }"
+    },
+    "47": {
+      "content": "super(config);",
+      "matching_line": 38,
+      "context": ""
+    },
+    "48": {
+      "content": "}",
+      "matching_line": 40,
+      "context": ""
+    },
+    "49": {
+      "content": "",
+      "matching_line": 41,
+      "context": ""
+    },
+    "50": {
+      "content": "/**",
+      "matching_line": 42,
+      "context": ""
+    },
+    "51": {
+      "content": "* Returns true if compare can be executed for the given selection.",
+      "matching_line": -1,
+      "context": " /** */ boolean setSelection(ISelection s) {"
+    },
+    "52": {
+      "content": "*/",
+      "matching_line": 44,
+      "context": ""
+    },
+    "53": {
+      "content": "boolean setSelection(ISelection s) {",
+      "matching_line": -1,
+      "context": "* Returns true if compare can be executed for the given selection. */  IResource[] selection= Utilities.getResources(s);"
+    },
+    "54": {
+      "content": "",
+      "matching_line": 46,
+      "context": ""
+    },
+    "55": {
+      "content": "IResource[] selection= Utilities.getResources(s);",
+      "matching_line": -1,
+      "context": "boolean setSelection(ISelection s) {  if (selection.length < 2 || selection.length > 3) return false;"
+    },
+    "56": {
+      "content": "if (selection.length < 2 || selection.length > 3)",
+      "matching_line": -1,
+      "context": " IResource[] selection= Utilities.getResources(s); return false; "
+    },
+    "57": {
+      "content": "return false;",
+      "matching_line": -1,
+      "context": "IResource[] selection= Utilities.getResources(s); if (selection.length < 2 || selection.length > 3)  fThreeWay= selection.length == 3;"
+    },
+    "58": {
+      "content": "",
+      "matching_line": 49,
+      "context": ""
+    },
+    "59": {
+      "content": "fThreeWay= selection.length == 3;",
+      "matching_line": -1,
+      "context": "return false;   fLeftResource= selection[0];"
+    },
+    "60": {
+      "content": "",
+      "matching_line": 51,
+      "context": ""
+    },
+    "61": {
+      "content": "fLeftResource= selection[0];",
+      "matching_line": -1,
+      "context": "fThreeWay= selection.length == 3;  fRightResource= selection[1]; if (fThreeWay) {"
+    },
+    "62": {
+      "content": "fRightResource= selection[1];",
+      "matching_line": -1,
+      "context": " fLeftResource= selection[0]; if (fThreeWay) { fLeftResource= selection[1];"
+    },
+    "63": {
+      "content": "if (fThreeWay) {",
+      "matching_line": -1,
+      "context": "fLeftResource= selection[0]; fRightResource= selection[1]; fLeftResource= selection[1]; fRightResource= selection[2];"
+    },
+    "64": {
+      "content": "fLeftResource= selection[1];",
+      "matching_line": -1,
+      "context": "fRightResource= selection[1]; if (fThreeWay) { fRightResource= selection[2]; }"
+    },
+    "65": {
+      "content": "fRightResource= selection[2];",
+      "matching_line": -1,
+      "context": "if (fThreeWay) { fLeftResource= selection[1]; } "
+    },
+    "66": {
+      "content": "}",
+      "matching_line": 55,
+      "context": ""
+    },
+    "67": {
+      "content": "",
+      "matching_line": 56,
+      "context": ""
+    },
+    "68": {
+      "content": "fAncestor= null;",
+      "matching_line": -1,
+      "context": "}  fLeft= getStructure(fLeftResource); fRight= getStructure(fRightResource);"
+    },
+    "69": {
+      "content": "fLeft= getStructure(fLeftResource);",
+      "matching_line": -1,
+      "context": " fAncestor= null; fRight= getStructure(fRightResource); "
+    },
+    "70": {
+      "content": "fRight= getStructure(fRightResource);",
+      "matching_line": -1,
+      "context": "fAncestor= null; fLeft= getStructure(fLeftResource);  if (incomparable(fLeft, fRight))"
+    },
+    "71": {
+      "content": "",
+      "matching_line": 58,
+      "context": ""
+    },
+    "72": {
+      "content": "if (incomparable(fLeft, fRight))",
+      "matching_line": -1,
+      "context": "fRight= getStructure(fRightResource);  return false; "
+    },
+    "73": {
+      "content": "return false;",
+      "matching_line": -1,
+      "context": " if (incomparable(fLeft, fRight))  if (fThreeWay) {"
+    },
+    "74": {
+      "content": "",
+      "matching_line": -1,
+      "context": "if (incomparable(fLeft, fRight)) return false; if (fThreeWay) { fAncestorResource= selection[0];"
+    },
+    "75": {
+      "content": "if (fThreeWay) {",
+      "matching_line": -1,
+      "context": "return false;  fAncestorResource= selection[0]; fAncestor= getStructure(fAncestorResource);"
+    },
+    "76": {
+      "content": "fAncestorResource= selection[0];",
+      "matching_line": -1,
+      "context": " if (fThreeWay) { fAncestor= getStructure(fAncestorResource); "
+    },
+    "77": {
+      "content": "fAncestor= getStructure(fAncestorResource);",
+      "matching_line": -1,
+      "context": "if (fThreeWay) { fAncestorResource= selection[0];  if (incomparable(fAncestor, fRight))"
+    },
+    "78": {
+      "content": "",
+      "matching_line": -1,
+      "context": "fAncestorResource= selection[0]; fAncestor= getStructure(fAncestorResource); if (incomparable(fAncestor, fRight)) return false;"
+    },
+    "79": {
+      "content": "if (incomparable(fAncestor, fRight))",
+      "matching_line": -1,
+      "context": "fAncestor= getStructure(fAncestorResource);  return false; }"
+    },
+    "80": {
+      "content": "return false;",
+      "matching_line": -1,
+      "context": " if (incomparable(fAncestor, fRight)) } "
+    },
+    "81": {
+      "content": "}",
+      "matching_line": 64,
+      "context": ""
+    },
+    "82": {
+      "content": "",
+      "matching_line": 65,
+      "context": ""
+    },
+    "83": {
+      "content": "return true;",
+      "matching_line": -1,
+      "context": "}  } "
+    },
+    "84": {
+      "content": "}",
+      "matching_line": 73,
+      "context": ""
+    },
+    "85": {
+      "content": "",
+      "matching_line": 74,
+      "context": ""
+    },
+    "86": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "}  * Returns true if the given arguments cannot be compared. */"
+    },
+    "87": {
+      "content": "* Returns true if the given arguments cannot be compared.",
+      "matching_line": -1,
+      "context": " /** */ private boolean incomparable(IStructureComparator c1, IStructureComparator c2) {"
+    },
+    "88": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * Returns true if the given arguments cannot be compared. private boolean incomparable(IStructureComparator c1, IStructureComparator c2) { if (c1 == null || c2 == null)"
+    },
+    "89": {
+      "content": "private boolean incomparable(IStructureComparator c1, IStructureComparator c2) {",
+      "matching_line": -1,
+      "context": "* Returns true if the given arguments cannot be compared. */ if (c1 == null || c2 == null) return true;"
+    },
+    "90": {
+      "content": "if (c1 == null || c2 == null)",
+      "matching_line": -1,
+      "context": "*/ private boolean incomparable(IStructureComparator c1, IStructureComparator c2) { return true; return isLeaf(c1) != isLeaf(c2);"
+    },
+    "91": {
+      "content": "return true;",
+      "matching_line": -1,
+      "context": "private boolean incomparable(IStructureComparator c1, IStructureComparator c2) { if (c1 == null || c2 == null) return isLeaf(c1) != isLeaf(c2); }"
+    },
+    "92": {
+      "content": "return isLeaf(c1) != isLeaf(c2);",
+      "matching_line": -1,
+      "context": "if (c1 == null || c2 == null) return true; } "
+    },
+    "93": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "return true; return isLeaf(c1) != isLeaf(c2);  /**"
+    },
+    "94": {
+      "content": "",
+      "matching_line": 76,
+      "context": ""
+    },
+    "95": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "}  * Returns true if the given arguments is a leaf. */"
+    },
+    "96": {
+      "content": "* Returns true if the given arguments is a leaf.",
+      "matching_line": -1,
+      "context": " /** */ private boolean isLeaf(IStructureComparator c) {"
+    },
+    "97": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * Returns true if the given arguments is a leaf. private boolean isLeaf(IStructureComparator c) { if (c instanceof ITypedElement) {"
+    },
+    "98": {
+      "content": "private boolean isLeaf(IStructureComparator c) {",
+      "matching_line": -1,
+      "context": "* Returns true if the given arguments is a leaf. */ if (c instanceof ITypedElement) { ITypedElement te= (ITypedElement) c;"
+    },
+    "99": {
+      "content": "if (c instanceof ITypedElement) {",
+      "matching_line": -1,
+      "context": "*/ private boolean isLeaf(IStructureComparator c) { ITypedElement te= (ITypedElement) c; return !ITypedElement.FOLDER_TYPE.equals(te.getType());"
+    },
+    "100": {
+      "content": "ITypedElement te= (ITypedElement) c;",
+      "matching_line": -1,
+      "context": "private boolean isLeaf(IStructureComparator c) { if (c instanceof ITypedElement) { return !ITypedElement.FOLDER_TYPE.equals(te.getType()); }"
+    },
+    "101": {
+      "content": "return !ITypedElement.FOLDER_TYPE.equals(te.getType());",
+      "matching_line": -1,
+      "context": "if (c instanceof ITypedElement) { ITypedElement te= (ITypedElement) c; } return false;"
+    },
+    "102": {
+      "content": "}",
+      "matching_line": 95,
+      "context": ""
+    },
+    "103": {
+      "content": "return false;",
+      "matching_line": -1,
+      "context": "return !ITypedElement.FOLDER_TYPE.equals(te.getType()); } } "
+    },
+    "104": {
+      "content": "}",
+      "matching_line": 113,
+      "context": ""
+    },
+    "105": {
+      "content": "",
+      "matching_line": 114,
+      "context": ""
+    },
+    "106": {
+      "content": "/**",
+      "matching_line": 115,
+      "context": ""
+    },
+    "107": {
+      "content": "* Creates a <code>IStructureComparator</code> for the given input.",
+      "matching_line": 116,
+      "context": ""
+    },
+    "108": {
+      "content": "* Returns <code>null</code> if no <code>IStructureComparator</code>",
+      "matching_line": 117,
+      "context": ""
+    },
+    "109": {
+      "content": "* can be found for the <code>IResource</code>.",
+      "matching_line": 118,
+      "context": ""
+    },
+    "110": {
+      "content": "*/",
+      "matching_line": 119,
+      "context": ""
+    },
+    "111": {
+      "content": "private IStructureComparator getStructure(IResource input) {",
+      "matching_line": 120,
+      "context": ""
+    },
+    "112": {
+      "content": "",
+      "matching_line": 121,
+      "context": ""
+    },
+    "113": {
+      "content": "if (input instanceof IContainer)",
+      "matching_line": 122,
+      "context": ""
+    },
+    "114": {
+      "content": "return new ResourceNode(input);",
+      "matching_line": 123,
+      "context": ""
+    },
+    "115": {
+      "content": "",
+      "matching_line": 124,
+      "context": ""
+    },
+    "116": {
+      "content": "if (input instanceof IFile) {",
+      "matching_line": 125,
+      "context": ""
+    },
+    "117": {
+      "content": "ResourceNode rn= new ResourceNode(input);",
+      "matching_line": 126,
+      "context": ""
+    },
+    "118": {
+      "content": "IFile file= (IFile) input;",
+      "matching_line": 127,
+      "context": ""
+    },
+    "119": {
+      "content": "String type= normalizeCase(file.getFileExtension());",
+      "matching_line": 128,
+      "context": ""
+    },
+    "120": {
+      "content": "if (\"JAR\".equals(type) || \"ZIP\".equals(type))",
+      "matching_line": -1,
+      "context": "IFile file= (IFile) input; String type= normalizeCase(file.getFileExtension()); return new ZipStructureCreator().getStructure(rn); return rn;"
+    },
+    "121": {
+      "content": "return new ZipStructureCreator().getStructure(rn);",
+      "matching_line": 131,
+      "context": ""
+    },
+    "122": {
+      "content": "return rn;",
+      "matching_line": 140,
+      "context": ""
+    },
+    "123": {
+      "content": "}",
+      "matching_line": 141,
+      "context": ""
+    },
+    "124": {
+      "content": "return null;",
+      "matching_line": 142,
+      "context": ""
+    },
+    "125": {
+      "content": "}",
+      "matching_line": 143,
+      "context": ""
+    },
+    "126": {
+      "content": "",
+      "matching_line": 144,
+      "context": ""
+    },
+    "127": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "}  * Performs a two-way or three-way diff on the current selection. */"
+    },
+    "128": {
+      "content": "* Performs a two-way or three-way diff on the current selection.",
+      "matching_line": -1,
+      "context": " /** */ public Object prepareInput(IProgressMonitor pm) {"
+    },
+    "129": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * Performs a two-way or three-way diff on the current selection. public Object prepareInput(IProgressMonitor pm) { "
+    },
+    "130": {
+      "content": "public Object prepareInput(IProgressMonitor pm) {",
+      "matching_line": -1,
+      "context": "* Performs a two-way or three-way diff on the current selection. */  CompareConfiguration cc= (CompareConfiguration) getCompareConfiguration();"
+    },
+    "131": {
+      "content": "",
+      "matching_line": -1,
+      "context": "*/ public Object prepareInput(IProgressMonitor pm) { CompareConfiguration cc= (CompareConfiguration) getCompareConfiguration(); "
+    },
+    "132": {
+      "content": "CompareConfiguration cc= (CompareConfiguration) getCompareConfiguration();",
+      "matching_line": -1,
+      "context": "public Object prepareInput(IProgressMonitor pm) {   String leftLabel= fLeftResource.getName();"
+    },
+    "133": {
+      "content": "",
+      "matching_line": -1,
+      "context": " CompareConfiguration cc= (CompareConfiguration) getCompareConfiguration(); String leftLabel= fLeftResource.getName(); cc.setLeftLabel(leftLabel);"
+    },
+    "134": {
+      "content": "String leftLabel= fLeftResource.getName();",
+      "matching_line": -1,
+      "context": "CompareConfiguration cc= (CompareConfiguration) getCompareConfiguration();  cc.setLeftLabel(leftLabel); cc.setLeftImage(CompareUIPlugin.getImage(fLeftResource));"
+    },
+    "135": {
+      "content": "cc.setLeftLabel(leftLabel);",
+      "matching_line": -1,
+      "context": " String leftLabel= fLeftResource.getName(); cc.setLeftImage(CompareUIPlugin.getImage(fLeftResource)); "
+    },
+    "136": {
+      "content": "cc.setLeftImage(CompareUIPlugin.getImage(fLeftResource));",
+      "matching_line": -1,
+      "context": "String leftLabel= fLeftResource.getName(); cc.setLeftLabel(leftLabel);  String rightLabel= fRightResource.getName();"
+    },
+    "137": {
+      "content": "",
+      "matching_line": -1,
+      "context": "cc.setLeftLabel(leftLabel); cc.setLeftImage(CompareUIPlugin.getImage(fLeftResource)); String rightLabel= fRightResource.getName(); cc.setRightLabel(rightLabel);"
+    },
+    "138": {
+      "content": "String rightLabel= fRightResource.getName();",
+      "matching_line": -1,
+      "context": "cc.setLeftImage(CompareUIPlugin.getImage(fLeftResource));  cc.setRightLabel(rightLabel); cc.setRightImage(CompareUIPlugin.getImage(fRightResource));"
+    },
+    "139": {
+      "content": "cc.setRightLabel(rightLabel);",
+      "matching_line": -1,
+      "context": " String rightLabel= fRightResource.getName(); cc.setRightImage(CompareUIPlugin.getImage(fRightResource)); "
+    },
+    "140": {
+      "content": "cc.setRightImage(CompareUIPlugin.getImage(fRightResource));",
+      "matching_line": -1,
+      "context": "String rightLabel= fRightResource.getName(); cc.setRightLabel(rightLabel);  StringBuffer title= new StringBuffer();"
+    },
+    "141": {
+      "content": "",
+      "matching_line": -1,
+      "context": "cc.setRightLabel(rightLabel); cc.setRightImage(CompareUIPlugin.getImage(fRightResource)); StringBuffer title= new StringBuffer(); title.append(\"Compare (\");"
+    },
+    "142": {
+      "content": "StringBuffer title= new StringBuffer();",
+      "matching_line": -1,
+      "context": "cc.setRightImage(CompareUIPlugin.getImage(fRightResource));  title.append(\"Compare (\"); if (fThreeWay) {"
+    },
+    "143": {
+      "content": "title.append(\"Compare (\");",
+      "matching_line": -1,
+      "context": " StringBuffer title= new StringBuffer(); if (fThreeWay) { String ancestorLabel= fAncestorResource.getName();"
+    },
+    "144": {
+      "content": "if (fThreeWay) {",
+      "matching_line": -1,
+      "context": "StringBuffer title= new StringBuffer(); title.append(\"Compare (\"); String ancestorLabel= fAncestorResource.getName(); cc.setAncestorLabel(ancestorLabel);"
+    },
+    "145": {
+      "content": "String ancestorLabel= fAncestorResource.getName();",
+      "matching_line": -1,
+      "context": "title.append(\"Compare (\"); if (fThreeWay) { cc.setAncestorLabel(ancestorLabel); cc.setAncestorImage(CompareUIPlugin.getImage(fAncestorResource));"
+    },
+    "146": {
+      "content": "cc.setAncestorLabel(ancestorLabel);",
+      "matching_line": -1,
+      "context": "if (fThreeWay) { String ancestorLabel= fAncestorResource.getName(); cc.setAncestorImage(CompareUIPlugin.getImage(fAncestorResource)); title.append(ancestorLabel);"
+    },
+    "147": {
+      "content": "cc.setAncestorImage(CompareUIPlugin.getImage(fAncestorResource));",
+      "matching_line": -1,
+      "context": "String ancestorLabel= fAncestorResource.getName(); cc.setAncestorLabel(ancestorLabel); title.append(ancestorLabel); title.append(\"-\");"
+    },
+    "148": {
+      "content": "title.append(ancestorLabel);",
+      "matching_line": -1,
+      "context": "cc.setAncestorLabel(ancestorLabel); cc.setAncestorImage(CompareUIPlugin.getImage(fAncestorResource)); title.append(\"-\"); }"
+    },
+    "149": {
+      "content": "title.append(\"-\");",
+      "matching_line": -1,
+      "context": "cc.setAncestorImage(CompareUIPlugin.getImage(fAncestorResource)); title.append(ancestorLabel); } title.append(leftLabel);"
+    },
+    "150": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "title.append(ancestorLabel); title.append(\"-\"); title.append(leftLabel); title.append(\"-\");"
+    },
+    "151": {
+      "content": "title.append(leftLabel);",
+      "matching_line": -1,
+      "context": "title.append(\"-\"); } title.append(\"-\"); title.append(rightLabel);"
+    },
+    "152": {
+      "content": "title.append(\"-\");",
+      "matching_line": -1,
+      "context": "} title.append(leftLabel); title.append(rightLabel); title.append(\")\");"
+    },
+    "153": {
+      "content": "title.append(rightLabel);",
+      "matching_line": -1,
+      "context": "title.append(leftLabel); title.append(\"-\"); title.append(\")\"); setTitle(title.toString());"
+    },
+    "154": {
+      "content": "title.append(\")\");",
+      "matching_line": -1,
+      "context": "title.append(\"-\"); title.append(rightLabel); setTitle(title.toString()); "
+    },
+    "155": {
+      "content": "setTitle(title.toString());",
+      "matching_line": -1,
+      "context": "title.append(rightLabel); title.append(\")\");  try {"
+    },
+    "156": {
+      "content": "",
+      "matching_line": -1,
+      "context": "title.append(\")\"); setTitle(title.toString()); try { pm.beginTask(\"Comparing:\", IProgressMonitor.UNKNOWN);"
+    },
+    "157": {
+      "content": "try {",
+      "matching_line": -1,
+      "context": "setTitle(title.toString());  pm.beginTask(\"Comparing:\", IProgressMonitor.UNKNOWN); "
+    },
+    "158": {
+      "content": "pm.beginTask(\"Comparing:\", IProgressMonitor.UNKNOWN);",
+      "matching_line": -1,
+      "context": " try {  Differencer d= new Differencer() {"
+    },
+    "159": {
+      "content": "",
+      "matching_line": -1,
+      "context": "try { pm.beginTask(\"Comparing:\", IProgressMonitor.UNKNOWN); Differencer d= new Differencer() { protected Object visit(Object parent, int description, Object ancestor, Object left, Object right) {"
+    },
+    "160": {
+      "content": "Differencer d= new Differencer() {",
+      "matching_line": -1,
+      "context": "pm.beginTask(\"Comparing:\", IProgressMonitor.UNKNOWN);  protected Object visit(Object parent, int description, Object ancestor, Object left, Object right) { return new MyDiffNode((IDiffContainer) parent, description, (ITypedElement)ancestor, (ITypedElement)left, (ITypedElement)right);"
+    },
+    "161": {
+      "content": "protected Object visit(Object parent, int description, Object ancestor, Object left, Object right) {",
+      "matching_line": -1,
+      "context": " Differencer d= new Differencer() { return new MyDiffNode((IDiffContainer) parent, description, (ITypedElement)ancestor, (ITypedElement)left, (ITypedElement)right); }"
+    },
+    "162": {
+      "content": "return new MyDiffNode((IDiffContainer) parent, description, (ITypedElement)ancestor, (ITypedElement)left, (ITypedElement)right);",
+      "matching_line": -1,
+      "context": "Differencer d= new Differencer() { protected Object visit(Object parent, int description, Object ancestor, Object left, Object right) { } };"
+    },
+    "163": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "protected Object visit(Object parent, int description, Object ancestor, Object left, Object right) { return new MyDiffNode((IDiffContainer) parent, description, (ITypedElement)ancestor, (ITypedElement)left, (ITypedElement)right); }; "
+    },
+    "164": {
+      "content": "};",
+      "matching_line": -1,
+      "context": "return new MyDiffNode((IDiffContainer) parent, description, (ITypedElement)ancestor, (ITypedElement)left, (ITypedElement)right); }  return d.findDifferences(fThreeWay, pm, null, fAncestor, fLeft, fRight);"
+    },
+    "165": {
+      "content": "",
+      "matching_line": -1,
+      "context": "} }; return d.findDifferences(fThreeWay, pm, null, fAncestor, fLeft, fRight); "
+    },
+    "166": {
+      "content": "return d.findDifferences(fThreeWay, pm, null, fAncestor, fLeft, fRight);",
+      "matching_line": -1,
+      "context": "};   } finally {"
+    },
+    "167": {
+      "content": "",
+      "matching_line": -1,
+      "context": " return d.findDifferences(fThreeWay, pm, null, fAncestor, fLeft, fRight); } finally { pm.done();"
+    },
+    "168": {
+      "content": "} finally {",
+      "matching_line": -1,
+      "context": "return d.findDifferences(fThreeWay, pm, null, fAncestor, fLeft, fRight);  pm.done(); }"
+    },
+    "169": {
+      "content": "pm.done();",
+      "matching_line": -1,
+      "context": " } finally { } }"
+    },
+    "170": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} finally { pm.done(); } "
+    },
+    "171": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "pm.done(); }  private static String normalizeCase(String s) {"
+    },
+    "172": {
+      "content": "",
+      "matching_line": 146,
+      "context": ""
+    },
+    "173": {
+      "content": "private static String normalizeCase(String s) {",
+      "matching_line": 147,
+      "context": ""
+    },
+    "174": {
+      "content": "if (NORMALIZE_CASE && s != null)",
+      "matching_line": 148,
+      "context": ""
+    },
+    "175": {
+      "content": "return s.toUpperCase();",
+      "matching_line": 149,
+      "context": ""
+    },
+    "176": {
+      "content": "return s;",
+      "matching_line": 150,
+      "context": ""
+    },
+    "177": {
+      "content": "}",
+      "matching_line": 151,
+      "context": ""
+    },
+    "178": {
+      "content": "}",
+      "matching_line": 152,
+      "context": ""
+    }
+  }
+}

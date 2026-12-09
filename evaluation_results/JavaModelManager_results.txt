@@ -1,0 +1,4 @@
+Evaluation Results for test_files/JavaModelManager.xml
+Correct Mappings: 6/6
+Accuracy: 100.00%
+Perfect score! :D

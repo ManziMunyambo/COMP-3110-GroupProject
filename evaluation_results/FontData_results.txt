@@ -1,0 +1,9 @@
+Evaluation Results for test_files/FontData.xml
+Correct Mappings: 10/14
+Accuracy: 71.43%
+
+Errors:
+Old 96: Expected 93, Got 98
+Old 97: Expected 95, Got 128
+Old 98: Expected 96, Got 129
+Old 104: Expected 110, Got -1

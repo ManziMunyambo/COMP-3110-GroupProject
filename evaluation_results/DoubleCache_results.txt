@@ -1,0 +1,17 @@
+Evaluation Results for test_files/DoubleCache.xml
+Correct Mappings: 0/12
+Accuracy: 0.00%
+
+Errors:
+Old 107: Expected 102, Got -1
+Old 108: Expected 102, Got -1
+Old 109: Expected 102, Got -1
+Old 110: Expected 102, Got -1
+Old 111: Expected 102, Got -1
+Old 112: Expected 102, Got -1
+Old 113: Expected 103, Got -1
+Old 114: Expected 103, Got -1
+Old 115: Expected 103, Got -1
+Old 116: Expected 103, Got -1
+Old 117: Expected 103, Got -1
+Old 118: Expected 103, Got -1
