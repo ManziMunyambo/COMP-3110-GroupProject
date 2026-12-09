@@ -4,7 +4,7 @@ import sys                        #reads file paths typed into the terminal
 from pathlib import Path 
 
 #grading function 
-def evaluate_tool(xml_path, json_path):
+def evaluate_tool(xml_path, mapping_input):
     # Read the answer key (XML)
     #open prof's XML file and load it into memory
     tree = ET.parse(xml_path)
@@ -24,12 +24,16 @@ def evaluate_tool(xml_path, json_path):
                 #save it in our dictionary
                 ground_truth[old_line] = new_line
 
+    # Now we retrieve our test mappings
+    # Accept either a dictionary or a JSON file path
+    if isinstance(mapping_input, dict):
+        # Use the complete mapping passed directly from main.py
+        tool_output = mapping_input
+    else:
+        #open JSON file that our tool generated and load it to memory
+        with open(mapping_input, 'r', encoding="utf-8") as f:
+            tool_output = json.load(f)
 
-    # Now we read our test (JSON) 
-    #open JSON file that our tool generated and load it to memory
-    with open(json_path, 'r') as f:
-        tool_output = json.load(f)
-    
     # Note: In JSON files, all keys are read as text ("123"), not numbers (123).
     #so convert them back to numbers so we can compare them to XML file
     tool_output = {int(k): v for k, v in tool_output.items()}
@@ -61,9 +65,9 @@ def evaluate_tool(xml_path, json_path):
 
     # Print Results
     if total == 0:
-            raise ValueError(
-                f"No ground-truth mappings found in {xml_path}"
-            )
+        raise ValueError(
+            f"No ground-truth mappings found in {xml_path}"
+        )
     
     accuracy = (correct / total) * 100 if total > 0 else 0 #prevents a crash if xml file is empty
 

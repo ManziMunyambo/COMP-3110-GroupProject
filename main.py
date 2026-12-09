@@ -24,7 +24,7 @@ subprocess.run(
 
 # Step 1: Preprocess data
 # change test_files to any directory we want
-files_dir = Path("test2")
+files_dir = Path("test_files")
 
 # Define and create output directories
 preprocessed_dir = Path("preprocessed_files")
@@ -155,35 +155,82 @@ for mapping_file in mapping_files:
     # Step 6: Construct final mapping
     final_mapping = {}
 
+    # Track all File B lines matched to File A
+    matched_lines_B = set()
+
     for old_line, line_data in file_A.items():
 
         new_lines = revised.get(int(old_line), [])
 
+        # Single line match
         if len(new_lines) == 1:
-            final_mapping[str(old_line)] = new_lines[0]
+            final_mapping[str(old_line)] = int(new_lines[0])
+            matched_lines_B.add(int(new_lines[0]))
 
+        # Line split
         elif len(new_lines) > 1:
-            final_mapping[str(old_line)] = new_lines
+            final_mapping[str(old_line)] = [
+                int(line) for line in new_lines
+            ]
+            matched_lines_B.update(
+                int(line) for line in new_lines
+            )
 
-        elif line_data["matching_line"] == -1:
+        # Deleted line
+        elif int(line_data["matching_line"]) == -1:
             final_mapping[str(old_line)] = -1
 
-    # Step 7: Export final mapping to JSON
-    output_path = resolution_dir / f"{base_name}_revised.json"
+        # Unchanged line
+        else:
+            matching_line = int(line_data["matching_line"])
+            final_mapping[str(old_line)] = matching_line
+            matched_lines_B.add(matching_line)
 
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(final_mapping, f, indent=4)
+    # Step 6.1: Detect additions in File B
+    added_lines = []
 
-    print(f"Final mappings saved to {output_path}")
+    # Iterate through File B to identify newly added lines
+    for new_line in file_B:
 
-    # Step 8: Evaluate final mappings
+        # A line is considered added if no File A line maps to it
+        if int(new_line) not in matched_lines_B:
+            added_lines.append(int(new_line))
+
+    # Sort added lines by line number
+    added_lines.sort()
+
+    # Step 7: Evaluate final mappings
     xml_path = files_dir / f"{base_name}.xml"
 
-    #* todo: make sure to pass the whole dictionary and not the ifltered version
+    # Pass the whole dictionary and not the filtered version
     if xml_path.is_file():
-        evaluate_tool(xml_path, output_path)
+        evaluate_tool(xml_path, final_mapping)
     else:
         print(f"Ground truth XML not found: {xml_path}")
+
+    # Step 8: Filter final mapping before exporting
+    filtered_mapping = {}
+
+    for old_line, new_lines in final_mapping.items():
+
+        # Only include lines that were not matched during
+        # the initial detection of unchanged lines
+        if int(file_A[old_line]["matching_line"]) == -1:
+            filtered_mapping[old_line] = new_lines
+
+    # Step 9: Export final mapping to JSON
+    output_path = resolution_dir / f"{base_name}_revised.json"
+
+    # Store filtered mappings and newly added lines separately
+    output_data = {
+        "mappings": filtered_mapping,
+        "added_lines": added_lines
+    }
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(output_data, f, indent=4)
+
+    print(f"Final mappings saved to {output_path}")
 
 
 print("-" * 100)
