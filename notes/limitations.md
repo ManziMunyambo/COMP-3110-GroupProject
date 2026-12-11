@@ -2,7 +2,8 @@
 
 - **Line merges:** The current implementation does not support mapping multiple lines in File A to a single line in File B.
 
-- **Semantically similar lines with significant textual differences:** Lines that retain the same underlying logic but have substantially different textual content may not be correctly matched (e.g., `ATSResolving`, line 118).
+- **Semantically similar lines with significant textual differences:** Lines that retain the same underlying logic but have substantially different textual content may not be correctly matched (e.g., `ATSResolving`, line 118). 
+    - Switch case vs if else statement
 
 - **Moved lines in the resolved mapping (temporary):** Some moved lines may be excluded from the resolved mapping dictionary.
 
