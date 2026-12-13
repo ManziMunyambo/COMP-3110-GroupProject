@@ -1,6 +1,4 @@
-//a simple rock paper scissors game that's played in console
-//meant to test preprocessing Java files
-
+package preprocessed_files;
 import java.util.Random; 
 import java.util.Scanner; 
 
@@ -26,7 +24,7 @@ public class RPSJava{
             System.out.println("\nUser chose " + userChoice + "!");
 
             //computer randomly chooses an option
-            int rand = rng.nextInt(1,3);
+            int rand = rng.nextInt(1,4);
             String compChoice = "empty";
 
             switch(rand){

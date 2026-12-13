@@ -41,6 +41,7 @@ def preprocess(source_path: Union[str,Path], output_path: Optional[Union[str,Pat
             else:
                 processedCode.append(line)
 
+        #syntax check
         finalCode = "\n".join(processedCode)
         print(f"Preprocessing complete! Starting syntax check...")
 
