@@ -24,7 +24,7 @@ subprocess.run(
 
 # Step 1: Preprocess data
 # change test_files to any directory we want
-files_dir = Path("test_files")
+files_dir = Path("dataset")
 
 # Define and create output directories
 preprocessed_dir = Path("preprocessed_files")

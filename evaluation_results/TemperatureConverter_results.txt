@@ -1,0 +1,4 @@
+Evaluation Results for dataset/TemperatureConverter.xml
+Correct Mappings: 13/13
+Accuracy: 100.00%
+Perfect score! :D
