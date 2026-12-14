@@ -1,0 +1,3246 @@
+{
+  "file_A": {
+    "1": {
+      "content": "package org.eclipse.swt.graphics;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "/*",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* Copyright (c) 2000, 2002 IBM Corp.  All rights reserved.",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "* This file is made available under the terms of the Common Public License v1.0",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "* which accompanies this distribution, and is available at",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "* http://www.eclipse.org/legal/cpl-v10.html",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "*/",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.swt.*;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "/**",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "* Instances of this class describe operating system fonts.",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "* Only the public API of this type is platform independent.",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "* <p>",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "* For platform-independent behaviour, use the get and set methods",
+      "matching_line": 16,
+      "context": ""
+    },
+    "17": {
+      "content": "* corresponding to the following properties:",
+      "matching_line": 17,
+      "context": ""
+    },
+    "18": {
+      "content": "* <dl>",
+      "matching_line": 18,
+      "context": ""
+    },
+    "19": {
+      "content": "* <dt>height</dt><dd>the height of the font in points</dd>",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "* <dt>name</dt><dd>the face name of the font, which may include the foundry</dd>",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "* <dt>style</dt><dd>A bitwise combination of NORMAL, ITALIC and BOLD</dd>",
+      "matching_line": 21,
+      "context": ""
+    },
+    "22": {
+      "content": "* </dl>",
+      "matching_line": 22,
+      "context": ""
+    },
+    "23": {
+      "content": "* If extra, platform-dependent functionality is required:",
+      "matching_line": 23,
+      "context": ""
+    },
+    "24": {
+      "content": "* <ul>",
+      "matching_line": 24,
+      "context": ""
+    },
+    "25": {
+      "content": "* <li>On <em>Windows</em>, the data member of the <code>FontData</code>",
+      "matching_line": 25,
+      "context": ""
+    },
+    "26": {
+      "content": "* corresponds to a Windows <code>LOGFONT</code> structure whose fields",
+      "matching_line": 26,
+      "context": ""
+    },
+    "27": {
+      "content": "* may be retrieved and modified.</li>",
+      "matching_line": 27,
+      "context": ""
+    },
+    "28": {
+      "content": "* <li>On <em>X</em>, the fields of the <code>FontData</code> correspond",
+      "matching_line": 28,
+      "context": ""
+    },
+    "29": {
+      "content": "* to the entries in the font's XLFD name and may be retrieved and modified.",
+      "matching_line": 29,
+      "context": ""
+    },
+    "30": {
+      "content": "* </ul>",
+      "matching_line": 30,
+      "context": ""
+    },
+    "31": {
+      "content": "* Application code does <em>not</em> need to explicitly release the",
+      "matching_line": 31,
+      "context": ""
+    },
+    "32": {
+      "content": "* resources managed by each instance when those instances are no longer",
+      "matching_line": 32,
+      "context": ""
+    },
+    "33": {
+      "content": "* required, and thus no <code>dispose()</code> method is provided.",
+      "matching_line": 33,
+      "context": ""
+    },
+    "34": {
+      "content": "*",
+      "matching_line": 34,
+      "context": ""
+    },
+    "35": {
+      "content": "* @see Font",
+      "matching_line": 35,
+      "context": ""
+    },
+    "36": {
+      "content": "*/",
+      "matching_line": 36,
+      "context": ""
+    },
+    "37": {
+      "content": "public final class FontData {",
+      "matching_line": 37,
+      "context": ""
+    },
+    "38": {
+      "content": "/**",
+      "matching_line": 38,
+      "context": ""
+    },
+    "39": {
+      "content": "* The font foundry.",
+      "matching_line": -1,
+      "context": "public final class FontData { /** * Warning: This field is platform dependent. */"
+    },
+    "40": {
+      "content": "* Warning: This field is platform dependent.",
+      "matching_line": -1,
+      "context": "/** * The font foundry. */ public String foundry;"
+    },
+    "41": {
+      "content": "*/",
+      "matching_line": 41,
+      "context": ""
+    },
+    "42": {
+      "content": "public String foundry;",
+      "matching_line": -1,
+      "context": "* Warning: This field is platform dependent. */ /** * The font family."
+    },
+    "43": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "*/ public String foundry; * The font family. * Warning: This field is platform dependent."
+    },
+    "44": {
+      "content": "* The font family.",
+      "matching_line": -1,
+      "context": "public String foundry; /** * Warning: This field is platform dependent. */"
+    },
+    "45": {
+      "content": "* Warning: This field is platform dependent.",
+      "matching_line": -1,
+      "context": "/** * The font family. */ public String fontFamily;"
+    },
+    "46": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "* The font family. * Warning: This field is platform dependent. public String fontFamily; /**"
+    },
+    "47": {
+      "content": "public String fontFamily;",
+      "matching_line": -1,
+      "context": "* Warning: This field is platform dependent. */ /** * The height of the font data in points"
+    },
+    "48": {
+      "content": "/**",
+      "matching_line": 44,
+      "context": ""
+    },
+    "49": {
+      "content": "* The height of the font data in points",
+      "matching_line": 45,
+      "context": ""
+    },
+    "50": {
+      "content": "* (Warning: This field is platform dependent)",
+      "matching_line": 46,
+      "context": ""
+    },
+    "51": {
+      "content": "*/",
+      "matching_line": 47,
+      "context": ""
+    },
+    "52": {
+      "content": "public int height;",
+      "matching_line": 48,
+      "context": ""
+    },
+    "53": {
+      "content": "/**",
+      "matching_line": 50,
+      "context": ""
+    },
+    "54": {
+      "content": "* The font style.",
+      "matching_line": -1,
+      "context": "public int height; /** * Warning: This field is platform dependent. */"
+    },
+    "55": {
+      "content": "* Warning: This field is platform dependent.",
+      "matching_line": -1,
+      "context": "/** * The font style. */ public int style;"
+    },
+    "56": {
+      "content": "*/",
+      "matching_line": 53,
+      "context": ""
+    },
+    "57": {
+      "content": "public int style;",
+      "matching_line": 54,
+      "context": ""
+    },
+    "58": {
+      "content": "",
+      "matching_line": 55,
+      "context": ""
+    },
+    "59": {
+      "content": "// AW for FontDialog",
+      "matching_line": -1,
+      "context": "public int style;  public String addStyle= \"FontData.addStyle\"; public String weight= \"FontData.weight\";"
+    },
+    "60": {
+      "content": "public String addStyle= \"FontData.addStyle\";",
+      "matching_line": -1,
+      "context": " // AW for FontDialog public String weight= \"FontData.weight\"; public String characterSetRegistry= \"FontData.characterSetRegistry\";"
+    },
+    "61": {
+      "content": "public String weight= \"FontData.weight\";",
+      "matching_line": -1,
+      "context": "// AW for FontDialog public String addStyle= \"FontData.addStyle\"; public String characterSetRegistry= \"FontData.characterSetRegistry\"; public String characterSetName= \"characterSetName\";"
+    },
+    "62": {
+      "content": "public String characterSetRegistry= \"FontData.characterSetRegistry\";",
+      "matching_line": -1,
+      "context": "public String addStyle= \"FontData.addStyle\"; public String weight= \"FontData.weight\"; public String characterSetName= \"characterSetName\"; // AW end"
+    },
+    "63": {
+      "content": "public String characterSetName= \"characterSetName\";",
+      "matching_line": -1,
+      "context": "public String weight= \"FontData.weight\"; public String characterSetRegistry= \"FontData.characterSetRegistry\"; // AW end "
+    },
+    "64": {
+      "content": "// AW end",
+      "matching_line": -1,
+      "context": "public String characterSetRegistry= \"FontData.characterSetRegistry\"; public String characterSetName= \"characterSetName\";  /**"
+    },
+    "65": {
+      "content": "",
+      "matching_line": 61,
+      "context": ""
+    },
+    "66": {
+      "content": "/**",
+      "matching_line": 62,
+      "context": ""
+    },
+    "67": {
+      "content": "* Constructs a new un-initialized font data.",
+      "matching_line": 63,
+      "context": ""
+    },
+    "68": {
+      "content": "*/",
+      "matching_line": 64,
+      "context": ""
+    },
+    "69": {
+      "content": "public FontData () {",
+      "matching_line": 65,
+      "context": ""
+    },
+    "70": {
+      "content": "}",
+      "matching_line": 67,
+      "context": ""
+    },
+    "71": {
+      "content": "/**",
+      "matching_line": 69,
+      "context": ""
+    },
+    "72": {
+      "content": "* Constructs a new FontData given a string representation",
+      "matching_line": 70,
+      "context": ""
+    },
+    "73": {
+      "content": "* in the form generated by the <code>FontData.toString</code>",
+      "matching_line": 71,
+      "context": ""
+    },
+    "74": {
+      "content": "* method.",
+      "matching_line": 72,
+      "context": ""
+    },
+    "75": {
+      "content": "* <p>",
+      "matching_line": 73,
+      "context": ""
+    },
+    "76": {
+      "content": "* Note that the representation varies between platforms,",
+      "matching_line": 74,
+      "context": ""
+    },
+    "77": {
+      "content": "* and a FontData can only be created from a string that was",
+      "matching_line": 75,
+      "context": ""
+    },
+    "78": {
+      "content": "* generated on the same platform.",
+      "matching_line": 76,
+      "context": ""
+    },
+    "79": {
+      "content": "* </p>",
+      "matching_line": 77,
+      "context": ""
+    },
+    "80": {
+      "content": "*",
+      "matching_line": 78,
+      "context": ""
+    },
+    "81": {
+      "content": "* @param string the string representation of a <code>FontData</code> (must not be null)",
+      "matching_line": 79,
+      "context": ""
+    },
+    "82": {
+      "content": "*",
+      "matching_line": 80,
+      "context": ""
+    },
+    "83": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 81,
+      "context": ""
+    },
+    "84": {
+      "content": "*    <li>ERROR_NULL_ARGUMENT - if the argument is null</li>",
+      "matching_line": 82,
+      "context": ""
+    },
+    "85": {
+      "content": "*    <li>ERROR_INVALID_ARGUMENT - if the argument does not represent a valid description</li>",
+      "matching_line": 83,
+      "context": ""
+    },
+    "86": {
+      "content": "* </ul>",
+      "matching_line": 84,
+      "context": ""
+    },
+    "87": {
+      "content": "*",
+      "matching_line": 85,
+      "context": ""
+    },
+    "88": {
+      "content": "* @see #toString",
+      "matching_line": 86,
+      "context": ""
+    },
+    "89": {
+      "content": "*/",
+      "matching_line": 87,
+      "context": ""
+    },
+    "90": {
+      "content": "public FontData(String string) {",
+      "matching_line": 88,
+      "context": ""
+    },
+    "91": {
+      "content": "if (string == null) SWT.error(SWT.ERROR_NULL_ARGUMENT);",
+      "matching_line": 89,
+      "context": ""
+    },
+    "92": {
+      "content": "//System.out.println(\"new FontData: \" + string);",
+      "matching_line": -1,
+      "context": "public FontData(String string) { if (string == null) SWT.error(SWT.ERROR_NULL_ARGUMENT);  int start= 0;"
+    },
+    "93": {
+      "content": "",
+      "matching_line": -1,
+      "context": "if (string == null) SWT.error(SWT.ERROR_NULL_ARGUMENT); //System.out.println(\"new FontData: \" + string); int start= 0; int stop= string.indexOf(\"|\");"
+    },
+    "94": {
+      "content": "int start= 0;",
+      "matching_line": -1,
+      "context": "//System.out.println(\"new FontData: \" + string);  int stop= string.indexOf(\"|\"); String name= string.substring(start, stop);"
+    },
+    "95": {
+      "content": "int stop= string.indexOf(\"|\");",
+      "matching_line": -1,
+      "context": " int start= 0; String name= string.substring(start, stop); start= stop+1;"
+    },
+    "96": {
+      "content": "String name= string.substring(start, stop);",
+      "matching_line": -1,
+      "context": "int start= 0; int stop= string.indexOf(\"|\"); start= stop+1; stop= string.indexOf(\"|\", start);"
+    },
+    "97": {
+      "content": "start= stop+1;",
+      "matching_line": -1,
+      "context": "int stop= string.indexOf(\"|\"); String name= string.substring(start, stop); stop= string.indexOf(\"|\", start); int height= 0;"
+    },
+    "98": {
+      "content": "stop= string.indexOf(\"|\", start);",
+      "matching_line": -1,
+      "context": "String name= string.substring(start, stop); start= stop+1; int height= 0; try {"
+    },
+    "99": {
+      "content": "int height= 0;",
+      "matching_line": -1,
+      "context": "start= stop+1; stop= string.indexOf(\"|\", start); try { height= Integer.parseInt(string.substring(start, stop));"
+    },
+    "100": {
+      "content": "try {",
+      "matching_line": 104,
+      "context": ""
+    },
+    "101": {
+      "content": "height= Integer.parseInt(string.substring(start, stop));",
+      "matching_line": -1,
+      "context": "int height= 0; try { } catch (NumberFormatException ex) { }"
+    },
+    "102": {
+      "content": "} catch (NumberFormatException ex) {",
+      "matching_line": -1,
+      "context": "try { height= Integer.parseInt(string.substring(start, stop)); } start= stop+1;"
+    },
+    "103": {
+      "content": "}",
+      "matching_line": 108,
+      "context": ""
+    },
+    "104": {
+      "content": "start= stop+1;",
+      "matching_line": -1,
+      "context": "} catch (NumberFormatException ex) { } int style= 0; try {"
+    },
+    "105": {
+      "content": "int style= 0;",
+      "matching_line": -1,
+      "context": "} start= stop+1; try { style= Integer.parseInt(string.substring(start));"
+    },
+    "106": {
+      "content": "try {",
+      "matching_line": 114,
+      "context": ""
+    },
+    "107": {
+      "content": "style= Integer.parseInt(string.substring(start));",
+      "matching_line": -1,
+      "context": "int style= 0; try { } catch (NumberFormatException ex) { }"
+    },
+    "108": {
+      "content": "} catch (NumberFormatException ex) {",
+      "matching_line": -1,
+      "context": "try { style= Integer.parseInt(string.substring(start)); } "
+    },
+    "109": {
+      "content": "}",
+      "matching_line": 118,
+      "context": ""
+    },
+    "110": {
+      "content": "",
+      "matching_line": 119,
+      "context": ""
+    },
+    "111": {
+      "content": "//System.out.println(\"**** <\"+name+\"><\"+size+\"><\"+face+\">\");",
+      "matching_line": -1,
+      "context": "}   setName(name);"
+    },
+    "112": {
+      "content": "",
+      "matching_line": -1,
+      "context": " //System.out.println(\"**** <\"+name+\"><\"+size+\"><\"+face+\">\"); setName(name); setHeight(height);"
+    },
+    "113": {
+      "content": "setName(name);",
+      "matching_line": 122,
+      "context": ""
+    },
+    "114": {
+      "content": "setHeight(height);",
+      "matching_line": 123,
+      "context": ""
+    },
+    "115": {
+      "content": "setStyle(style);",
+      "matching_line": 124,
+      "context": ""
+    },
+    "116": {
+      "content": "}",
+      "matching_line": 135,
+      "context": ""
+    },
+    "117": {
+      "content": "/**",
+      "matching_line": 138,
+      "context": ""
+    },
+    "118": {
+      "content": "* Constructs a new font data given a font name,",
+      "matching_line": 139,
+      "context": ""
+    },
+    "119": {
+      "content": "* the height of the desired font in points,",
+      "matching_line": 140,
+      "context": ""
+    },
+    "120": {
+      "content": "* and a font style.",
+      "matching_line": 141,
+      "context": ""
+    },
+    "121": {
+      "content": "*",
+      "matching_line": 142,
+      "context": ""
+    },
+    "122": {
+      "content": "* @param name the name of the font (must not be null)",
+      "matching_line": 143,
+      "context": ""
+    },
+    "123": {
+      "content": "* @param height the font height in points",
+      "matching_line": 144,
+      "context": ""
+    },
+    "124": {
+      "content": "* @param style a bit or combination of NORMAL, BOLD, ITALIC",
+      "matching_line": 145,
+      "context": ""
+    },
+    "125": {
+      "content": "*",
+      "matching_line": 146,
+      "context": ""
+    },
+    "126": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 147,
+      "context": ""
+    },
+    "127": {
+      "content": "*    <li>ERROR_NULL_ARGUMENT - when the font name is null</li>",
+      "matching_line": 148,
+      "context": ""
+    },
+    "128": {
+      "content": "*    <li>ERROR_INVALID_ARGUMENT - if the height is negative</li>",
+      "matching_line": 149,
+      "context": ""
+    },
+    "129": {
+      "content": "* </ul>",
+      "matching_line": 150,
+      "context": ""
+    },
+    "130": {
+      "content": "*/",
+      "matching_line": 151,
+      "context": ""
+    },
+    "131": {
+      "content": "public FontData (String name, int height, int style) {",
+      "matching_line": -1,
+      "context": "* </ul> */ //System.out.println(\"new FontData: \" + name + \" \" + height + \" \" + style); setName(name);"
+    },
+    "132": {
+      "content": "//System.out.println(\"new FontData: \" + name + \" \" + height + \" \" + style);",
+      "matching_line": -1,
+      "context": "*/ public FontData (String name, int height, int style) { setName(name); setHeight(height);"
+    },
+    "133": {
+      "content": "setName(name);",
+      "matching_line": 153,
+      "context": ""
+    },
+    "134": {
+      "content": "setHeight(height);",
+      "matching_line": 154,
+      "context": ""
+    },
+    "135": {
+      "content": "setStyle(style);",
+      "matching_line": 155,
+      "context": ""
+    },
+    "136": {
+      "content": "}",
+      "matching_line": 156,
+      "context": ""
+    },
+    "137": {
+      "content": "/**",
+      "matching_line": 158,
+      "context": ""
+    },
+    "138": {
+      "content": "* Compares the argument to the receiver, and returns true",
+      "matching_line": 159,
+      "context": ""
+    },
+    "139": {
+      "content": "* if they represent the <em>same</em> object using a class",
+      "matching_line": 160,
+      "context": ""
+    },
+    "140": {
+      "content": "* specific comparison.",
+      "matching_line": 161,
+      "context": ""
+    },
+    "141": {
+      "content": "*",
+      "matching_line": 162,
+      "context": ""
+    },
+    "142": {
+      "content": "* @param object the object to compare with this object",
+      "matching_line": 163,
+      "context": ""
+    },
+    "143": {
+      "content": "* @return <code>true</code> if the object is the same as this object and <code>false</code> otherwise",
+      "matching_line": 164,
+      "context": ""
+    },
+    "144": {
+      "content": "*",
+      "matching_line": 165,
+      "context": ""
+    },
+    "145": {
+      "content": "* @see #hashCode",
+      "matching_line": 166,
+      "context": ""
+    },
+    "146": {
+      "content": "*/",
+      "matching_line": 167,
+      "context": ""
+    },
+    "147": {
+      "content": "public boolean equals (Object object) {",
+      "matching_line": 168,
+      "context": ""
+    },
+    "148": {
+      "content": "return (object == this) || ((object instanceof FontData) && toString().equals(((FontData)object).toString()));",
+      "matching_line": -1,
+      "context": "*/ public boolean equals (Object object) { } /**"
+    },
+    "149": {
+      "content": "}",
+      "matching_line": 173,
+      "context": ""
+    },
+    "150": {
+      "content": "/**",
+      "matching_line": 175,
+      "context": ""
+    },
+    "151": {
+      "content": "* Returns the height of the receiver in points.",
+      "matching_line": 176,
+      "context": ""
+    },
+    "152": {
+      "content": "*",
+      "matching_line": 177,
+      "context": ""
+    },
+    "153": {
+      "content": "* @return the height of this FontData",
+      "matching_line": 178,
+      "context": ""
+    },
+    "154": {
+      "content": "*",
+      "matching_line": 179,
+      "context": ""
+    },
+    "155": {
+      "content": "* @see #setHeight",
+      "matching_line": 180,
+      "context": ""
+    },
+    "156": {
+      "content": "*/",
+      "matching_line": 181,
+      "context": ""
+    },
+    "157": {
+      "content": "public int getHeight() {",
+      "matching_line": 182,
+      "context": ""
+    },
+    "158": {
+      "content": "return height;",
+      "matching_line": 183,
+      "context": ""
+    },
+    "159": {
+      "content": "}",
+      "matching_line": 184,
+      "context": ""
+    },
+    "160": {
+      "content": "/**",
+      "matching_line": 186,
+      "context": ""
+    },
+    "161": {
+      "content": "* Returns the name of the receiver.",
+      "matching_line": 187,
+      "context": ""
+    },
+    "162": {
+      "content": "* On platforms that support font foundries, the return value will",
+      "matching_line": 188,
+      "context": ""
+    },
+    "163": {
+      "content": "* be the foundry followed by a dash (\"-\") followed by the face name.",
+      "matching_line": 189,
+      "context": ""
+    },
+    "164": {
+      "content": "*",
+      "matching_line": 190,
+      "context": ""
+    },
+    "165": {
+      "content": "* @return the name of this <code>FontData</code>",
+      "matching_line": 191,
+      "context": ""
+    },
+    "166": {
+      "content": "*",
+      "matching_line": 192,
+      "context": ""
+    },
+    "167": {
+      "content": "* @see #setName",
+      "matching_line": 193,
+      "context": ""
+    },
+    "168": {
+      "content": "*/",
+      "matching_line": 194,
+      "context": ""
+    },
+    "169": {
+      "content": "public String getName() {",
+      "matching_line": 195,
+      "context": ""
+    },
+    "170": {
+      "content": "StringBuffer buffer = new StringBuffer();",
+      "matching_line": -1,
+      "context": "*/ public String getName() { if (foundry != null) { buffer.append(foundry);"
+    },
+    "171": {
+      "content": "if (foundry != null) {",
+      "matching_line": -1,
+      "context": "public String getName() { StringBuffer buffer = new StringBuffer(); buffer.append(foundry); buffer.append(\"-\");"
+    },
+    "172": {
+      "content": "buffer.append(foundry);",
+      "matching_line": -1,
+      "context": "StringBuffer buffer = new StringBuffer(); if (foundry != null) { buffer.append(\"-\"); }"
+    },
+    "173": {
+      "content": "buffer.append(\"-\");",
+      "matching_line": -1,
+      "context": "if (foundry != null) { buffer.append(foundry); } if (fontFamily != null)"
+    },
+    "174": {
+      "content": "}",
+      "matching_line": 197,
+      "context": ""
+    },
+    "175": {
+      "content": "if (fontFamily != null)",
+      "matching_line": -1,
+      "context": "buffer.append(\"-\"); } buffer.append(fontFamily); return buffer.toString();"
+    },
+    "176": {
+      "content": "buffer.append(fontFamily);",
+      "matching_line": -1,
+      "context": "} if (fontFamily != null) return buffer.toString(); }"
+    },
+    "177": {
+      "content": "return buffer.toString();",
+      "matching_line": -1,
+      "context": "if (fontFamily != null) buffer.append(fontFamily); } /**"
+    },
+    "178": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "buffer.append(fontFamily); return buffer.toString(); /** * Returns the style of the receiver which is a bitwise OR of"
+    },
+    "179": {
+      "content": "/**",
+      "matching_line": 199,
+      "context": ""
+    },
+    "180": {
+      "content": "* Returns the style of the receiver which is a bitwise OR of",
+      "matching_line": 200,
+      "context": ""
+    },
+    "181": {
+      "content": "* one or more of the <code>SWT</code> constants NORMAL, BOLD",
+      "matching_line": 201,
+      "context": ""
+    },
+    "182": {
+      "content": "* and ITALIC.",
+      "matching_line": 202,
+      "context": ""
+    },
+    "183": {
+      "content": "*",
+      "matching_line": 203,
+      "context": ""
+    },
+    "184": {
+      "content": "* @return the style of this <code>FontData</code>",
+      "matching_line": 204,
+      "context": ""
+    },
+    "185": {
+      "content": "*",
+      "matching_line": 205,
+      "context": ""
+    },
+    "186": {
+      "content": "* @see #setStyle",
+      "matching_line": 206,
+      "context": ""
+    },
+    "187": {
+      "content": "*/",
+      "matching_line": 207,
+      "context": ""
+    },
+    "188": {
+      "content": "public int getStyle() {",
+      "matching_line": 208,
+      "context": ""
+    },
+    "189": {
+      "content": "return style;",
+      "matching_line": 209,
+      "context": ""
+    },
+    "190": {
+      "content": "}",
+      "matching_line": 210,
+      "context": ""
+    },
+    "191": {
+      "content": "/**",
+      "matching_line": 212,
+      "context": ""
+    },
+    "192": {
+      "content": "* Returns an integer hash code for the receiver. Any two",
+      "matching_line": 213,
+      "context": ""
+    },
+    "193": {
+      "content": "* objects which return <code>true</code> when passed to",
+      "matching_line": 214,
+      "context": ""
+    },
+    "194": {
+      "content": "* <code>equals</code> must return the same value for this",
+      "matching_line": 215,
+      "context": ""
+    },
+    "195": {
+      "content": "* method.",
+      "matching_line": 216,
+      "context": ""
+    },
+    "196": {
+      "content": "*",
+      "matching_line": 217,
+      "context": ""
+    },
+    "197": {
+      "content": "* @return the receiver's hash",
+      "matching_line": 218,
+      "context": ""
+    },
+    "198": {
+      "content": "*",
+      "matching_line": 219,
+      "context": ""
+    },
+    "199": {
+      "content": "* @see #equals",
+      "matching_line": 220,
+      "context": ""
+    },
+    "200": {
+      "content": "*/",
+      "matching_line": 221,
+      "context": ""
+    },
+    "201": {
+      "content": "public int hashCode () {",
+      "matching_line": 222,
+      "context": ""
+    },
+    "202": {
+      "content": "return toString().hashCode();",
+      "matching_line": -1,
+      "context": "*/ public int hashCode () { } public static FontData carbon_new(String xlfd) {"
+    },
+    "203": {
+      "content": "}",
+      "matching_line": 224,
+      "context": ""
+    },
+    "204": {
+      "content": "public static FontData carbon_new(String xlfd) {",
+      "matching_line": -1,
+      "context": "return toString().hashCode(); } return new FontData(xlfd); }"
+    },
+    "205": {
+      "content": "return new FontData(xlfd);",
+      "matching_line": -1,
+      "context": "} public static FontData carbon_new(String xlfd) { } /**"
+    },
+    "206": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "public static FontData carbon_new(String xlfd) { return new FontData(xlfd); /** * Sets the height of the receiver. The parameter is"
+    },
+    "207": {
+      "content": "/**",
+      "matching_line": 226,
+      "context": ""
+    },
+    "208": {
+      "content": "* Sets the height of the receiver. The parameter is",
+      "matching_line": 227,
+      "context": ""
+    },
+    "209": {
+      "content": "* specified in terms of points, where a point is one",
+      "matching_line": 228,
+      "context": ""
+    },
+    "210": {
+      "content": "* seventy-second of an inch.",
+      "matching_line": 229,
+      "context": ""
+    },
+    "211": {
+      "content": "*",
+      "matching_line": 230,
+      "context": ""
+    },
+    "212": {
+      "content": "* @param height the height of the <code>FontData</code>",
+      "matching_line": 231,
+      "context": ""
+    },
+    "213": {
+      "content": "*",
+      "matching_line": 232,
+      "context": ""
+    },
+    "214": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 233,
+      "context": ""
+    },
+    "215": {
+      "content": "*    <li>ERROR_INVALID_ARGUMENT - if the height is negative</li>",
+      "matching_line": 234,
+      "context": ""
+    },
+    "216": {
+      "content": "* </ul>",
+      "matching_line": 235,
+      "context": ""
+    },
+    "217": {
+      "content": "*",
+      "matching_line": 236,
+      "context": ""
+    },
+    "218": {
+      "content": "* @see #getHeight",
+      "matching_line": 237,
+      "context": ""
+    },
+    "219": {
+      "content": "*/",
+      "matching_line": 238,
+      "context": ""
+    },
+    "220": {
+      "content": "public void setHeight(int height) {",
+      "matching_line": 239,
+      "context": ""
+    },
+    "221": {
+      "content": "if (height < 0) SWT.error(SWT.ERROR_INVALID_ARGUMENT);",
+      "matching_line": 240,
+      "context": ""
+    },
+    "222": {
+      "content": "this.height = height;",
+      "matching_line": 241,
+      "context": ""
+    },
+    "223": {
+      "content": "}",
+      "matching_line": 242,
+      "context": ""
+    },
+    "224": {
+      "content": "/**",
+      "matching_line": 281,
+      "context": ""
+    },
+    "225": {
+      "content": "* Sets the name of the receiver.",
+      "matching_line": 282,
+      "context": ""
+    },
+    "226": {
+      "content": "* <p>",
+      "matching_line": 283,
+      "context": ""
+    },
+    "227": {
+      "content": "* Some platforms support font foundries. On these platforms, the name",
+      "matching_line": 284,
+      "context": ""
+    },
+    "228": {
+      "content": "* of the font specified in setName() may have one of the following forms:",
+      "matching_line": 285,
+      "context": ""
+    },
+    "229": {
+      "content": "* <ol>",
+      "matching_line": 286,
+      "context": ""
+    },
+    "230": {
+      "content": "* <li>a face name (for example, \"courier\")</li>",
+      "matching_line": 287,
+      "context": ""
+    },
+    "231": {
+      "content": "* <li>a foundry followed by a dash (\"-\") followed by a face name (for example, \"adobe-courier\")</li>",
+      "matching_line": 288,
+      "context": ""
+    },
+    "232": {
+      "content": "* </ol>",
+      "matching_line": 289,
+      "context": ""
+    },
+    "233": {
+      "content": "* In either case, the name returned from getName() will include the",
+      "matching_line": 290,
+      "context": ""
+    },
+    "234": {
+      "content": "* foundry.",
+      "matching_line": 291,
+      "context": ""
+    },
+    "235": {
+      "content": "* </p>",
+      "matching_line": 292,
+      "context": ""
+    },
+    "236": {
+      "content": "* <p>",
+      "matching_line": 293,
+      "context": ""
+    },
+    "237": {
+      "content": "* On platforms that do not support font foundries, only the face name",
+      "matching_line": 294,
+      "context": ""
+    },
+    "238": {
+      "content": "* (for example, \"courier\") is used in <code>setName()</code> and",
+      "matching_line": 295,
+      "context": ""
+    },
+    "239": {
+      "content": "* <code>getName()</code>.",
+      "matching_line": 296,
+      "context": ""
+    },
+    "240": {
+      "content": "* </p>",
+      "matching_line": 297,
+      "context": ""
+    },
+    "241": {
+      "content": "*",
+      "matching_line": 298,
+      "context": ""
+    },
+    "242": {
+      "content": "* @param name the name of the font data (must not be null)",
+      "matching_line": 299,
+      "context": ""
+    },
+    "243": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 300,
+      "context": ""
+    },
+    "244": {
+      "content": "*    <li>ERROR_NULL_ARGUMENT - when the font name is null</li>",
+      "matching_line": 301,
+      "context": ""
+    },
+    "245": {
+      "content": "* </ul>",
+      "matching_line": 302,
+      "context": ""
+    },
+    "246": {
+      "content": "*",
+      "matching_line": 303,
+      "context": ""
+    },
+    "247": {
+      "content": "* @see #getName",
+      "matching_line": 304,
+      "context": ""
+    },
+    "248": {
+      "content": "*/",
+      "matching_line": 305,
+      "context": ""
+    },
+    "249": {
+      "content": "public void setName(String name) {",
+      "matching_line": 306,
+      "context": ""
+    },
+    "250": {
+      "content": "if (name == null) SWT.error(SWT.ERROR_NULL_ARGUMENT);",
+      "matching_line": 307,
+      "context": ""
+    },
+    "251": {
+      "content": "int dash = name.indexOf('-');",
+      "matching_line": -1,
+      "context": "public void setName(String name) { if (name == null) SWT.error(SWT.ERROR_NULL_ARGUMENT); if (dash != -1) { foundry = name.substring(0, dash);"
+    },
+    "252": {
+      "content": "if (dash != -1) {",
+      "matching_line": -1,
+      "context": "if (name == null) SWT.error(SWT.ERROR_NULL_ARGUMENT); int dash = name.indexOf('-'); foundry = name.substring(0, dash); fontFamily = name.substring(dash + 1);"
+    },
+    "253": {
+      "content": "foundry = name.substring(0, dash);",
+      "matching_line": -1,
+      "context": "int dash = name.indexOf('-'); if (dash != -1) { fontFamily = name.substring(dash + 1); } else {"
+    },
+    "254": {
+      "content": "fontFamily = name.substring(dash + 1);",
+      "matching_line": -1,
+      "context": "if (dash != -1) { foundry = name.substring(0, dash); } else { fontFamily = name;"
+    },
+    "255": {
+      "content": "} else {",
+      "matching_line": -1,
+      "context": "foundry = name.substring(0, dash); fontFamily = name.substring(dash + 1); fontFamily = name; }"
+    },
+    "256": {
+      "content": "fontFamily = name;",
+      "matching_line": -1,
+      "context": "fontFamily = name.substring(dash + 1); } else { } }"
+    },
+    "257": {
+      "content": "}",
+      "matching_line": 309,
+      "context": ""
+    },
+    "258": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "fontFamily = name; } /** * Sets the locale of the receiver."
+    },
+    "259": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "} } * Sets the locale of the receiver. * <p>"
+    },
+    "260": {
+      "content": "* Sets the locale of the receiver.",
+      "matching_line": -1,
+      "context": "} /** * <p> * The locale determines which platform character set this"
+    },
+    "261": {
+      "content": "* <p>",
+      "matching_line": -1,
+      "context": "/** * Sets the locale of the receiver. * The locale determines which platform character set this * font is going to use. Widgets and graphics operations that"
+    },
+    "262": {
+      "content": "* The locale determines which platform character set this",
+      "matching_line": -1,
+      "context": "* Sets the locale of the receiver. * <p> * font is going to use. Widgets and graphics operations that * use this font will convert UNICODE strings to the platform"
+    },
+    "263": {
+      "content": "* font is going to use. Widgets and graphics operations that",
+      "matching_line": -1,
+      "context": "* <p> * The locale determines which platform character set this * use this font will convert UNICODE strings to the platform * character set of the specified locale."
+    },
+    "264": {
+      "content": "* use this font will convert UNICODE strings to the platform",
+      "matching_line": -1,
+      "context": "* The locale determines which platform character set this * font is going to use. Widgets and graphics operations that * character set of the specified locale. * </p>"
+    },
+    "265": {
+      "content": "* character set of the specified locale.",
+      "matching_line": -1,
+      "context": "* font is going to use. Widgets and graphics operations that * use this font will convert UNICODE strings to the platform * </p> * <p>"
+    },
+    "266": {
+      "content": "* </p>",
+      "matching_line": -1,
+      "context": "* use this font will convert UNICODE strings to the platform * character set of the specified locale. * <p> * On platforms which there are multiple character sets for a"
+    },
+    "267": {
+      "content": "* <p>",
+      "matching_line": -1,
+      "context": "* character set of the specified locale. * </p> * On platforms which there are multiple character sets for a * given language/country locale, the variant portion of the"
+    },
+    "268": {
+      "content": "* On platforms which there are multiple character sets for a",
+      "matching_line": -1,
+      "context": "* </p> * <p> * given language/country locale, the variant portion of the * locale will determine the character set."
+    },
+    "269": {
+      "content": "* given language/country locale, the variant portion of the",
+      "matching_line": -1,
+      "context": "* <p> * On platforms which there are multiple character sets for a * locale will determine the character set. * </p>"
+    },
+    "270": {
+      "content": "* locale will determine the character set.",
+      "matching_line": -1,
+      "context": "* On platforms which there are multiple character sets for a * given language/country locale, the variant portion of the * </p> *"
+    },
+    "271": {
+      "content": "* </p>",
+      "matching_line": -1,
+      "context": "* given language/country locale, the variant portion of the * locale will determine the character set. * * @param locale the <code>String</code> representing a Locale object"
+    },
+    "272": {
+      "content": "*",
+      "matching_line": -1,
+      "context": "* locale will determine the character set. * </p> * @param locale the <code>String</code> representing a Locale object * @see java.util.Locale#toString"
+    },
+    "273": {
+      "content": "* @param locale the <code>String</code> representing a Locale object",
+      "matching_line": -1,
+      "context": "* </p> * * @see java.util.Locale#toString */"
+    },
+    "274": {
+      "content": "* @see java.util.Locale#toString",
+      "matching_line": -1,
+      "context": "* * @param locale the <code>String</code> representing a Locale object */ public void setLocale(String locale) {"
+    },
+    "275": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "* @param locale the <code>String</code> representing a Locale object * @see java.util.Locale#toString public void setLocale(String locale) { }"
+    },
+    "276": {
+      "content": "public void setLocale(String locale) {",
+      "matching_line": -1,
+      "context": "* @see java.util.Locale#toString */ } /**"
+    },
+    "277": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "*/ public void setLocale(String locale) { /** * Sets the style of the receiver to the argument which must"
+    },
+    "278": {
+      "content": "/**",
+      "matching_line": 311,
+      "context": ""
+    },
+    "279": {
+      "content": "* Sets the style of the receiver to the argument which must",
+      "matching_line": 312,
+      "context": ""
+    },
+    "280": {
+      "content": "* be a bitwise OR of one or more of the <code>SWT</code>",
+      "matching_line": 313,
+      "context": ""
+    },
+    "281": {
+      "content": "* constants NORMAL, BOLD and ITALIC.",
+      "matching_line": 314,
+      "context": ""
+    },
+    "282": {
+      "content": "*",
+      "matching_line": 315,
+      "context": ""
+    },
+    "283": {
+      "content": "* @param style the new style for this <code>FontData</code>",
+      "matching_line": 316,
+      "context": ""
+    },
+    "284": {
+      "content": "*",
+      "matching_line": 317,
+      "context": ""
+    },
+    "285": {
+      "content": "* @see #getStyle",
+      "matching_line": 318,
+      "context": ""
+    },
+    "286": {
+      "content": "*/",
+      "matching_line": 319,
+      "context": ""
+    },
+    "287": {
+      "content": "public void setStyle(int style) {",
+      "matching_line": 320,
+      "context": ""
+    },
+    "288": {
+      "content": "this.style= style;",
+      "matching_line": -1,
+      "context": "*/ public void setStyle(int style) { } /**"
+    },
+    "289": {
+      "content": "}",
+      "matching_line": 322,
+      "context": ""
+    },
+    "290": {
+      "content": "/**",
+      "matching_line": 324,
+      "context": ""
+    },
+    "291": {
+      "content": "* Returns a string representation of the receiver which is suitable",
+      "matching_line": 325,
+      "context": ""
+    },
+    "292": {
+      "content": "* for constructing an equivalent instance using the",
+      "matching_line": 326,
+      "context": ""
+    },
+    "293": {
+      "content": "* <code>FontData(String)</code> constructor.",
+      "matching_line": 327,
+      "context": ""
+    },
+    "294": {
+      "content": "*",
+      "matching_line": 328,
+      "context": ""
+    },
+    "295": {
+      "content": "* @return a string representation of the FontData",
+      "matching_line": 329,
+      "context": ""
+    },
+    "296": {
+      "content": "*",
+      "matching_line": 330,
+      "context": ""
+    },
+    "297": {
+      "content": "* @see FontData",
+      "matching_line": 331,
+      "context": ""
+    },
+    "298": {
+      "content": "*/",
+      "matching_line": 332,
+      "context": ""
+    },
+    "299": {
+      "content": "public String toString() {",
+      "matching_line": 333,
+      "context": ""
+    },
+    "300": {
+      "content": "return getName() + \"|\" + getHeight() + \"|\" + getStyle();",
+      "matching_line": -1,
+      "context": "*/ public String toString() { } }"
+    },
+    "301": {
+      "content": "}",
+      "matching_line": 344,
+      "context": ""
+    },
+    "302": {
+      "content": "}",
+      "matching_line": 346,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "package org.eclipse.swt.graphics;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "/*",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* Copyright (c) 2000, 2002 IBM Corp.  All rights reserved.",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "* This file is made available under the terms of the Common Public License v1.0",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "* which accompanies this distribution, and is available at",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "* http://www.eclipse.org/legal/cpl-v10.html",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "*/",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.swt.*;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "/**",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "* Instances of this class describe operating system fonts.",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "* Only the public API of this type is platform independent.",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "* <p>",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "* For platform-independent behaviour, use the get and set methods",
+      "matching_line": 16,
+      "context": ""
+    },
+    "17": {
+      "content": "* corresponding to the following properties:",
+      "matching_line": 17,
+      "context": ""
+    },
+    "18": {
+      "content": "* <dl>",
+      "matching_line": 18,
+      "context": ""
+    },
+    "19": {
+      "content": "* <dt>height</dt><dd>the height of the font in points</dd>",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "* <dt>name</dt><dd>the face name of the font, which may include the foundry</dd>",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "* <dt>style</dt><dd>A bitwise combination of NORMAL, ITALIC and BOLD</dd>",
+      "matching_line": 21,
+      "context": ""
+    },
+    "22": {
+      "content": "* </dl>",
+      "matching_line": 22,
+      "context": ""
+    },
+    "23": {
+      "content": "* If extra, platform-dependent functionality is required:",
+      "matching_line": 23,
+      "context": ""
+    },
+    "24": {
+      "content": "* <ul>",
+      "matching_line": 24,
+      "context": ""
+    },
+    "25": {
+      "content": "* <li>On <em>Windows</em>, the data member of the <code>FontData</code>",
+      "matching_line": 25,
+      "context": ""
+    },
+    "26": {
+      "content": "* corresponds to a Windows <code>LOGFONT</code> structure whose fields",
+      "matching_line": 26,
+      "context": ""
+    },
+    "27": {
+      "content": "* may be retrieved and modified.</li>",
+      "matching_line": 27,
+      "context": ""
+    },
+    "28": {
+      "content": "* <li>On <em>X</em>, the fields of the <code>FontData</code> correspond",
+      "matching_line": 28,
+      "context": ""
+    },
+    "29": {
+      "content": "* to the entries in the font's XLFD name and may be retrieved and modified.",
+      "matching_line": 29,
+      "context": ""
+    },
+    "30": {
+      "content": "* </ul>",
+      "matching_line": 30,
+      "context": ""
+    },
+    "31": {
+      "content": "* Application code does <em>not</em> need to explicitly release the",
+      "matching_line": 31,
+      "context": ""
+    },
+    "32": {
+      "content": "* resources managed by each instance when those instances are no longer",
+      "matching_line": 32,
+      "context": ""
+    },
+    "33": {
+      "content": "* required, and thus no <code>dispose()</code> method is provided.",
+      "matching_line": 33,
+      "context": ""
+    },
+    "34": {
+      "content": "*",
+      "matching_line": 34,
+      "context": ""
+    },
+    "35": {
+      "content": "* @see Font",
+      "matching_line": 35,
+      "context": ""
+    },
+    "36": {
+      "content": "*/",
+      "matching_line": 36,
+      "context": ""
+    },
+    "37": {
+      "content": "public final class FontData {",
+      "matching_line": 37,
+      "context": ""
+    },
+    "38": {
+      "content": "/**",
+      "matching_line": 38,
+      "context": ""
+    },
+    "39": {
+      "content": "* the font name",
+      "matching_line": -1,
+      "context": "public final class FontData { /** * (Warning: This field is platform dependent) */"
+    },
+    "40": {
+      "content": "* (Warning: This field is platform dependent)",
+      "matching_line": -1,
+      "context": "/** * the font name */ public String name;"
+    },
+    "41": {
+      "content": "*/",
+      "matching_line": 41,
+      "context": ""
+    },
+    "42": {
+      "content": "public String name;",
+      "matching_line": -1,
+      "context": "* (Warning: This field is platform dependent) */  /**"
+    },
+    "43": {
+      "content": "",
+      "matching_line": -1,
+      "context": "*/ public String name; /** * The height of the font data in points"
+    },
+    "44": {
+      "content": "/**",
+      "matching_line": 48,
+      "context": ""
+    },
+    "45": {
+      "content": "* The height of the font data in points",
+      "matching_line": 49,
+      "context": ""
+    },
+    "46": {
+      "content": "* (Warning: This field is platform dependent)",
+      "matching_line": 50,
+      "context": ""
+    },
+    "47": {
+      "content": "*/",
+      "matching_line": 51,
+      "context": ""
+    },
+    "48": {
+      "content": "public int height;",
+      "matching_line": 52,
+      "context": ""
+    },
+    "49": {
+      "content": "",
+      "matching_line": -1,
+      "context": "*/ public int height; /** * the font style"
+    },
+    "50": {
+      "content": "/**",
+      "matching_line": 53,
+      "context": ""
+    },
+    "51": {
+      "content": "* the font style",
+      "matching_line": -1,
+      "context": " /** * (Warning: This field is platform dependent) */"
+    },
+    "52": {
+      "content": "* (Warning: This field is platform dependent)",
+      "matching_line": -1,
+      "context": "/** * the font style */ public int style;"
+    },
+    "53": {
+      "content": "*/",
+      "matching_line": 56,
+      "context": ""
+    },
+    "54": {
+      "content": "public int style;",
+      "matching_line": 57,
+      "context": ""
+    },
+    "55": {
+      "content": "",
+      "matching_line": 58,
+      "context": ""
+    },
+    "56": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "public int style;  * The locales of the font * (Warning: These fields are platform dependent)"
+    },
+    "57": {
+      "content": "* The locales of the font",
+      "matching_line": -1,
+      "context": " /** * (Warning: These fields are platform dependent) */"
+    },
+    "58": {
+      "content": "* (Warning: These fields are platform dependent)",
+      "matching_line": -1,
+      "context": "/** * The locales of the font */ String lang, country, variant;"
+    },
+    "59": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "* The locales of the font * (Warning: These fields are platform dependent) String lang, country, variant; "
+    },
+    "60": {
+      "content": "String lang, country, variant;",
+      "matching_line": -1,
+      "context": "* (Warning: These fields are platform dependent) */  /**"
+    },
+    "61": {
+      "content": "",
+      "matching_line": 65,
+      "context": ""
+    },
+    "62": {
+      "content": "/**",
+      "matching_line": 66,
+      "context": ""
+    },
+    "63": {
+      "content": "* Constructs a new un-initialized font data.",
+      "matching_line": 67,
+      "context": ""
+    },
+    "64": {
+      "content": "*/",
+      "matching_line": 68,
+      "context": ""
+    },
+    "65": {
+      "content": "public FontData () {",
+      "matching_line": 69,
+      "context": ""
+    },
+    "66": {
+      "content": "this(\"\", 12, SWT.NORMAL);",
+      "matching_line": -1,
+      "context": "*/ public FontData () { } "
+    },
+    "67": {
+      "content": "}",
+      "matching_line": 70,
+      "context": ""
+    },
+    "68": {
+      "content": "",
+      "matching_line": -1,
+      "context": "this(\"\", 12, SWT.NORMAL); } /** * Constructs a new FontData given a string representation"
+    },
+    "69": {
+      "content": "/**",
+      "matching_line": 71,
+      "context": ""
+    },
+    "70": {
+      "content": "* Constructs a new FontData given a string representation",
+      "matching_line": 72,
+      "context": ""
+    },
+    "71": {
+      "content": "* in the form generated by the <code>FontData.toString</code>",
+      "matching_line": 73,
+      "context": ""
+    },
+    "72": {
+      "content": "* method.",
+      "matching_line": 74,
+      "context": ""
+    },
+    "73": {
+      "content": "* <p>",
+      "matching_line": 75,
+      "context": ""
+    },
+    "74": {
+      "content": "* Note that the representation varies between platforms,",
+      "matching_line": 76,
+      "context": ""
+    },
+    "75": {
+      "content": "* and a FontData can only be created from a string that was",
+      "matching_line": 77,
+      "context": ""
+    },
+    "76": {
+      "content": "* generated on the same platform.",
+      "matching_line": 78,
+      "context": ""
+    },
+    "77": {
+      "content": "* </p>",
+      "matching_line": 79,
+      "context": ""
+    },
+    "78": {
+      "content": "*",
+      "matching_line": 80,
+      "context": ""
+    },
+    "79": {
+      "content": "* @param string the string representation of a <code>FontData</code> (must not be null)",
+      "matching_line": 81,
+      "context": ""
+    },
+    "80": {
+      "content": "*",
+      "matching_line": 82,
+      "context": ""
+    },
+    "81": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 83,
+      "context": ""
+    },
+    "82": {
+      "content": "*    <li>ERROR_NULL_ARGUMENT - if the argument is null</li>",
+      "matching_line": 84,
+      "context": ""
+    },
+    "83": {
+      "content": "*    <li>ERROR_INVALID_ARGUMENT - if the argument does not represent a valid description</li>",
+      "matching_line": 85,
+      "context": ""
+    },
+    "84": {
+      "content": "* </ul>",
+      "matching_line": 86,
+      "context": ""
+    },
+    "85": {
+      "content": "*",
+      "matching_line": 87,
+      "context": ""
+    },
+    "86": {
+      "content": "* @see #toString",
+      "matching_line": 88,
+      "context": ""
+    },
+    "87": {
+      "content": "*/",
+      "matching_line": 89,
+      "context": ""
+    },
+    "88": {
+      "content": "public FontData(String string) {",
+      "matching_line": 90,
+      "context": ""
+    },
+    "89": {
+      "content": "if (string == null) SWT.error(SWT.ERROR_NULL_ARGUMENT);",
+      "matching_line": 91,
+      "context": ""
+    },
+    "90": {
+      "content": "int start = 0;",
+      "matching_line": -1,
+      "context": "public FontData(String string) { if (string == null) SWT.error(SWT.ERROR_NULL_ARGUMENT); int end = string.indexOf('|'); if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT);"
+    },
+    "91": {
+      "content": "int end = string.indexOf('|');",
+      "matching_line": -1,
+      "context": "if (string == null) SWT.error(SWT.ERROR_NULL_ARGUMENT); int start = 0; if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT); String version1 = string.substring(start, end);"
+    },
+    "92": {
+      "content": "if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT);",
+      "matching_line": -1,
+      "context": "int start = 0; int end = string.indexOf('|'); String version1 = string.substring(start, end); "
+    },
+    "93": {
+      "content": "String version1 = string.substring(start, end);",
+      "matching_line": -1,
+      "context": "int end = string.indexOf('|'); if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT);  start = end + 1;"
+    },
+    "94": {
+      "content": "",
+      "matching_line": -1,
+      "context": "if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT); String version1 = string.substring(start, end); start = end + 1; end = string.indexOf('|', start);"
+    },
+    "95": {
+      "content": "start = end + 1;",
+      "matching_line": -1,
+      "context": "String version1 = string.substring(start, end);  end = string.indexOf('|', start); if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT);"
+    },
+    "96": {
+      "content": "end = string.indexOf('|', start);",
+      "matching_line": -1,
+      "context": " start = end + 1; if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT); String name = string.substring(start, end);"
+    },
+    "97": {
+      "content": "if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT);",
+      "matching_line": -1,
+      "context": "start = end + 1; end = string.indexOf('|', start); String name = string.substring(start, end); "
+    },
+    "98": {
+      "content": "String name = string.substring(start, end);",
+      "matching_line": -1,
+      "context": "end = string.indexOf('|', start); if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT);  start = end + 1;"
+    },
+    "99": {
+      "content": "",
+      "matching_line": -1,
+      "context": "if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT); String name = string.substring(start, end); start = end + 1; end = string.indexOf('|', start);"
+    },
+    "100": {
+      "content": "start = end + 1;",
+      "matching_line": -1,
+      "context": "String name = string.substring(start, end);  end = string.indexOf('|', start); if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT);"
+    },
+    "101": {
+      "content": "end = string.indexOf('|', start);",
+      "matching_line": -1,
+      "context": " start = end + 1; if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT); int height = 0;"
+    },
+    "102": {
+      "content": "if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT);",
+      "matching_line": -1,
+      "context": "start = end + 1; end = string.indexOf('|', start); int height = 0; try {"
+    },
+    "103": {
+      "content": "int height = 0;",
+      "matching_line": -1,
+      "context": "end = string.indexOf('|', start); if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT); try { height = Integer.parseInt(string.substring(start, end));"
+    },
+    "104": {
+      "content": "try {",
+      "matching_line": 100,
+      "context": ""
+    },
+    "105": {
+      "content": "height = Integer.parseInt(string.substring(start, end));",
+      "matching_line": -1,
+      "context": "int height = 0; try { } catch (NumberFormatException e) { SWT.error(SWT.ERROR_INVALID_ARGUMENT);"
+    },
+    "106": {
+      "content": "} catch (NumberFormatException e) {",
+      "matching_line": -1,
+      "context": "try { height = Integer.parseInt(string.substring(start, end)); SWT.error(SWT.ERROR_INVALID_ARGUMENT); }"
+    },
+    "107": {
+      "content": "SWT.error(SWT.ERROR_INVALID_ARGUMENT);",
+      "matching_line": -1,
+      "context": "height = Integer.parseInt(string.substring(start, end)); } catch (NumberFormatException e) { } "
+    },
+    "108": {
+      "content": "}",
+      "matching_line": 103,
+      "context": ""
+    },
+    "109": {
+      "content": "",
+      "matching_line": -1,
+      "context": "SWT.error(SWT.ERROR_INVALID_ARGUMENT); } start = end + 1; end = string.indexOf('|', start);"
+    },
+    "110": {
+      "content": "start = end + 1;",
+      "matching_line": -1,
+      "context": "}  end = string.indexOf('|', start); if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT);"
+    },
+    "111": {
+      "content": "end = string.indexOf('|', start);",
+      "matching_line": -1,
+      "context": " start = end + 1; if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT); int style = 0;"
+    },
+    "112": {
+      "content": "if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT);",
+      "matching_line": -1,
+      "context": "start = end + 1; end = string.indexOf('|', start); int style = 0; try {"
+    },
+    "113": {
+      "content": "int style = 0;",
+      "matching_line": -1,
+      "context": "end = string.indexOf('|', start); if (end == -1) SWT.error(SWT.ERROR_INVALID_ARGUMENT); try { style = Integer.parseInt(string.substring(start, end));"
+    },
+    "114": {
+      "content": "try {",
+      "matching_line": 106,
+      "context": ""
+    },
+    "115": {
+      "content": "style = Integer.parseInt(string.substring(start, end));",
+      "matching_line": -1,
+      "context": "int style = 0; try { } catch (NumberFormatException e) { SWT.error(SWT.ERROR_INVALID_ARGUMENT);"
+    },
+    "116": {
+      "content": "} catch (NumberFormatException e) {",
+      "matching_line": -1,
+      "context": "try { style = Integer.parseInt(string.substring(start, end)); SWT.error(SWT.ERROR_INVALID_ARGUMENT); }"
+    },
+    "117": {
+      "content": "SWT.error(SWT.ERROR_INVALID_ARGUMENT);",
+      "matching_line": -1,
+      "context": "style = Integer.parseInt(string.substring(start, end)); } catch (NumberFormatException e) { } "
+    },
+    "118": {
+      "content": "}",
+      "matching_line": 109,
+      "context": ""
+    },
+    "119": {
+      "content": "",
+      "matching_line": 110,
+      "context": ""
+    },
+    "120": {
+      "content": "start = end + 1;",
+      "matching_line": -1,
+      "context": "}  end = string.indexOf('|', start); setName(name);"
+    },
+    "121": {
+      "content": "end = string.indexOf('|', start);",
+      "matching_line": -1,
+      "context": " start = end + 1; setName(name); setHeight(height);"
+    },
+    "122": {
+      "content": "setName(name);",
+      "matching_line": 113,
+      "context": ""
+    },
+    "123": {
+      "content": "setHeight(height);",
+      "matching_line": 114,
+      "context": ""
+    },
+    "124": {
+      "content": "setStyle(style);",
+      "matching_line": 115,
+      "context": ""
+    },
+    "125": {
+      "content": "if (end == -1) return;",
+      "matching_line": -1,
+      "context": "setHeight(height); setStyle(style); String platform = string.substring(start, end); "
+    },
+    "126": {
+      "content": "String platform = string.substring(start, end);",
+      "matching_line": -1,
+      "context": "setStyle(style); if (end == -1) return;  start = end + 1;"
+    },
+    "127": {
+      "content": "",
+      "matching_line": -1,
+      "context": "if (end == -1) return; String platform = string.substring(start, end); start = end + 1; end = string.indexOf('|', start);"
+    },
+    "128": {
+      "content": "start = end + 1;",
+      "matching_line": -1,
+      "context": "String platform = string.substring(start, end);  end = string.indexOf('|', start); if (end == -1) return;"
+    },
+    "129": {
+      "content": "end = string.indexOf('|', start);",
+      "matching_line": -1,
+      "context": " start = end + 1; if (end == -1) return; String version2 = string.substring(start, end);"
+    },
+    "130": {
+      "content": "if (end == -1) return;",
+      "matching_line": -1,
+      "context": "start = end + 1; end = string.indexOf('|', start); String version2 = string.substring(start, end); "
+    },
+    "131": {
+      "content": "String version2 = string.substring(start, end);",
+      "matching_line": -1,
+      "context": "end = string.indexOf('|', start); if (end == -1) return;  if (platform.equals(\"CARBON\") && version2.equals(\"1\")) {"
+    },
+    "132": {
+      "content": "",
+      "matching_line": -1,
+      "context": "if (end == -1) return; String version2 = string.substring(start, end); if (platform.equals(\"CARBON\") && version2.equals(\"1\")) { return;"
+    },
+    "133": {
+      "content": "if (platform.equals(\"CARBON\") && version2.equals(\"1\")) {",
+      "matching_line": -1,
+      "context": "String version2 = string.substring(start, end);  return; }"
+    },
+    "134": {
+      "content": "return;",
+      "matching_line": -1,
+      "context": " if (platform.equals(\"CARBON\") && version2.equals(\"1\")) { } }"
+    },
+    "135": {
+      "content": "}",
+      "matching_line": 116,
+      "context": ""
+    },
+    "136": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "return; }  /**"
+    },
+    "137": {
+      "content": "",
+      "matching_line": -1,
+      "context": "} } /** * Constructs a new font data given a font name,"
+    },
+    "138": {
+      "content": "/**",
+      "matching_line": 117,
+      "context": ""
+    },
+    "139": {
+      "content": "* Constructs a new font data given a font name,",
+      "matching_line": 118,
+      "context": ""
+    },
+    "140": {
+      "content": "* the height of the desired font in points,",
+      "matching_line": 119,
+      "context": ""
+    },
+    "141": {
+      "content": "* and a font style.",
+      "matching_line": 120,
+      "context": ""
+    },
+    "142": {
+      "content": "*",
+      "matching_line": 121,
+      "context": ""
+    },
+    "143": {
+      "content": "* @param name the name of the font (must not be null)",
+      "matching_line": 122,
+      "context": ""
+    },
+    "144": {
+      "content": "* @param height the font height in points",
+      "matching_line": 123,
+      "context": ""
+    },
+    "145": {
+      "content": "* @param style a bit or combination of NORMAL, BOLD, ITALIC",
+      "matching_line": 124,
+      "context": ""
+    },
+    "146": {
+      "content": "*",
+      "matching_line": 125,
+      "context": ""
+    },
+    "147": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 126,
+      "context": ""
+    },
+    "148": {
+      "content": "*    <li>ERROR_NULL_ARGUMENT - when the font name is null</li>",
+      "matching_line": 127,
+      "context": ""
+    },
+    "149": {
+      "content": "*    <li>ERROR_INVALID_ARGUMENT - if the height is negative</li>",
+      "matching_line": 128,
+      "context": ""
+    },
+    "150": {
+      "content": "* </ul>",
+      "matching_line": 129,
+      "context": ""
+    },
+    "151": {
+      "content": "*/",
+      "matching_line": 130,
+      "context": ""
+    },
+    "152": {
+      "content": "public FontData(String name, int height, int style) {",
+      "matching_line": -1,
+      "context": "* </ul> */ setName(name); setHeight(height);"
+    },
+    "153": {
+      "content": "setName(name);",
+      "matching_line": 133,
+      "context": ""
+    },
+    "154": {
+      "content": "setHeight(height);",
+      "matching_line": 134,
+      "context": ""
+    },
+    "155": {
+      "content": "setStyle(style);",
+      "matching_line": 135,
+      "context": ""
+    },
+    "156": {
+      "content": "}",
+      "matching_line": 136,
+      "context": ""
+    },
+    "157": {
+      "content": "",
+      "matching_line": -1,
+      "context": "setStyle(style); } /** * Compares the argument to the receiver, and returns true"
+    },
+    "158": {
+      "content": "/**",
+      "matching_line": 137,
+      "context": ""
+    },
+    "159": {
+      "content": "* Compares the argument to the receiver, and returns true",
+      "matching_line": 138,
+      "context": ""
+    },
+    "160": {
+      "content": "* if they represent the <em>same</em> object using a class",
+      "matching_line": 139,
+      "context": ""
+    },
+    "161": {
+      "content": "* specific comparison.",
+      "matching_line": 140,
+      "context": ""
+    },
+    "162": {
+      "content": "*",
+      "matching_line": 141,
+      "context": ""
+    },
+    "163": {
+      "content": "* @param object the object to compare with this object",
+      "matching_line": 142,
+      "context": ""
+    },
+    "164": {
+      "content": "* @return <code>true</code> if the object is the same as this object and <code>false</code> otherwise",
+      "matching_line": 143,
+      "context": ""
+    },
+    "165": {
+      "content": "*",
+      "matching_line": 144,
+      "context": ""
+    },
+    "166": {
+      "content": "* @see #hashCode",
+      "matching_line": 145,
+      "context": ""
+    },
+    "167": {
+      "content": "*/",
+      "matching_line": 146,
+      "context": ""
+    },
+    "168": {
+      "content": "public boolean equals (Object object) {",
+      "matching_line": 147,
+      "context": ""
+    },
+    "169": {
+      "content": "if (object == this) return true;",
+      "matching_line": -1,
+      "context": "*/ public boolean equals (Object object) { if (!(object instanceof FontData)) return false; FontData data = (FontData)object;"
+    },
+    "170": {
+      "content": "if (!(object instanceof FontData)) return false;",
+      "matching_line": -1,
+      "context": "public boolean equals (Object object) { if (object == this) return true; FontData data = (FontData)object; return name.equals(data.name) && height == data.height && style == data.style;"
+    },
+    "171": {
+      "content": "FontData data = (FontData)object;",
+      "matching_line": -1,
+      "context": "if (object == this) return true; if (!(object instanceof FontData)) return false; return name.equals(data.name) && height == data.height && style == data.style; }"
+    },
+    "172": {
+      "content": "return name.equals(data.name) && height == data.height && style == data.style;",
+      "matching_line": -1,
+      "context": "if (!(object instanceof FontData)) return false; FontData data = (FontData)object; } "
+    },
+    "173": {
+      "content": "}",
+      "matching_line": 149,
+      "context": ""
+    },
+    "174": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return name.equals(data.name) && height == data.height && style == data.style; } /** * Returns the height of the receiver in points."
+    },
+    "175": {
+      "content": "/**",
+      "matching_line": 150,
+      "context": ""
+    },
+    "176": {
+      "content": "* Returns the height of the receiver in points.",
+      "matching_line": 151,
+      "context": ""
+    },
+    "177": {
+      "content": "*",
+      "matching_line": 152,
+      "context": ""
+    },
+    "178": {
+      "content": "* @return the height of this FontData",
+      "matching_line": 153,
+      "context": ""
+    },
+    "179": {
+      "content": "*",
+      "matching_line": 154,
+      "context": ""
+    },
+    "180": {
+      "content": "* @see #setHeight",
+      "matching_line": 155,
+      "context": ""
+    },
+    "181": {
+      "content": "*/",
+      "matching_line": 156,
+      "context": ""
+    },
+    "182": {
+      "content": "public int getHeight() {",
+      "matching_line": 157,
+      "context": ""
+    },
+    "183": {
+      "content": "return height;",
+      "matching_line": 158,
+      "context": ""
+    },
+    "184": {
+      "content": "}",
+      "matching_line": 159,
+      "context": ""
+    },
+    "185": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return height; } /** * Returns the name of the receiver."
+    },
+    "186": {
+      "content": "/**",
+      "matching_line": 160,
+      "context": ""
+    },
+    "187": {
+      "content": "* Returns the name of the receiver.",
+      "matching_line": 161,
+      "context": ""
+    },
+    "188": {
+      "content": "* On platforms that support font foundries, the return value will",
+      "matching_line": 162,
+      "context": ""
+    },
+    "189": {
+      "content": "* be the foundry followed by a dash (\"-\") followed by the face name.",
+      "matching_line": 163,
+      "context": ""
+    },
+    "190": {
+      "content": "*",
+      "matching_line": 164,
+      "context": ""
+    },
+    "191": {
+      "content": "* @return the name of this <code>FontData</code>",
+      "matching_line": 165,
+      "context": ""
+    },
+    "192": {
+      "content": "*",
+      "matching_line": 166,
+      "context": ""
+    },
+    "193": {
+      "content": "* @see #setName",
+      "matching_line": 167,
+      "context": ""
+    },
+    "194": {
+      "content": "*/",
+      "matching_line": 168,
+      "context": ""
+    },
+    "195": {
+      "content": "public String getName() {",
+      "matching_line": 169,
+      "context": ""
+    },
+    "196": {
+      "content": "return name;",
+      "matching_line": -1,
+      "context": "*/ public String getName() { } "
+    },
+    "197": {
+      "content": "}",
+      "matching_line": 174,
+      "context": ""
+    },
+    "198": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return name; } /** * Returns the style of the receiver which is a bitwise OR of"
+    },
+    "199": {
+      "content": "/**",
+      "matching_line": 179,
+      "context": ""
+    },
+    "200": {
+      "content": "* Returns the style of the receiver which is a bitwise OR of",
+      "matching_line": 180,
+      "context": ""
+    },
+    "201": {
+      "content": "* one or more of the <code>SWT</code> constants NORMAL, BOLD",
+      "matching_line": 181,
+      "context": ""
+    },
+    "202": {
+      "content": "* and ITALIC.",
+      "matching_line": 182,
+      "context": ""
+    },
+    "203": {
+      "content": "*",
+      "matching_line": 183,
+      "context": ""
+    },
+    "204": {
+      "content": "* @return the style of this <code>FontData</code>",
+      "matching_line": 184,
+      "context": ""
+    },
+    "205": {
+      "content": "*",
+      "matching_line": 185,
+      "context": ""
+    },
+    "206": {
+      "content": "* @see #setStyle",
+      "matching_line": 186,
+      "context": ""
+    },
+    "207": {
+      "content": "*/",
+      "matching_line": 187,
+      "context": ""
+    },
+    "208": {
+      "content": "public int getStyle() {",
+      "matching_line": 188,
+      "context": ""
+    },
+    "209": {
+      "content": "return style;",
+      "matching_line": 189,
+      "context": ""
+    },
+    "210": {
+      "content": "}",
+      "matching_line": 190,
+      "context": ""
+    },
+    "211": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return style; } /** * Returns an integer hash code for the receiver. Any two"
+    },
+    "212": {
+      "content": "/**",
+      "matching_line": 191,
+      "context": ""
+    },
+    "213": {
+      "content": "* Returns an integer hash code for the receiver. Any two",
+      "matching_line": 192,
+      "context": ""
+    },
+    "214": {
+      "content": "* objects which return <code>true</code> when passed to",
+      "matching_line": 193,
+      "context": ""
+    },
+    "215": {
+      "content": "* <code>equals</code> must return the same value for this",
+      "matching_line": 194,
+      "context": ""
+    },
+    "216": {
+      "content": "* method.",
+      "matching_line": 195,
+      "context": ""
+    },
+    "217": {
+      "content": "*",
+      "matching_line": 196,
+      "context": ""
+    },
+    "218": {
+      "content": "* @return the receiver's hash",
+      "matching_line": 197,
+      "context": ""
+    },
+    "219": {
+      "content": "*",
+      "matching_line": 198,
+      "context": ""
+    },
+    "220": {
+      "content": "* @see #equals",
+      "matching_line": 199,
+      "context": ""
+    },
+    "221": {
+      "content": "*/",
+      "matching_line": 200,
+      "context": ""
+    },
+    "222": {
+      "content": "public int hashCode () {",
+      "matching_line": 201,
+      "context": ""
+    },
+    "223": {
+      "content": "return name.hashCode() ^ height ^ style;",
+      "matching_line": -1,
+      "context": "*/ public int hashCode () { } "
+    },
+    "224": {
+      "content": "}",
+      "matching_line": 203,
+      "context": ""
+    },
+    "225": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return name.hashCode() ^ height ^ style; } /** * Sets the height of the receiver. The parameter is"
+    },
+    "226": {
+      "content": "/**",
+      "matching_line": 207,
+      "context": ""
+    },
+    "227": {
+      "content": "* Sets the height of the receiver. The parameter is",
+      "matching_line": 208,
+      "context": ""
+    },
+    "228": {
+      "content": "* specified in terms of points, where a point is one",
+      "matching_line": 209,
+      "context": ""
+    },
+    "229": {
+      "content": "* seventy-second of an inch.",
+      "matching_line": 210,
+      "context": ""
+    },
+    "230": {
+      "content": "*",
+      "matching_line": 211,
+      "context": ""
+    },
+    "231": {
+      "content": "* @param height the height of the <code>FontData</code>",
+      "matching_line": 212,
+      "context": ""
+    },
+    "232": {
+      "content": "*",
+      "matching_line": 213,
+      "context": ""
+    },
+    "233": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 214,
+      "context": ""
+    },
+    "234": {
+      "content": "*    <li>ERROR_INVALID_ARGUMENT - if the height is negative</li>",
+      "matching_line": 215,
+      "context": ""
+    },
+    "235": {
+      "content": "* </ul>",
+      "matching_line": 216,
+      "context": ""
+    },
+    "236": {
+      "content": "*",
+      "matching_line": 217,
+      "context": ""
+    },
+    "237": {
+      "content": "* @see #getHeight",
+      "matching_line": 218,
+      "context": ""
+    },
+    "238": {
+      "content": "*/",
+      "matching_line": 219,
+      "context": ""
+    },
+    "239": {
+      "content": "public void setHeight(int height) {",
+      "matching_line": 220,
+      "context": ""
+    },
+    "240": {
+      "content": "if (height < 0) SWT.error(SWT.ERROR_INVALID_ARGUMENT);",
+      "matching_line": 221,
+      "context": ""
+    },
+    "241": {
+      "content": "this.height = height;",
+      "matching_line": 222,
+      "context": ""
+    },
+    "242": {
+      "content": "}",
+      "matching_line": 223,
+      "context": ""
+    },
+    "243": {
+      "content": "",
+      "matching_line": -1,
+      "context": "this.height = height; } /** * Sets the locale of the receiver."
+    },
+    "244": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "}  * Sets the locale of the receiver. * <p>"
+    },
+    "245": {
+      "content": "* Sets the locale of the receiver.",
+      "matching_line": -1,
+      "context": " /** * <p> * The locale determines which platform character set this"
+    },
+    "246": {
+      "content": "* <p>",
+      "matching_line": -1,
+      "context": "/** * Sets the locale of the receiver. * The locale determines which platform character set this * font is going to use. Widgets and graphics operations that"
+    },
+    "247": {
+      "content": "* The locale determines which platform character set this",
+      "matching_line": -1,
+      "context": "* Sets the locale of the receiver. * <p> * font is going to use. Widgets and graphics operations that * use this font will convert UNICODE strings to the platform"
+    },
+    "248": {
+      "content": "* font is going to use. Widgets and graphics operations that",
+      "matching_line": -1,
+      "context": "* <p> * The locale determines which platform character set this * use this font will convert UNICODE strings to the platform * character set of the specified locale."
+    },
+    "249": {
+      "content": "* use this font will convert UNICODE strings to the platform",
+      "matching_line": -1,
+      "context": "* The locale determines which platform character set this * font is going to use. Widgets and graphics operations that * character set of the specified locale. * </p>"
+    },
+    "250": {
+      "content": "* character set of the specified locale.",
+      "matching_line": -1,
+      "context": "* font is going to use. Widgets and graphics operations that * use this font will convert UNICODE strings to the platform * </p> * <p>"
+    },
+    "251": {
+      "content": "* </p>",
+      "matching_line": -1,
+      "context": "* use this font will convert UNICODE strings to the platform * character set of the specified locale. * <p> * On platforms which there are multiple character sets for a"
+    },
+    "252": {
+      "content": "* <p>",
+      "matching_line": -1,
+      "context": "* character set of the specified locale. * </p> * On platforms which there are multiple character sets for a * given language/country locale, the variant portion of the"
+    },
+    "253": {
+      "content": "* On platforms which there are multiple character sets for a",
+      "matching_line": -1,
+      "context": "* </p> * <p> * given language/country locale, the variant portion of the * locale will determine the character set."
+    },
+    "254": {
+      "content": "* given language/country locale, the variant portion of the",
+      "matching_line": -1,
+      "context": "* <p> * On platforms which there are multiple character sets for a * locale will determine the character set. * </p>"
+    },
+    "255": {
+      "content": "* locale will determine the character set.",
+      "matching_line": -1,
+      "context": "* On platforms which there are multiple character sets for a * given language/country locale, the variant portion of the * </p> *"
+    },
+    "256": {
+      "content": "* </p>",
+      "matching_line": -1,
+      "context": "* given language/country locale, the variant portion of the * locale will determine the character set. * * @param locale the <code>String</code> representing a Locale object"
+    },
+    "257": {
+      "content": "*",
+      "matching_line": -1,
+      "context": "* locale will determine the character set. * </p> * @param locale the <code>String</code> representing a Locale object * @see java.util.Locale#toString"
+    },
+    "258": {
+      "content": "* @param locale the <code>String</code> representing a Locale object",
+      "matching_line": -1,
+      "context": "* </p> * * @see java.util.Locale#toString */"
+    },
+    "259": {
+      "content": "* @see java.util.Locale#toString",
+      "matching_line": -1,
+      "context": "* * @param locale the <code>String</code> representing a Locale object */ public void setLocale(String locale) {"
+    },
+    "260": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "* @param locale the <code>String</code> representing a Locale object * @see java.util.Locale#toString public void setLocale(String locale) { lang = country = variant = null;"
+    },
+    "261": {
+      "content": "public void setLocale(String locale) {",
+      "matching_line": -1,
+      "context": "* @see java.util.Locale#toString */ lang = country = variant = null; if (locale != null) {"
+    },
+    "262": {
+      "content": "lang = country = variant = null;",
+      "matching_line": -1,
+      "context": "*/ public void setLocale(String locale) { if (locale != null) { char sep = '_';"
+    },
+    "263": {
+      "content": "if (locale != null) {",
+      "matching_line": -1,
+      "context": "public void setLocale(String locale) { lang = country = variant = null; char sep = '_'; int length = locale.length();"
+    },
+    "264": {
+      "content": "char sep = '_';",
+      "matching_line": -1,
+      "context": "lang = country = variant = null; if (locale != null) { int length = locale.length(); int firstSep, secondSep;"
+    },
+    "265": {
+      "content": "int length = locale.length();",
+      "matching_line": -1,
+      "context": "if (locale != null) { char sep = '_'; int firstSep, secondSep; "
+    },
+    "266": {
+      "content": "int firstSep, secondSep;",
+      "matching_line": -1,
+      "context": "char sep = '_'; int length = locale.length();  firstSep = locale.indexOf(sep);"
+    },
+    "267": {
+      "content": "",
+      "matching_line": -1,
+      "context": "int length = locale.length(); int firstSep, secondSep; firstSep = locale.indexOf(sep); if (firstSep == -1) {"
+    },
+    "268": {
+      "content": "firstSep = locale.indexOf(sep);",
+      "matching_line": -1,
+      "context": "int firstSep, secondSep;  if (firstSep == -1) { firstSep = secondSep = length;"
+    },
+    "269": {
+      "content": "if (firstSep == -1) {",
+      "matching_line": -1,
+      "context": " firstSep = locale.indexOf(sep); firstSep = secondSep = length; } else {"
+    },
+    "270": {
+      "content": "firstSep = secondSep = length;",
+      "matching_line": -1,
+      "context": "firstSep = locale.indexOf(sep); if (firstSep == -1) { } else { secondSep = locale.indexOf(sep, firstSep + 1);"
+    },
+    "271": {
+      "content": "} else {",
+      "matching_line": -1,
+      "context": "if (firstSep == -1) { firstSep = secondSep = length; secondSep = locale.indexOf(sep, firstSep + 1); if (secondSep == -1) secondSep = length;"
+    },
+    "272": {
+      "content": "secondSep = locale.indexOf(sep, firstSep + 1);",
+      "matching_line": -1,
+      "context": "firstSep = secondSep = length; } else { if (secondSep == -1) secondSep = length; }"
+    },
+    "273": {
+      "content": "if (secondSep == -1) secondSep = length;",
+      "matching_line": -1,
+      "context": "} else { secondSep = locale.indexOf(sep, firstSep + 1); } if (firstSep > 0) lang = locale.substring(0, firstSep);"
+    },
+    "274": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "secondSep = locale.indexOf(sep, firstSep + 1); if (secondSep == -1) secondSep = length; if (firstSep > 0) lang = locale.substring(0, firstSep); if (secondSep > firstSep + 1) country = locale.substring(firstSep + 1, secondSep);"
+    },
+    "275": {
+      "content": "if (firstSep > 0) lang = locale.substring(0, firstSep);",
+      "matching_line": -1,
+      "context": "if (secondSep == -1) secondSep = length; } if (secondSep > firstSep + 1) country = locale.substring(firstSep + 1, secondSep); if (length > secondSep + 1) variant = locale.substring(secondSep + 1);"
+    },
+    "276": {
+      "content": "if (secondSep > firstSep + 1) country = locale.substring(firstSep + 1, secondSep);",
+      "matching_line": -1,
+      "context": "} if (firstSep > 0) lang = locale.substring(0, firstSep); if (length > secondSep + 1) variant = locale.substring(secondSep + 1); }"
+    },
+    "277": {
+      "content": "if (length > secondSep + 1) variant = locale.substring(secondSep + 1);",
+      "matching_line": -1,
+      "context": "if (firstSep > 0) lang = locale.substring(0, firstSep); if (secondSep > firstSep + 1) country = locale.substring(firstSep + 1, secondSep); } }"
+    },
+    "278": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "if (secondSep > firstSep + 1) country = locale.substring(firstSep + 1, secondSep); if (length > secondSep + 1) variant = locale.substring(secondSep + 1); } "
+    },
+    "279": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "if (length > secondSep + 1) variant = locale.substring(secondSep + 1); }  /**"
+    },
+    "280": {
+      "content": "",
+      "matching_line": -1,
+      "context": "} } /** * Sets the name of the receiver."
+    },
+    "281": {
+      "content": "/**",
+      "matching_line": 224,
+      "context": ""
+    },
+    "282": {
+      "content": "* Sets the name of the receiver.",
+      "matching_line": 225,
+      "context": ""
+    },
+    "283": {
+      "content": "* <p>",
+      "matching_line": 226,
+      "context": ""
+    },
+    "284": {
+      "content": "* Some platforms support font foundries. On these platforms, the name",
+      "matching_line": 227,
+      "context": ""
+    },
+    "285": {
+      "content": "* of the font specified in setName() may have one of the following forms:",
+      "matching_line": 228,
+      "context": ""
+    },
+    "286": {
+      "content": "* <ol>",
+      "matching_line": 229,
+      "context": ""
+    },
+    "287": {
+      "content": "* <li>a face name (for example, \"courier\")</li>",
+      "matching_line": 230,
+      "context": ""
+    },
+    "288": {
+      "content": "* <li>a foundry followed by a dash (\"-\") followed by a face name (for example, \"adobe-courier\")</li>",
+      "matching_line": 231,
+      "context": ""
+    },
+    "289": {
+      "content": "* </ol>",
+      "matching_line": 232,
+      "context": ""
+    },
+    "290": {
+      "content": "* In either case, the name returned from getName() will include the",
+      "matching_line": 233,
+      "context": ""
+    },
+    "291": {
+      "content": "* foundry.",
+      "matching_line": 234,
+      "context": ""
+    },
+    "292": {
+      "content": "* </p>",
+      "matching_line": 235,
+      "context": ""
+    },
+    "293": {
+      "content": "* <p>",
+      "matching_line": 236,
+      "context": ""
+    },
+    "294": {
+      "content": "* On platforms that do not support font foundries, only the face name",
+      "matching_line": 237,
+      "context": ""
+    },
+    "295": {
+      "content": "* (for example, \"courier\") is used in <code>setName()</code> and",
+      "matching_line": 238,
+      "context": ""
+    },
+    "296": {
+      "content": "* <code>getName()</code>.",
+      "matching_line": 239,
+      "context": ""
+    },
+    "297": {
+      "content": "* </p>",
+      "matching_line": 240,
+      "context": ""
+    },
+    "298": {
+      "content": "*",
+      "matching_line": 241,
+      "context": ""
+    },
+    "299": {
+      "content": "* @param name the name of the font data (must not be null)",
+      "matching_line": 242,
+      "context": ""
+    },
+    "300": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 243,
+      "context": ""
+    },
+    "301": {
+      "content": "*    <li>ERROR_NULL_ARGUMENT - when the font name is null</li>",
+      "matching_line": 244,
+      "context": ""
+    },
+    "302": {
+      "content": "* </ul>",
+      "matching_line": 245,
+      "context": ""
+    },
+    "303": {
+      "content": "*",
+      "matching_line": 246,
+      "context": ""
+    },
+    "304": {
+      "content": "* @see #getName",
+      "matching_line": 247,
+      "context": ""
+    },
+    "305": {
+      "content": "*/",
+      "matching_line": 248,
+      "context": ""
+    },
+    "306": {
+      "content": "public void setName(String name) {",
+      "matching_line": 249,
+      "context": ""
+    },
+    "307": {
+      "content": "if (name == null) SWT.error(SWT.ERROR_NULL_ARGUMENT);",
+      "matching_line": 250,
+      "context": ""
+    },
+    "308": {
+      "content": "this.name = name;",
+      "matching_line": -1,
+      "context": "public void setName(String name) { if (name == null) SWT.error(SWT.ERROR_NULL_ARGUMENT); } "
+    },
+    "309": {
+      "content": "}",
+      "matching_line": 257,
+      "context": ""
+    },
+    "310": {
+      "content": "",
+      "matching_line": -1,
+      "context": "this.name = name; } /** * Sets the style of the receiver to the argument which must"
+    },
+    "311": {
+      "content": "/**",
+      "matching_line": 278,
+      "context": ""
+    },
+    "312": {
+      "content": "* Sets the style of the receiver to the argument which must",
+      "matching_line": 279,
+      "context": ""
+    },
+    "313": {
+      "content": "* be a bitwise OR of one or more of the <code>SWT</code>",
+      "matching_line": 280,
+      "context": ""
+    },
+    "314": {
+      "content": "* constants NORMAL, BOLD and ITALIC.",
+      "matching_line": 281,
+      "context": ""
+    },
+    "315": {
+      "content": "*",
+      "matching_line": 282,
+      "context": ""
+    },
+    "316": {
+      "content": "* @param style the new style for this <code>FontData</code>",
+      "matching_line": 283,
+      "context": ""
+    },
+    "317": {
+      "content": "*",
+      "matching_line": 284,
+      "context": ""
+    },
+    "318": {
+      "content": "* @see #getStyle",
+      "matching_line": 285,
+      "context": ""
+    },
+    "319": {
+      "content": "*/",
+      "matching_line": 286,
+      "context": ""
+    },
+    "320": {
+      "content": "public void setStyle(int style) {",
+      "matching_line": 287,
+      "context": ""
+    },
+    "321": {
+      "content": "this.style = style;",
+      "matching_line": -1,
+      "context": "*/ public void setStyle(int style) { } "
+    },
+    "322": {
+      "content": "}",
+      "matching_line": 289,
+      "context": ""
+    },
+    "323": {
+      "content": "",
+      "matching_line": -1,
+      "context": "this.style = style; } /** * Returns a string representation of the receiver which is suitable"
+    },
+    "324": {
+      "content": "/**",
+      "matching_line": 290,
+      "context": ""
+    },
+    "325": {
+      "content": "* Returns a string representation of the receiver which is suitable",
+      "matching_line": 291,
+      "context": ""
+    },
+    "326": {
+      "content": "* for constructing an equivalent instance using the",
+      "matching_line": 292,
+      "context": ""
+    },
+    "327": {
+      "content": "* <code>FontData(String)</code> constructor.",
+      "matching_line": 293,
+      "context": ""
+    },
+    "328": {
+      "content": "*",
+      "matching_line": 294,
+      "context": ""
+    },
+    "329": {
+      "content": "* @return a string representation of the FontData",
+      "matching_line": 295,
+      "context": ""
+    },
+    "330": {
+      "content": "*",
+      "matching_line": 296,
+      "context": ""
+    },
+    "331": {
+      "content": "* @see FontData",
+      "matching_line": 297,
+      "context": ""
+    },
+    "332": {
+      "content": "*/",
+      "matching_line": 298,
+      "context": ""
+    },
+    "333": {
+      "content": "public String toString() {",
+      "matching_line": 299,
+      "context": ""
+    },
+    "334": {
+      "content": "StringBuffer buffer = new StringBuffer();",
+      "matching_line": -1,
+      "context": "*/ public String toString() { buffer.append(\"1|\"); buffer.append(getName());"
+    },
+    "335": {
+      "content": "buffer.append(\"1|\");",
+      "matching_line": -1,
+      "context": "public String toString() { StringBuffer buffer = new StringBuffer(); buffer.append(getName()); buffer.append(\"|\");"
+    },
+    "336": {
+      "content": "buffer.append(getName());",
+      "matching_line": -1,
+      "context": "StringBuffer buffer = new StringBuffer(); buffer.append(\"1|\"); buffer.append(\"|\"); buffer.append(getHeight());"
+    },
+    "337": {
+      "content": "buffer.append(\"|\");",
+      "matching_line": -1,
+      "context": "buffer.append(\"1|\"); buffer.append(getName()); buffer.append(getHeight()); buffer.append(\"|\");"
+    },
+    "338": {
+      "content": "buffer.append(getHeight());",
+      "matching_line": -1,
+      "context": "buffer.append(getName()); buffer.append(\"|\"); buffer.append(\"|\"); buffer.append(getStyle());"
+    },
+    "339": {
+      "content": "buffer.append(\"|\");",
+      "matching_line": -1,
+      "context": "buffer.append(\"|\"); buffer.append(getHeight()); buffer.append(getStyle()); buffer.append(\"|\");"
+    },
+    "340": {
+      "content": "buffer.append(getStyle());",
+      "matching_line": -1,
+      "context": "buffer.append(getHeight()); buffer.append(\"|\"); buffer.append(\"|\"); buffer.append(\"CARBON|1|\");"
+    },
+    "341": {
+      "content": "buffer.append(\"|\");",
+      "matching_line": -1,
+      "context": "buffer.append(\"|\"); buffer.append(getStyle()); buffer.append(\"CARBON|1|\"); return buffer.toString();"
+    },
+    "342": {
+      "content": "buffer.append(\"CARBON|1|\");",
+      "matching_line": -1,
+      "context": "buffer.append(getStyle()); buffer.append(\"|\"); return buffer.toString(); }"
+    },
+    "343": {
+      "content": "return buffer.toString();",
+      "matching_line": -1,
+      "context": "buffer.append(\"|\"); buffer.append(\"CARBON|1|\"); } "
+    },
+    "344": {
+      "content": "}",
+      "matching_line": 301,
+      "context": ""
+    },
+    "345": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return buffer.toString(); } }"
+    },
+    "346": {
+      "content": "}",
+      "matching_line": 302,
+      "context": ""
+    }
+  }
+}

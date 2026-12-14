@@ -1,0 +1,6 @@
+Evaluation Results for data/dataset/Median.xml
+Correct Mappings: 11/12
+Accuracy: 91.67%
+
+Errors:
+Old 17: Expected 19, Got 15

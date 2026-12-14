@@ -1,0 +1,401 @@
+{
+  "file_A": {
+    "1": {
+      "content": "import com.thealgorithms.devutils.searches.SearchAlgorithm;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "class BinarySearch implements SearchAlgorithm {",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "@Override",
+      "matching_line": -1,
+      "context": "class BinarySearch implements SearchAlgorithm {  public <T extends Comparable<T>> int find(T[] array, T key) { if (array == null || array.length == 0) {"
+    },
+    "6": {
+      "content": "public <T extends Comparable<T>> int find(T[] array, T key) {",
+      "matching_line": -1,
+      "context": " @Override if (array == null || array.length == 0) { return -1;"
+    },
+    "7": {
+      "content": "if (array == null || array.length == 0) {",
+      "matching_line": -1,
+      "context": "@Override public <T extends Comparable<T>> int find(T[] array, T key) { return -1; }"
+    },
+    "8": {
+      "content": "return -1;",
+      "matching_line": -1,
+      "context": "public <T extends Comparable<T>> int find(T[] array, T key) { if (array == null || array.length == 0) { } "
+    },
+    "9": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "if (array == null || array.length == 0) { return -1;  if (key == null) {"
+    },
+    "10": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return -1; } if (key == null) { return -1;"
+    },
+    "11": {
+      "content": "if (key == null) {",
+      "matching_line": -1,
+      "context": "}  return -1; }"
+    },
+    "12": {
+      "content": "return -1;",
+      "matching_line": -1,
+      "context": " if (key == null) { } "
+    },
+    "13": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "if (key == null) { return -1;  return search(array, key, 0, array.length - 1);"
+    },
+    "14": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return -1; } return search(array, key, 0, array.length - 1); }"
+    },
+    "15": {
+      "content": "return search(array, key, 0, array.length - 1);",
+      "matching_line": -1,
+      "context": "}  } private <T extends Comparable<T>> int search(T[] array, T key, int left, int right) {"
+    },
+    "16": {
+      "content": "}",
+      "matching_line": -1,
+      "context": " return search(array, key, 0, array.length - 1); private <T extends Comparable<T>> int search(T[] array, T key, int left, int right) { if (right < left) {"
+    },
+    "17": {
+      "content": "private <T extends Comparable<T>> int search(T[] array, T key, int left, int right) {",
+      "matching_line": -1,
+      "context": "return search(array, key, 0, array.length - 1); } if (right < left) { return -1;"
+    },
+    "18": {
+      "content": "if (right < left) {",
+      "matching_line": 7,
+      "context": ""
+    },
+    "19": {
+      "content": "return -1;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "20": {
+      "content": "}",
+      "matching_line": 9,
+      "context": ""
+    },
+    "21": {
+      "content": "",
+      "matching_line": 10,
+      "context": ""
+    },
+    "22": {
+      "content": "",
+      "matching_line": 12,
+      "context": ""
+    },
+    "23": {
+      "content": "int median = (left + right) >>> 1;",
+      "matching_line": -1,
+      "context": "   int comp = key.compareTo(array[median]);"
+    },
+    "24": {
+      "content": "",
+      "matching_line": 14,
+      "context": ""
+    },
+    "25": {
+      "content": "int comp = key.compareTo(array[median]);",
+      "matching_line": -1,
+      "context": "int median = (left + right) >>> 1;   if (comp == 0) {"
+    },
+    "26": {
+      "content": "",
+      "matching_line": -1,
+      "context": " int comp = key.compareTo(array[median]); if (comp == 0) { return median;"
+    },
+    "27": {
+      "content": "if (comp == 0) {",
+      "matching_line": -1,
+      "context": "int comp = key.compareTo(array[median]);  return median; }"
+    },
+    "28": {
+      "content": "return median;",
+      "matching_line": -1,
+      "context": " if (comp == 0) { } "
+    },
+    "29": {
+      "content": "}",
+      "matching_line": 17,
+      "context": ""
+    },
+    "30": {
+      "content": "",
+      "matching_line": 18,
+      "context": ""
+    },
+    "31": {
+      "content": "else if (comp < 0) {",
+      "matching_line": -1,
+      "context": "}   return search(array, key, left, median - 1);"
+    },
+    "32": {
+      "content": "",
+      "matching_line": 20,
+      "context": ""
+    },
+    "33": {
+      "content": "return search(array, key, left, median - 1);",
+      "matching_line": -1,
+      "context": "else if (comp < 0) {  } "
+    },
+    "34": {
+      "content": "}",
+      "matching_line": 22,
+      "context": ""
+    },
+    "35": {
+      "content": "",
+      "matching_line": 23,
+      "context": ""
+    },
+    "36": {
+      "content": "else {",
+      "matching_line": 24,
+      "context": ""
+    },
+    "37": {
+      "content": "",
+      "matching_line": -1,
+      "context": " else { return search(array, key, median + 1, right); }"
+    },
+    "38": {
+      "content": "return search(array, key, median + 1, right);",
+      "matching_line": -1,
+      "context": "else {  } }"
+    },
+    "39": {
+      "content": "}",
+      "matching_line": 26,
+      "context": ""
+    },
+    "40": {
+      "content": "}",
+      "matching_line": 27,
+      "context": ""
+    },
+    "41": {
+      "content": "}",
+      "matching_line": 33,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "import com.thealgorithms.devutils.searches.SearchAlgorithm;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "class BinarySearch implements SearchAlgorithm {",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "private <T extends Comparable<T>> int search(T[] array, T key,",
+      "matching_line": -1,
+      "context": "class BinarySearch implements SearchAlgorithm {  int left, int right) { if (right < left) {"
+    },
+    "6": {
+      "content": "int left, int right) {",
+      "matching_line": -1,
+      "context": " private <T extends Comparable<T>> int search(T[] array, T key, if (right < left) { return -1;"
+    },
+    "7": {
+      "content": "if (right < left) {",
+      "matching_line": 18,
+      "context": ""
+    },
+    "8": {
+      "content": "return -1;",
+      "matching_line": 19,
+      "context": ""
+    },
+    "9": {
+      "content": "}",
+      "matching_line": 20,
+      "context": ""
+    },
+    "10": {
+      "content": "",
+      "matching_line": 21,
+      "context": ""
+    },
+    "11": {
+      "content": "int mid = (left + right) >>> 1;",
+      "matching_line": -1,
+      "context": "}   int cmp = key.compareTo(array[mid]);"
+    },
+    "12": {
+      "content": "",
+      "matching_line": 22,
+      "context": ""
+    },
+    "13": {
+      "content": "int cmp = key.compareTo(array[mid]);",
+      "matching_line": -1,
+      "context": "int mid = (left + right) >>> 1;   if (cmp == 0) {"
+    },
+    "14": {
+      "content": "",
+      "matching_line": 24,
+      "context": ""
+    },
+    "15": {
+      "content": "if (cmp == 0) {",
+      "matching_line": -1,
+      "context": "int cmp = key.compareTo(array[mid]);  return mid; }"
+    },
+    "16": {
+      "content": "return mid;",
+      "matching_line": -1,
+      "context": " if (cmp == 0) { } "
+    },
+    "17": {
+      "content": "}",
+      "matching_line": 29,
+      "context": ""
+    },
+    "18": {
+      "content": "",
+      "matching_line": 30,
+      "context": ""
+    },
+    "19": {
+      "content": "else if (cmp < 0) {",
+      "matching_line": -1,
+      "context": "}   return search(array, key, left, mid - 1);"
+    },
+    "20": {
+      "content": "",
+      "matching_line": 32,
+      "context": ""
+    },
+    "21": {
+      "content": "return search(array, key, left, mid - 1);",
+      "matching_line": -1,
+      "context": "else if (cmp < 0) {  } "
+    },
+    "22": {
+      "content": "}",
+      "matching_line": 34,
+      "context": ""
+    },
+    "23": {
+      "content": "",
+      "matching_line": 35,
+      "context": ""
+    },
+    "24": {
+      "content": "else {",
+      "matching_line": 36,
+      "context": ""
+    },
+    "25": {
+      "content": "return search(array, key, mid + 1, right);",
+      "matching_line": -1,
+      "context": " else { } }"
+    },
+    "26": {
+      "content": "}",
+      "matching_line": 39,
+      "context": ""
+    },
+    "27": {
+      "content": "}",
+      "matching_line": 40,
+      "context": ""
+    },
+    "28": {
+      "content": "",
+      "matching_line": -1,
+      "context": "} } @Override public <T extends Comparable<T>> int find(T[] array, T key) {"
+    },
+    "29": {
+      "content": "@Override",
+      "matching_line": -1,
+      "context": "}  public <T extends Comparable<T>> int find(T[] array, T key) { if (array == null || array.length == 0 || key == null) {"
+    },
+    "30": {
+      "content": "public <T extends Comparable<T>> int find(T[] array, T key) {",
+      "matching_line": -1,
+      "context": " @Override if (array == null || array.length == 0 || key == null) { return -1;"
+    },
+    "31": {
+      "content": "if (array == null || array.length == 0 || key == null) {",
+      "matching_line": -1,
+      "context": "@Override public <T extends Comparable<T>> int find(T[] array, T key) { return -1; }"
+    },
+    "32": {
+      "content": "return -1;",
+      "matching_line": -1,
+      "context": "public <T extends Comparable<T>> int find(T[] array, T key) { if (array == null || array.length == 0 || key == null) { } "
+    },
+    "33": {
+      "content": "}",
+      "matching_line": 41,
+      "context": ""
+    },
+    "34": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return -1; } int lastIndex = array.length - 1; return search(array, key, 0, lastIndex);"
+    },
+    "35": {
+      "content": "int lastIndex = array.length - 1;",
+      "matching_line": -1,
+      "context": "}  return search(array, key, 0, lastIndex); }"
+    },
+    "36": {
+      "content": "return search(array, key, 0, lastIndex);",
+      "matching_line": -1,
+      "context": " int lastIndex = array.length - 1; } }"
+    },
+    "37": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "int lastIndex = array.length - 1; return search(array, key, 0, lastIndex); }"
+    },
+    "38": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "return search(array, key, 0, lastIndex); }"
+    }
+  }
+}

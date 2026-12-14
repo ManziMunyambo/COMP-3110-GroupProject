@@ -1,0 +1,596 @@
+{
+  "file_A": {
+    "1": {
+      "content": "package org.eclipse.jdt.internal.ui;/*",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "* Licensed Materials - Property of IBM,",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "* WebSphere Studio Workbench",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* (c) Copyright IBM Corp 1999, 2000",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "*/",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.ui.IFolderLayout;",
+      "matching_line": 12,
+      "context": ""
+    },
+    "9": {
+      "content": "import org.eclipse.ui.IPageLayout;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.ui.IPerspectiveFactory;",
+      "matching_line": 14,
+      "context": ""
+    },
+    "11": {
+      "content": "",
+      "matching_line": -1,
+      "context": "import org.eclipse.ui.IPageLayout; import org.eclipse.ui.IPerspectiveFactory; import org.eclipse.debug.ui.IDebugUIConstants; "
+    },
+    "12": {
+      "content": "import org.eclipse.debug.ui.IDebugUIConstants;",
+      "matching_line": -1,
+      "context": "import org.eclipse.ui.IPerspectiveFactory;   import org.eclipse.jdt.ui.JavaUI;"
+    },
+    "13": {
+      "content": "",
+      "matching_line": 15,
+      "context": ""
+    },
+    "14": {
+      "content": "import org.eclipse.jdt.ui.JavaUI;",
+      "matching_line": 16,
+      "context": ""
+    },
+    "15": {
+      "content": "",
+      "matching_line": 17,
+      "context": ""
+    },
+    "16": {
+      "content": "public class JavaPerspectiveFactory implements IPerspectiveFactory {",
+      "matching_line": 18,
+      "context": ""
+    },
+    "17": {
+      "content": "",
+      "matching_line": 19,
+      "context": ""
+    },
+    "18": {
+      "content": "/**",
+      "matching_line": 20,
+      "context": ""
+    },
+    "19": {
+      "content": "* Constructs a new Default layout engine.",
+      "matching_line": 21,
+      "context": ""
+    },
+    "20": {
+      "content": "*/",
+      "matching_line": 22,
+      "context": ""
+    },
+    "21": {
+      "content": "public JavaPerspectiveFactory() {",
+      "matching_line": 23,
+      "context": ""
+    },
+    "22": {
+      "content": "super();",
+      "matching_line": 24,
+      "context": ""
+    },
+    "23": {
+      "content": "}",
+      "matching_line": 25,
+      "context": ""
+    },
+    "24": {
+      "content": "",
+      "matching_line": 26,
+      "context": ""
+    },
+    "25": {
+      "content": "public void createInitialLayout(IPageLayout layout) {",
+      "matching_line": 27,
+      "context": ""
+    },
+    "26": {
+      "content": "String editorArea = layout.getEditorArea();",
+      "matching_line": 28,
+      "context": ""
+    },
+    "27": {
+      "content": "",
+      "matching_line": 29,
+      "context": ""
+    },
+    "28": {
+      "content": "IFolderLayout folder= layout.createFolder(\"left\", IPageLayout.LEFT, (float)0.25, editorArea);",
+      "matching_line": 30,
+      "context": ""
+    },
+    "29": {
+      "content": "folder.addView(IPageLayout.ID_RES_NAV);",
+      "matching_line": 31,
+      "context": ""
+    },
+    "30": {
+      "content": "folder.addView(JavaUI.ID_TYPE_HIERARCHY);",
+      "matching_line": 32,
+      "context": ""
+    },
+    "31": {
+      "content": "folder.addView(JavaUI.ID_PACKAGES);",
+      "matching_line": 33,
+      "context": ""
+    },
+    "32": {
+      "content": "",
+      "matching_line": 34,
+      "context": ""
+    },
+    "33": {
+      "content": "layout.addView(IPageLayout.ID_TASK_LIST, IPageLayout.BOTTOM, (float) 0.75, editorArea);",
+      "matching_line": 35,
+      "context": ""
+    },
+    "34": {
+      "content": "layout.addView(IPageLayout.ID_OUTLINE, IPageLayout.RIGHT, (float)0.75, editorArea);",
+      "matching_line": 36,
+      "context": ""
+    },
+    "35": {
+      "content": "",
+      "matching_line": 37,
+      "context": ""
+    },
+    "36": {
+      "content": "layout.addActionSet(IDebugUIConstants.DEBUG_ACTION_SET);",
+      "matching_line": 38,
+      "context": ""
+    },
+    "37": {
+      "content": "layout.addActionSet(JavaUI.ID_ACTION_SET);",
+      "matching_line": 39,
+      "context": ""
+    },
+    "38": {
+      "content": "",
+      "matching_line": 40,
+      "context": ""
+    },
+    "39": {
+      "content": "// views - java",
+      "matching_line": 41,
+      "context": ""
+    },
+    "40": {
+      "content": "layout.addShowViewShortcut(\"org.eclipse.jdt.ui.PackageExplorer\");",
+      "matching_line": -1,
+      "context": " // views - java layout.addShowViewShortcut(\"org.eclipse.jdt.ui.TypeHierarchy\"); "
+    },
+    "41": {
+      "content": "layout.addShowViewShortcut(\"org.eclipse.jdt.ui.TypeHierarchy\");",
+      "matching_line": -1,
+      "context": "// views - java layout.addShowViewShortcut(\"org.eclipse.jdt.ui.PackageExplorer\");  // views - searching"
+    },
+    "42": {
+      "content": "",
+      "matching_line": 44,
+      "context": ""
+    },
+    "43": {
+      "content": "// views - searching",
+      "matching_line": -1,
+      "context": "layout.addShowViewShortcut(\"org.eclipse.jdt.ui.TypeHierarchy\");  layout.addShowViewShortcut(\"org.eclipse.search.SearchResultView\"); "
+    },
+    "44": {
+      "content": "layout.addShowViewShortcut(\"org.eclipse.search.SearchResultView\");",
+      "matching_line": -1,
+      "context": " // views - searching  // views - debugging"
+    },
+    "45": {
+      "content": "",
+      "matching_line": 47,
+      "context": ""
+    },
+    "46": {
+      "content": "// views - debugging",
+      "matching_line": 48,
+      "context": ""
+    },
+    "47": {
+      "content": "layout.addShowViewShortcut(\"org.eclipse.dt.ui.ProcessView\");",
+      "matching_line": -1,
+      "context": " // views - debugging layout.addShowViewShortcut(\"org.eclipse.dt.ui.ConsoleView\"); "
+    },
+    "48": {
+      "content": "layout.addShowViewShortcut(\"org.eclipse.dt.ui.ConsoleView\");",
+      "matching_line": -1,
+      "context": "// views - debugging layout.addShowViewShortcut(\"org.eclipse.dt.ui.ProcessView\");  // views - standard workbench"
+    },
+    "49": {
+      "content": "",
+      "matching_line": 51,
+      "context": ""
+    },
+    "50": {
+      "content": "// views - standard workbench",
+      "matching_line": 52,
+      "context": ""
+    },
+    "51": {
+      "content": "layout.addShowViewShortcut(\"org.eclipse.ui.views.ContentOutline\");",
+      "matching_line": -1,
+      "context": " // views - standard workbench layout.addShowViewShortcut(\"org.eclipse.ui.views.TaskList\"); layout.addShowViewShortcut(\"org.eclipse.ui.views.ResourceNavigator\");"
+    },
+    "52": {
+      "content": "layout.addShowViewShortcut(\"org.eclipse.ui.views.TaskList\");",
+      "matching_line": -1,
+      "context": "// views - standard workbench layout.addShowViewShortcut(\"org.eclipse.ui.views.ContentOutline\"); layout.addShowViewShortcut(\"org.eclipse.ui.views.ResourceNavigator\"); "
+    },
+    "53": {
+      "content": "layout.addShowViewShortcut(\"org.eclipse.ui.views.ResourceNavigator\");",
+      "matching_line": -1,
+      "context": "layout.addShowViewShortcut(\"org.eclipse.ui.views.ContentOutline\"); layout.addShowViewShortcut(\"org.eclipse.ui.views.TaskList\");  // new actions - Java project creation wizard"
+    },
+    "54": {
+      "content": "",
+      "matching_line": 56,
+      "context": ""
+    },
+    "55": {
+      "content": "// new actions - Java project creation wizard",
+      "matching_line": 57,
+      "context": ""
+    },
+    "56": {
+      "content": "layout.addNewWizardShortcut(\"org.eclipse.jdt.ui.wizards.NewProjectCreationWizard\");",
+      "matching_line": 58,
+      "context": ""
+    },
+    "57": {
+      "content": "}",
+      "matching_line": 59,
+      "context": ""
+    },
+    "58": {
+      "content": "}",
+      "matching_line": 60,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "package org.eclipse.jdt.internal.ui;/*",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "* Licensed Materials - Property of IBM,",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "* WebSphere Studio Workbench",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* (c) Copyright IBM Corp 1999, 2000",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "*/",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.search.ui.SearchUI;",
+      "matching_line": -1,
+      "context": "   import org.eclipse.debug.ui.IDebugUIConstants;"
+    },
+    "9": {
+      "content": "",
+      "matching_line": -1,
+      "context": " import org.eclipse.search.ui.SearchUI; import org.eclipse.debug.ui.IDebugUIConstants; "
+    },
+    "10": {
+      "content": "import org.eclipse.debug.ui.IDebugUIConstants;",
+      "matching_line": -1,
+      "context": "import org.eclipse.search.ui.SearchUI;   import org.eclipse.ui.IFolderLayout;"
+    },
+    "11": {
+      "content": "",
+      "matching_line": -1,
+      "context": " import org.eclipse.debug.ui.IDebugUIConstants; import org.eclipse.ui.IFolderLayout; import org.eclipse.ui.IPageLayout;"
+    },
+    "12": {
+      "content": "import org.eclipse.ui.IFolderLayout;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "13": {
+      "content": "import org.eclipse.ui.IPageLayout;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "14": {
+      "content": "import org.eclipse.ui.IPerspectiveFactory;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "15": {
+      "content": "",
+      "matching_line": 13,
+      "context": ""
+    },
+    "16": {
+      "content": "import org.eclipse.jdt.ui.JavaUI;",
+      "matching_line": 14,
+      "context": ""
+    },
+    "17": {
+      "content": "",
+      "matching_line": 15,
+      "context": ""
+    },
+    "18": {
+      "content": "public class JavaPerspectiveFactory implements IPerspectiveFactory {",
+      "matching_line": 16,
+      "context": ""
+    },
+    "19": {
+      "content": "",
+      "matching_line": 17,
+      "context": ""
+    },
+    "20": {
+      "content": "/**",
+      "matching_line": 18,
+      "context": ""
+    },
+    "21": {
+      "content": "* Constructs a new Default layout engine.",
+      "matching_line": 19,
+      "context": ""
+    },
+    "22": {
+      "content": "*/",
+      "matching_line": 20,
+      "context": ""
+    },
+    "23": {
+      "content": "public JavaPerspectiveFactory() {",
+      "matching_line": 21,
+      "context": ""
+    },
+    "24": {
+      "content": "super();",
+      "matching_line": 22,
+      "context": ""
+    },
+    "25": {
+      "content": "}",
+      "matching_line": 23,
+      "context": ""
+    },
+    "26": {
+      "content": "",
+      "matching_line": 24,
+      "context": ""
+    },
+    "27": {
+      "content": "public void createInitialLayout(IPageLayout layout) {",
+      "matching_line": 25,
+      "context": ""
+    },
+    "28": {
+      "content": "String editorArea = layout.getEditorArea();",
+      "matching_line": 26,
+      "context": ""
+    },
+    "29": {
+      "content": "",
+      "matching_line": 27,
+      "context": ""
+    },
+    "30": {
+      "content": "IFolderLayout folder= layout.createFolder(\"left\", IPageLayout.LEFT, (float)0.25, editorArea);",
+      "matching_line": 28,
+      "context": ""
+    },
+    "31": {
+      "content": "folder.addView(IPageLayout.ID_RES_NAV);",
+      "matching_line": 29,
+      "context": ""
+    },
+    "32": {
+      "content": "folder.addView(JavaUI.ID_TYPE_HIERARCHY);",
+      "matching_line": 30,
+      "context": ""
+    },
+    "33": {
+      "content": "folder.addView(JavaUI.ID_PACKAGES);",
+      "matching_line": 31,
+      "context": ""
+    },
+    "34": {
+      "content": "",
+      "matching_line": 32,
+      "context": ""
+    },
+    "35": {
+      "content": "layout.addView(IPageLayout.ID_TASK_LIST, IPageLayout.BOTTOM, (float) 0.75, editorArea);",
+      "matching_line": 33,
+      "context": ""
+    },
+    "36": {
+      "content": "layout.addView(IPageLayout.ID_OUTLINE, IPageLayout.RIGHT, (float)0.75, editorArea);",
+      "matching_line": 34,
+      "context": ""
+    },
+    "37": {
+      "content": "",
+      "matching_line": 35,
+      "context": ""
+    },
+    "38": {
+      "content": "layout.addActionSet(IDebugUIConstants.DEBUG_ACTION_SET);",
+      "matching_line": 36,
+      "context": ""
+    },
+    "39": {
+      "content": "layout.addActionSet(JavaUI.ID_ACTION_SET);",
+      "matching_line": 37,
+      "context": ""
+    },
+    "40": {
+      "content": "",
+      "matching_line": 38,
+      "context": ""
+    },
+    "41": {
+      "content": "// views - java",
+      "matching_line": 39,
+      "context": ""
+    },
+    "42": {
+      "content": "layout.addShowViewShortcut(JavaUI.ID_PACKAGES);",
+      "matching_line": -1,
+      "context": " // views - java layout.addShowViewShortcut(JavaUI.ID_TYPE_HIERARCHY); "
+    },
+    "43": {
+      "content": "layout.addShowViewShortcut(JavaUI.ID_TYPE_HIERARCHY);",
+      "matching_line": -1,
+      "context": "// views - java layout.addShowViewShortcut(JavaUI.ID_PACKAGES);  "
+    },
+    "44": {
+      "content": "",
+      "matching_line": 42,
+      "context": ""
+    },
+    "45": {
+      "content": "",
+      "matching_line": -1,
+      "context": "layout.addShowViewShortcut(JavaUI.ID_TYPE_HIERARCHY);  layout.addShowViewShortcut(SearchUI.SEARCH_RESULT_VIEW_ID); "
+    },
+    "46": {
+      "content": "layout.addShowViewShortcut(SearchUI.SEARCH_RESULT_VIEW_ID);",
+      "matching_line": -1,
+      "context": "   // views - debugging"
+    },
+    "47": {
+      "content": "",
+      "matching_line": 45,
+      "context": ""
+    },
+    "48": {
+      "content": "// views - debugging",
+      "matching_line": 46,
+      "context": ""
+    },
+    "49": {
+      "content": "layout.addShowViewShortcut(IDebugUIConstants.ID_PROCESS_VIEW);",
+      "matching_line": -1,
+      "context": " // views - debugging layout.addShowViewShortcut(IDebugUIConstants.ID_CONSOLE_VIEW); "
+    },
+    "50": {
+      "content": "layout.addShowViewShortcut(IDebugUIConstants.ID_CONSOLE_VIEW);",
+      "matching_line": -1,
+      "context": "// views - debugging layout.addShowViewShortcut(IDebugUIConstants.ID_PROCESS_VIEW);  // views - standard workbench"
+    },
+    "51": {
+      "content": "",
+      "matching_line": 49,
+      "context": ""
+    },
+    "52": {
+      "content": "// views - standard workbench",
+      "matching_line": 50,
+      "context": ""
+    },
+    "53": {
+      "content": "layout.addShowViewShortcut(IPageLayout.ID_OUTLINE);",
+      "matching_line": -1,
+      "context": " // views - standard workbench layout.addShowViewShortcut(IPageLayout.ID_TASK_LIST); layout.addShowViewShortcut(IPageLayout.ID_RES_NAV);"
+    },
+    "54": {
+      "content": "layout.addShowViewShortcut(IPageLayout.ID_TASK_LIST);",
+      "matching_line": -1,
+      "context": "// views - standard workbench layout.addShowViewShortcut(IPageLayout.ID_OUTLINE); layout.addShowViewShortcut(IPageLayout.ID_RES_NAV); "
+    },
+    "55": {
+      "content": "layout.addShowViewShortcut(IPageLayout.ID_RES_NAV);",
+      "matching_line": -1,
+      "context": "layout.addShowViewShortcut(IPageLayout.ID_OUTLINE); layout.addShowViewShortcut(IPageLayout.ID_TASK_LIST);  // new actions - Java project creation wizard"
+    },
+    "56": {
+      "content": "",
+      "matching_line": 54,
+      "context": ""
+    },
+    "57": {
+      "content": "// new actions - Java project creation wizard",
+      "matching_line": 55,
+      "context": ""
+    },
+    "58": {
+      "content": "layout.addNewWizardShortcut(\"org.eclipse.jdt.ui.wizards.NewProjectCreationWizard\");",
+      "matching_line": 56,
+      "context": ""
+    },
+    "59": {
+      "content": "}",
+      "matching_line": 57,
+      "context": ""
+    },
+    "60": {
+      "content": "}",
+      "matching_line": 58,
+      "context": ""
+    }
+  }
+}

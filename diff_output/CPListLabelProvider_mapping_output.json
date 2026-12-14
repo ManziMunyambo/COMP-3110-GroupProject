@@ -1,0 +1,1931 @@
+{
+  "file_A": {
+    "1": {
+      "content": "/*",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "* (c) Copyright IBM Corp. 2000, 2001.",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "* All Rights Reserved.",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "*/",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "package org.eclipse.jdt.internal.ui.wizards.buildpaths;",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "import org.eclipse.swt.graphics.Image;",
+      "matching_line": -1,
+      "context": "package org.eclipse.jdt.internal.ui.wizards.buildpaths;   import org.eclipse.core.resources.IFile;"
+    },
+    "8": {
+      "content": "",
+      "matching_line": -1,
+      "context": " import org.eclipse.swt.graphics.Image; import org.eclipse.core.resources.IFile; import org.eclipse.core.resources.IFolder;"
+    },
+    "9": {
+      "content": "import org.eclipse.core.resources.IFile;",
+      "matching_line": 7,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.core.resources.IFolder;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "11": {
+      "content": "import org.eclipse.core.resources.IProject;",
+      "matching_line": -1,
+      "context": "import org.eclipse.core.resources.IFile; import org.eclipse.core.resources.IFolder; import org.eclipse.core.resources.IResource; import org.eclipse.core.runtime.IPath;"
+    },
+    "12": {
+      "content": "import org.eclipse.core.resources.IResource;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "13": {
+      "content": "import org.eclipse.core.runtime.IPath;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "14": {
+      "content": "",
+      "matching_line": 11,
+      "context": ""
+    },
+    "15": {
+      "content": "import org.eclipse.jface.resource.ImageRegistry;",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "import org.eclipse.jface.util.Assert;",
+      "matching_line": -1,
+      "context": " import org.eclipse.jface.resource.ImageRegistry; import org.eclipse.jface.viewers.LabelProvider; "
+    },
+    "17": {
+      "content": "import org.eclipse.jface.viewers.LabelProvider;",
+      "matching_line": 16,
+      "context": ""
+    },
+    "18": {
+      "content": "",
+      "matching_line": 17,
+      "context": ""
+    },
+    "19": {
+      "content": "import org.eclipse.ui.ISharedImages;",
+      "matching_line": 18,
+      "context": ""
+    },
+    "20": {
+      "content": "import org.eclipse.ui.IWorkbench;",
+      "matching_line": 19,
+      "context": ""
+    },
+    "21": {
+      "content": "",
+      "matching_line": 20,
+      "context": ""
+    },
+    "22": {
+      "content": "import org.eclipse.jdt.core.IClasspathContainer;",
+      "matching_line": 21,
+      "context": ""
+    },
+    "23": {
+      "content": "import org.eclipse.jdt.core.IClasspathEntry;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "24": {
+      "content": "import org.eclipse.jdt.core.IJavaProject;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jdt.core.IClasspathContainer; import org.eclipse.jdt.core.IClasspathEntry; import org.eclipse.jdt.core.JavaCore; import org.eclipse.jdt.core.JavaModelException;"
+    },
+    "25": {
+      "content": "import org.eclipse.jdt.core.JavaCore;",
+      "matching_line": 23,
+      "context": ""
+    },
+    "26": {
+      "content": "import org.eclipse.jdt.core.JavaModelException;",
+      "matching_line": 24,
+      "context": ""
+    },
+    "27": {
+      "content": "",
+      "matching_line": 25,
+      "context": ""
+    },
+    "28": {
+      "content": "import org.eclipse.jdt.internal.ui.JavaPlugin;",
+      "matching_line": 28,
+      "context": ""
+    },
+    "29": {
+      "content": "import org.eclipse.jdt.internal.ui.JavaPluginImages;",
+      "matching_line": 29,
+      "context": ""
+    },
+    "30": {
+      "content": "import org.eclipse.jdt.internal.ui.wizards.NewWizardMessages;",
+      "matching_line": 33,
+      "context": ""
+    },
+    "31": {
+      "content": "",
+      "matching_line": 34,
+      "context": ""
+    },
+    "32": {
+      "content": "class CPListLabelProvider extends LabelProvider {",
+      "matching_line": 35,
+      "context": ""
+    },
+    "33": {
+      "content": "",
+      "matching_line": 36,
+      "context": ""
+    },
+    "34": {
+      "content": "private String fNewLabel, fClassLabel, fCreateLabel;",
+      "matching_line": 37,
+      "context": ""
+    },
+    "35": {
+      "content": "private Image fJarIcon, fExtJarIcon, fJarWSrcIcon, fExtJarWSrcIcon;",
+      "matching_line": -1,
+      "context": " private String fNewLabel, fClassLabel, fCreateLabel; private Image fFolderImage, fProjectImage, fVariableImage, fContainerImage; private Image fMissingLibaryImage, fMissingVariableImage;"
+    },
+    "36": {
+      "content": "private Image fFolderImage, fProjectImage, fVariableImage, fContainerImage;",
+      "matching_line": -1,
+      "context": "private String fNewLabel, fClassLabel, fCreateLabel; private Image fJarIcon, fExtJarIcon, fJarWSrcIcon, fExtJarWSrcIcon; private Image fMissingLibaryImage, fMissingVariableImage; private Image fMissingFolderImage, fMissingProjectImage, fMissingContainerImage;"
+    },
+    "37": {
+      "content": "private Image fMissingLibaryImage, fMissingVariableImage;",
+      "matching_line": -1,
+      "context": "private Image fJarIcon, fExtJarIcon, fJarWSrcIcon, fExtJarWSrcIcon; private Image fFolderImage, fProjectImage, fVariableImage, fContainerImage; private Image fMissingFolderImage, fMissingProjectImage, fMissingContainerImage; "
+    },
+    "38": {
+      "content": "private Image fMissingFolderImage, fMissingProjectImage, fMissingContainerImage;",
+      "matching_line": -1,
+      "context": "private Image fFolderImage, fProjectImage, fVariableImage, fContainerImage; private Image fMissingLibaryImage, fMissingVariableImage;  public CPListLabelProvider() {"
+    },
+    "39": {
+      "content": "",
+      "matching_line": 42,
+      "context": ""
+    },
+    "40": {
+      "content": "public CPListLabelProvider() {",
+      "matching_line": 43,
+      "context": ""
+    },
+    "41": {
+      "content": "fNewLabel= NewWizardMessages.getString(\"CPListLabelProvider.new\"); //$NON-NLS-1$",
+      "matching_line": 44,
+      "context": ""
+    },
+    "42": {
+      "content": "fClassLabel= NewWizardMessages.getString(\"CPListLabelProvider.classcontainer\"); //$NON-NLS-1$",
+      "matching_line": 45,
+      "context": ""
+    },
+    "43": {
+      "content": "fCreateLabel= NewWizardMessages.getString(\"CPListLabelProvider.willbecreated\"); //$NON-NLS-1$",
+      "matching_line": 46,
+      "context": ""
+    },
+    "44": {
+      "content": "ImageRegistry reg= JavaPlugin.getDefault().getImageRegistry();",
+      "matching_line": -1,
+      "context": "fClassLabel= NewWizardMessages.getString(\"CPListLabelProvider.classcontainer\"); //$NON-NLS-1$ fCreateLabel= NewWizardMessages.getString(\"CPListLabelProvider.willbecreated\"); //$NON-NLS-1$  fJarIcon= reg.get(JavaPluginImages.IMG_OBJS_JAR);"
+    },
+    "45": {
+      "content": "",
+      "matching_line": 48,
+      "context": ""
+    },
+    "46": {
+      "content": "fJarIcon= reg.get(JavaPluginImages.IMG_OBJS_JAR);",
+      "matching_line": -1,
+      "context": "ImageRegistry reg= JavaPlugin.getDefault().getImageRegistry();  fExtJarIcon= reg.get(JavaPluginImages.IMG_OBJS_EXTJAR); fJarWSrcIcon= reg.get(JavaPluginImages.IMG_OBJS_JAR_WSRC);"
+    },
+    "47": {
+      "content": "fExtJarIcon= reg.get(JavaPluginImages.IMG_OBJS_EXTJAR);",
+      "matching_line": -1,
+      "context": " fJarIcon= reg.get(JavaPluginImages.IMG_OBJS_JAR); fJarWSrcIcon= reg.get(JavaPluginImages.IMG_OBJS_JAR_WSRC); fExtJarWSrcIcon= reg.get(JavaPluginImages.IMG_OBJS_EXTJAR_WSRC);"
+    },
+    "48": {
+      "content": "fJarWSrcIcon= reg.get(JavaPluginImages.IMG_OBJS_JAR_WSRC);",
+      "matching_line": -1,
+      "context": "fJarIcon= reg.get(JavaPluginImages.IMG_OBJS_JAR); fExtJarIcon= reg.get(JavaPluginImages.IMG_OBJS_EXTJAR); fExtJarWSrcIcon= reg.get(JavaPluginImages.IMG_OBJS_EXTJAR_WSRC); fFolderImage= reg.get(JavaPluginImages.IMG_OBJS_PACKFRAG_ROOT);"
+    },
+    "49": {
+      "content": "fExtJarWSrcIcon= reg.get(JavaPluginImages.IMG_OBJS_EXTJAR_WSRC);",
+      "matching_line": -1,
+      "context": "fExtJarIcon= reg.get(JavaPluginImages.IMG_OBJS_EXTJAR); fJarWSrcIcon= reg.get(JavaPluginImages.IMG_OBJS_JAR_WSRC); fFolderImage= reg.get(JavaPluginImages.IMG_OBJS_PACKFRAG_ROOT); "
+    },
+    "50": {
+      "content": "fFolderImage= reg.get(JavaPluginImages.IMG_OBJS_PACKFRAG_ROOT);",
+      "matching_line": -1,
+      "context": "fJarWSrcIcon= reg.get(JavaPluginImages.IMG_OBJS_JAR_WSRC); fExtJarWSrcIcon= reg.get(JavaPluginImages.IMG_OBJS_EXTJAR_WSRC);  fVariableImage= reg.get(JavaPluginImages.IMG_OBJS_ENV_VAR);"
+    },
+    "51": {
+      "content": "",
+      "matching_line": -1,
+      "context": "fExtJarWSrcIcon= reg.get(JavaPluginImages.IMG_OBJS_EXTJAR_WSRC); fFolderImage= reg.get(JavaPluginImages.IMG_OBJS_PACKFRAG_ROOT); fVariableImage= reg.get(JavaPluginImages.IMG_OBJS_ENV_VAR); "
+    },
+    "52": {
+      "content": "fVariableImage= reg.get(JavaPluginImages.IMG_OBJS_ENV_VAR);",
+      "matching_line": -1,
+      "context": "fFolderImage= reg.get(JavaPluginImages.IMG_OBJS_PACKFRAG_ROOT);   "
+    },
+    "53": {
+      "content": "",
+      "matching_line": -1,
+      "context": " fVariableImage= reg.get(JavaPluginImages.IMG_OBJS_ENV_VAR);  "
+    },
+    "54": {
+      "content": "",
+      "matching_line": -1,
+      "context": "fVariableImage= reg.get(JavaPluginImages.IMG_OBJS_ENV_VAR);   IWorkbench workbench= JavaPlugin.getDefault().getWorkbench();"
+    },
+    "55": {
+      "content": "",
+      "matching_line": 56,
+      "context": ""
+    },
+    "56": {
+      "content": "IWorkbench workbench= JavaPlugin.getDefault().getWorkbench();",
+      "matching_line": 57,
+      "context": ""
+    },
+    "57": {
+      "content": "fProjectImage= workbench.getSharedImages().getImage(ISharedImages.IMG_OBJ_PROJECT);",
+      "matching_line": -1,
+      "context": " IWorkbench workbench= JavaPlugin.getDefault().getWorkbench();  fMissingLibaryImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_JAR);"
+    },
+    "58": {
+      "content": "",
+      "matching_line": -1,
+      "context": "IWorkbench workbench= JavaPlugin.getDefault().getWorkbench(); fProjectImage= workbench.getSharedImages().getImage(ISharedImages.IMG_OBJ_PROJECT); fMissingLibaryImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_JAR); fMissingVariableImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_ENV_VAR);"
+    },
+    "59": {
+      "content": "fMissingLibaryImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_JAR);",
+      "matching_line": -1,
+      "context": "fProjectImage= workbench.getSharedImages().getImage(ISharedImages.IMG_OBJ_PROJECT);  fMissingVariableImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_ENV_VAR); fMissingFolderImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_PACKFRAG_ROOT);"
+    },
+    "60": {
+      "content": "fMissingVariableImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_ENV_VAR);",
+      "matching_line": -1,
+      "context": " fMissingLibaryImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_JAR); fMissingFolderImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_PACKFRAG_ROOT); fMissingProjectImage= workbench.getSharedImages().getImage(ISharedImages.IMG_OBJ_PROJECT_CLOSED);"
+    },
+    "61": {
+      "content": "fMissingFolderImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_PACKFRAG_ROOT);",
+      "matching_line": -1,
+      "context": "fMissingLibaryImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_JAR); fMissingVariableImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_ENV_VAR); fMissingProjectImage= workbench.getSharedImages().getImage(ISharedImages.IMG_OBJ_PROJECT_CLOSED); "
+    },
+    "62": {
+      "content": "fMissingProjectImage= workbench.getSharedImages().getImage(ISharedImages.IMG_OBJ_PROJECT_CLOSED);",
+      "matching_line": -1,
+      "context": "fMissingVariableImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_ENV_VAR); fMissingFolderImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_PACKFRAG_ROOT);  fContainerImage= reg.get(JavaPluginImages.IMG_OBJS_LIBRARY);"
+    },
+    "63": {
+      "content": "",
+      "matching_line": -1,
+      "context": "fMissingFolderImage= reg.get(JavaPluginImages.IMG_OBJS_MISSING_PACKFRAG_ROOT); fMissingProjectImage= workbench.getSharedImages().getImage(ISharedImages.IMG_OBJ_PROJECT_CLOSED); fContainerImage= reg.get(JavaPluginImages.IMG_OBJS_LIBRARY); fMissingContainerImage= reg.get(JavaPluginImages.IMG_OBJS_LIBRARY);"
+    },
+    "64": {
+      "content": "fContainerImage= reg.get(JavaPluginImages.IMG_OBJS_LIBRARY);",
+      "matching_line": -1,
+      "context": "fMissingProjectImage= workbench.getSharedImages().getImage(ISharedImages.IMG_OBJ_PROJECT_CLOSED);  fMissingContainerImage= reg.get(JavaPluginImages.IMG_OBJS_LIBRARY); }"
+    },
+    "65": {
+      "content": "fMissingContainerImage= reg.get(JavaPluginImages.IMG_OBJS_LIBRARY);",
+      "matching_line": -1,
+      "context": " fContainerImage= reg.get(JavaPluginImages.IMG_OBJS_LIBRARY); } "
+    },
+    "66": {
+      "content": "}",
+      "matching_line": 59,
+      "context": ""
+    },
+    "67": {
+      "content": "",
+      "matching_line": 60,
+      "context": ""
+    },
+    "68": {
+      "content": "public String getText(Object element) {",
+      "matching_line": 61,
+      "context": ""
+    },
+    "69": {
+      "content": "if (element instanceof CPListElement) {",
+      "matching_line": 62,
+      "context": ""
+    },
+    "70": {
+      "content": "CPListElement cpentry= (CPListElement)element;",
+      "matching_line": 63,
+      "context": ""
+    },
+    "71": {
+      "content": "IPath path= cpentry.getPath();",
+      "matching_line": 64,
+      "context": ""
+    },
+    "72": {
+      "content": "switch (cpentry.getEntryKind()) {",
+      "matching_line": 65,
+      "context": ""
+    },
+    "73": {
+      "content": "case IClasspathEntry.CPE_LIBRARY: {",
+      "matching_line": 66,
+      "context": ""
+    },
+    "74": {
+      "content": "IResource resource= cpentry.getResource();",
+      "matching_line": 67,
+      "context": ""
+    },
+    "75": {
+      "content": "if (resource instanceof IFolder) {",
+      "matching_line": 68,
+      "context": ""
+    },
+    "76": {
+      "content": "StringBuffer buf= new StringBuffer(path.makeRelative().toString());",
+      "matching_line": 69,
+      "context": ""
+    },
+    "77": {
+      "content": "buf.append(' ');",
+      "matching_line": 70,
+      "context": ""
+    },
+    "78": {
+      "content": "buf.append(fClassLabel);",
+      "matching_line": 71,
+      "context": ""
+    },
+    "79": {
+      "content": "if (!resource.exists()) {",
+      "matching_line": 72,
+      "context": ""
+    },
+    "80": {
+      "content": "buf.append(' ');",
+      "matching_line": 73,
+      "context": ""
+    },
+    "81": {
+      "content": "if (cpentry.isMissing()) {",
+      "matching_line": 74,
+      "context": ""
+    },
+    "82": {
+      "content": "buf.append(fCreateLabel);",
+      "matching_line": 75,
+      "context": ""
+    },
+    "83": {
+      "content": "} else {",
+      "matching_line": 76,
+      "context": ""
+    },
+    "84": {
+      "content": "buf.append(fNewLabel);",
+      "matching_line": 77,
+      "context": ""
+    },
+    "85": {
+      "content": "}",
+      "matching_line": 78,
+      "context": ""
+    },
+    "86": {
+      "content": "}",
+      "matching_line": 79,
+      "context": ""
+    },
+    "87": {
+      "content": "return buf.toString();",
+      "matching_line": 80,
+      "context": ""
+    },
+    "88": {
+      "content": "} else if (resource instanceof IFile) {",
+      "matching_line": 81,
+      "context": ""
+    },
+    "89": {
+      "content": "if (ArchiveFileFilter.isArchivePath(path)) {",
+      "matching_line": 82,
+      "context": ""
+    },
+    "90": {
+      "content": "String[] args= new String[] { path.lastSegment(), path.removeLastSegments(1).makeRelative().toString() };",
+      "matching_line": 83,
+      "context": ""
+    },
+    "91": {
+      "content": "return NewWizardMessages.getFormattedString(\"CPListLabelProvider.twopart\", args); //$NON-NLS-1$",
+      "matching_line": 84,
+      "context": ""
+    },
+    "92": {
+      "content": "}",
+      "matching_line": 85,
+      "context": ""
+    },
+    "93": {
+      "content": "} else {",
+      "matching_line": 86,
+      "context": ""
+    },
+    "94": {
+      "content": "if (ArchiveFileFilter.isArchivePath(path)) {",
+      "matching_line": 87,
+      "context": ""
+    },
+    "95": {
+      "content": "String[] args= new String[] { path.lastSegment(), path.removeLastSegments(1).toOSString() };",
+      "matching_line": 88,
+      "context": ""
+    },
+    "96": {
+      "content": "return NewWizardMessages.getFormattedString(\"CPListLabelProvider.twopart\", args); //$NON-NLS-1$",
+      "matching_line": 89,
+      "context": ""
+    },
+    "97": {
+      "content": "}",
+      "matching_line": 90,
+      "context": ""
+    },
+    "98": {
+      "content": "}",
+      "matching_line": 91,
+      "context": ""
+    },
+    "99": {
+      "content": "// should not come here",
+      "matching_line": 92,
+      "context": ""
+    },
+    "100": {
+      "content": "return path.makeRelative().toString();",
+      "matching_line": 93,
+      "context": ""
+    },
+    "101": {
+      "content": "}",
+      "matching_line": 94,
+      "context": ""
+    },
+    "102": {
+      "content": "case IClasspathEntry.CPE_VARIABLE: {",
+      "matching_line": 95,
+      "context": ""
+    },
+    "103": {
+      "content": "String name= path.makeRelative().toString();",
+      "matching_line": 96,
+      "context": ""
+    },
+    "104": {
+      "content": "StringBuffer buf= new StringBuffer(name);",
+      "matching_line": 97,
+      "context": ""
+    },
+    "105": {
+      "content": "IPath entryPath= JavaCore.getClasspathVariable(path.segment(0));",
+      "matching_line": 98,
+      "context": ""
+    },
+    "106": {
+      "content": "if (entryPath != null) {",
+      "matching_line": 99,
+      "context": ""
+    },
+    "107": {
+      "content": "buf.append(\" - \"); //$NON-NLS-1$",
+      "matching_line": 100,
+      "context": ""
+    },
+    "108": {
+      "content": "buf.append(entryPath.append(path.removeFirstSegments(1)).toOSString());",
+      "matching_line": 101,
+      "context": ""
+    },
+    "109": {
+      "content": "}",
+      "matching_line": 102,
+      "context": ""
+    },
+    "110": {
+      "content": "return buf.toString();",
+      "matching_line": 103,
+      "context": ""
+    },
+    "111": {
+      "content": "}",
+      "matching_line": 104,
+      "context": ""
+    },
+    "112": {
+      "content": "case IClasspathEntry.CPE_PROJECT:",
+      "matching_line": 105,
+      "context": ""
+    },
+    "113": {
+      "content": "return path.lastSegment();",
+      "matching_line": 106,
+      "context": ""
+    },
+    "114": {
+      "content": "case IClasspathEntry.CPE_CONTAINER:",
+      "matching_line": 107,
+      "context": ""
+    },
+    "115": {
+      "content": "try {",
+      "matching_line": 108,
+      "context": ""
+    },
+    "116": {
+      "content": "IClasspathContainer container= JavaCore.getClasspathContainer(cpentry.getPath(), cpentry.getJavaProject());",
+      "matching_line": 109,
+      "context": ""
+    },
+    "117": {
+      "content": "if (container != null) {",
+      "matching_line": 110,
+      "context": ""
+    },
+    "118": {
+      "content": "return container.getDescription();",
+      "matching_line": 111,
+      "context": ""
+    },
+    "119": {
+      "content": "}",
+      "matching_line": 112,
+      "context": ""
+    },
+    "120": {
+      "content": "} catch (JavaModelException e) {",
+      "matching_line": 113,
+      "context": ""
+    },
+    "121": {
+      "content": "",
+      "matching_line": 114,
+      "context": ""
+    },
+    "122": {
+      "content": "}",
+      "matching_line": 115,
+      "context": ""
+    },
+    "123": {
+      "content": "return path.toString();",
+      "matching_line": 116,
+      "context": ""
+    },
+    "124": {
+      "content": "case IClasspathEntry.CPE_SOURCE: {",
+      "matching_line": 117,
+      "context": ""
+    },
+    "125": {
+      "content": "StringBuffer buf= new StringBuffer(path.makeRelative().toString());",
+      "matching_line": 118,
+      "context": ""
+    },
+    "126": {
+      "content": "IResource resource= cpentry.getResource();",
+      "matching_line": 119,
+      "context": ""
+    },
+    "127": {
+      "content": "if (resource != null && !resource.exists()) {",
+      "matching_line": 120,
+      "context": ""
+    },
+    "128": {
+      "content": "buf.append(' ');",
+      "matching_line": 121,
+      "context": ""
+    },
+    "129": {
+      "content": "if (cpentry.isMissing()) {",
+      "matching_line": 122,
+      "context": ""
+    },
+    "130": {
+      "content": "buf.append(fCreateLabel);",
+      "matching_line": 123,
+      "context": ""
+    },
+    "131": {
+      "content": "} else {",
+      "matching_line": 124,
+      "context": ""
+    },
+    "132": {
+      "content": "buf.append(fNewLabel);",
+      "matching_line": 125,
+      "context": ""
+    },
+    "133": {
+      "content": "}",
+      "matching_line": 126,
+      "context": ""
+    },
+    "134": {
+      "content": "}",
+      "matching_line": 127,
+      "context": ""
+    },
+    "135": {
+      "content": "return buf.toString();",
+      "matching_line": 128,
+      "context": ""
+    },
+    "136": {
+      "content": "}",
+      "matching_line": 129,
+      "context": ""
+    },
+    "137": {
+      "content": "default:",
+      "matching_line": 130,
+      "context": ""
+    },
+    "138": {
+      "content": "// pass",
+      "matching_line": 131,
+      "context": ""
+    },
+    "139": {
+      "content": "}",
+      "matching_line": 132,
+      "context": ""
+    },
+    "140": {
+      "content": "}",
+      "matching_line": 133,
+      "context": ""
+    },
+    "141": {
+      "content": "return super.getText(element);",
+      "matching_line": 134,
+      "context": ""
+    },
+    "142": {
+      "content": "}",
+      "matching_line": 135,
+      "context": ""
+    },
+    "143": {
+      "content": "",
+      "matching_line": 136,
+      "context": ""
+    },
+    "144": {
+      "content": "public Image getImage(Object element) {",
+      "matching_line": -1,
+      "context": "}  if (element instanceof CPListElement) { CPListElement cpentry= (CPListElement)element;"
+    },
+    "145": {
+      "content": "if (element instanceof CPListElement) {",
+      "matching_line": -1,
+      "context": " public Image getImage(Object element) { CPListElement cpentry= (CPListElement)element; switch (cpentry.getEntryKind()) {"
+    },
+    "146": {
+      "content": "CPListElement cpentry= (CPListElement)element;",
+      "matching_line": -1,
+      "context": "public Image getImage(Object element) { if (element instanceof CPListElement) { switch (cpentry.getEntryKind()) { case IClasspathEntry.CPE_SOURCE:"
+    },
+    "147": {
+      "content": "switch (cpentry.getEntryKind()) {",
+      "matching_line": 138,
+      "context": ""
+    },
+    "148": {
+      "content": "case IClasspathEntry.CPE_SOURCE:",
+      "matching_line": 139,
+      "context": ""
+    },
+    "149": {
+      "content": "if (!cpentry.isMissing()) {",
+      "matching_line": -1,
+      "context": "switch (cpentry.getEntryKind()) { case IClasspathEntry.CPE_SOURCE: return fFolderImage; } else {"
+    },
+    "150": {
+      "content": "return fFolderImage;",
+      "matching_line": 140,
+      "context": ""
+    },
+    "151": {
+      "content": "} else {",
+      "matching_line": -1,
+      "context": "if (!cpentry.isMissing()) { return fFolderImage; return fMissingFolderImage; }"
+    },
+    "152": {
+      "content": "return fMissingFolderImage;",
+      "matching_line": -1,
+      "context": "return fFolderImage; } else { } case IClasspathEntry.CPE_LIBRARY:"
+    },
+    "153": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} else { return fMissingFolderImage; case IClasspathEntry.CPE_LIBRARY: if (!cpentry.isMissing()) {"
+    },
+    "154": {
+      "content": "case IClasspathEntry.CPE_LIBRARY:",
+      "matching_line": 141,
+      "context": ""
+    },
+    "155": {
+      "content": "if (!cpentry.isMissing()) {",
+      "matching_line": -1,
+      "context": "} case IClasspathEntry.CPE_LIBRARY: IResource res= cpentry.getResource(); if (res == null) {"
+    },
+    "156": {
+      "content": "IResource res= cpentry.getResource();",
+      "matching_line": 142,
+      "context": ""
+    },
+    "157": {
+      "content": "if (res == null) {",
+      "matching_line": 143,
+      "context": ""
+    },
+    "158": {
+      "content": "if (cpentry.getSourceAttachmentPath() == null) {",
+      "matching_line": 144,
+      "context": ""
+    },
+    "159": {
+      "content": "return fExtJarIcon;",
+      "matching_line": 145,
+      "context": ""
+    },
+    "160": {
+      "content": "} else {",
+      "matching_line": 146,
+      "context": ""
+    },
+    "161": {
+      "content": "return fExtJarWSrcIcon;",
+      "matching_line": 147,
+      "context": ""
+    },
+    "162": {
+      "content": "}",
+      "matching_line": 148,
+      "context": ""
+    },
+    "163": {
+      "content": "} else if (res instanceof IFile) {",
+      "matching_line": 149,
+      "context": ""
+    },
+    "164": {
+      "content": "if (cpentry.getSourceAttachmentPath() == null) {",
+      "matching_line": 150,
+      "context": ""
+    },
+    "165": {
+      "content": "return fJarIcon;",
+      "matching_line": 151,
+      "context": ""
+    },
+    "166": {
+      "content": "} else {",
+      "matching_line": 152,
+      "context": ""
+    },
+    "167": {
+      "content": "return fJarWSrcIcon;",
+      "matching_line": 153,
+      "context": ""
+    },
+    "168": {
+      "content": "}",
+      "matching_line": 154,
+      "context": ""
+    },
+    "169": {
+      "content": "} else {",
+      "matching_line": 155,
+      "context": ""
+    },
+    "170": {
+      "content": "return fFolderImage;",
+      "matching_line": 156,
+      "context": ""
+    },
+    "171": {
+      "content": "}",
+      "matching_line": 157,
+      "context": ""
+    },
+    "172": {
+      "content": "} else {",
+      "matching_line": -1,
+      "context": "return fFolderImage; } return fMissingLibaryImage; }"
+    },
+    "173": {
+      "content": "return fMissingLibaryImage;",
+      "matching_line": -1,
+      "context": "} } else { } case IClasspathEntry.CPE_PROJECT:"
+    },
+    "174": {
+      "content": "}",
+      "matching_line": 166,
+      "context": ""
+    },
+    "175": {
+      "content": "case IClasspathEntry.CPE_PROJECT:",
+      "matching_line": -1,
+      "context": "return fMissingLibaryImage; } if (!cpentry.isMissing()) { return fProjectImage;"
+    },
+    "176": {
+      "content": "if (!cpentry.isMissing()) {",
+      "matching_line": -1,
+      "context": "} case IClasspathEntry.CPE_PROJECT: return fProjectImage; } else {"
+    },
+    "177": {
+      "content": "return fProjectImage;",
+      "matching_line": -1,
+      "context": "case IClasspathEntry.CPE_PROJECT: if (!cpentry.isMissing()) { } else { return fMissingProjectImage;"
+    },
+    "178": {
+      "content": "} else {",
+      "matching_line": -1,
+      "context": "if (!cpentry.isMissing()) { return fProjectImage; return fMissingProjectImage; }"
+    },
+    "179": {
+      "content": "return fMissingProjectImage;",
+      "matching_line": -1,
+      "context": "return fProjectImage; } else { } case IClasspathEntry.CPE_VARIABLE:"
+    },
+    "180": {
+      "content": "}",
+      "matching_line": 167,
+      "context": ""
+    },
+    "181": {
+      "content": "case IClasspathEntry.CPE_VARIABLE:",
+      "matching_line": -1,
+      "context": "return fMissingProjectImage; } if (!cpentry.isMissing()) { return fVariableImage;"
+    },
+    "182": {
+      "content": "if (!cpentry.isMissing()) {",
+      "matching_line": -1,
+      "context": "} case IClasspathEntry.CPE_VARIABLE: return fVariableImage; } else {"
+    },
+    "183": {
+      "content": "return fVariableImage;",
+      "matching_line": -1,
+      "context": "case IClasspathEntry.CPE_VARIABLE: if (!cpentry.isMissing()) { } else { return fMissingVariableImage;"
+    },
+    "184": {
+      "content": "} else {",
+      "matching_line": -1,
+      "context": "if (!cpentry.isMissing()) { return fVariableImage; return fMissingVariableImage; }"
+    },
+    "185": {
+      "content": "return fMissingVariableImage;",
+      "matching_line": -1,
+      "context": "return fVariableImage; } else { } case IClasspathEntry.CPE_CONTAINER:"
+    },
+    "186": {
+      "content": "}",
+      "matching_line": 176,
+      "context": ""
+    },
+    "187": {
+      "content": "case IClasspathEntry.CPE_CONTAINER:",
+      "matching_line": -1,
+      "context": "return fMissingVariableImage; } if (!cpentry.isMissing()) { return fContainerImage;"
+    },
+    "188": {
+      "content": "if (!cpentry.isMissing()) {",
+      "matching_line": -1,
+      "context": "} case IClasspathEntry.CPE_CONTAINER: return fContainerImage; } else {"
+    },
+    "189": {
+      "content": "return fContainerImage;",
+      "matching_line": -1,
+      "context": "case IClasspathEntry.CPE_CONTAINER: if (!cpentry.isMissing()) { } else { return fMissingContainerImage;"
+    },
+    "190": {
+      "content": "} else {",
+      "matching_line": -1,
+      "context": "if (!cpentry.isMissing()) { return fContainerImage; return fMissingContainerImage; }"
+    },
+    "191": {
+      "content": "return fMissingContainerImage;",
+      "matching_line": -1,
+      "context": "return fContainerImage; } else { } default:"
+    },
+    "192": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} else { return fMissingContainerImage; default: // pass"
+    },
+    "193": {
+      "content": "default:",
+      "matching_line": -1,
+      "context": "return fMissingContainerImage; } // pass }"
+    },
+    "194": {
+      "content": "// pass",
+      "matching_line": -1,
+      "context": "} default: } }"
+    },
+    "195": {
+      "content": "}",
+      "matching_line": 178,
+      "context": ""
+    },
+    "196": {
+      "content": "}",
+      "matching_line": 179,
+      "context": ""
+    },
+    "197": {
+      "content": "return null;",
+      "matching_line": 180,
+      "context": ""
+    },
+    "198": {
+      "content": "}",
+      "matching_line": 181,
+      "context": ""
+    },
+    "199": {
+      "content": "",
+      "matching_line": 182,
+      "context": ""
+    },
+    "200": {
+      "content": "",
+      "matching_line": 183,
+      "context": ""
+    },
+    "201": {
+      "content": "}",
+      "matching_line": 184,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "/*",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "* (c) Copyright IBM Corp. 2000, 2001.",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "* All Rights Reserved.",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "*/",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "package org.eclipse.jdt.internal.ui.wizards.buildpaths;",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "import org.eclipse.core.resources.IFile;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.core.resources.IFolder;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "9": {
+      "content": "import org.eclipse.core.resources.IResource;",
+      "matching_line": 12,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.core.runtime.IPath;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "11": {
+      "content": "",
+      "matching_line": 14,
+      "context": ""
+    },
+    "12": {
+      "content": "import org.eclipse.swt.graphics.Image;",
+      "matching_line": -1,
+      "context": "import org.eclipse.core.runtime.IPath;   import org.eclipse.jface.resource.ImageDescriptor;"
+    },
+    "13": {
+      "content": "",
+      "matching_line": -1,
+      "context": " import org.eclipse.swt.graphics.Image; import org.eclipse.jface.resource.ImageDescriptor; import org.eclipse.jface.resource.ImageRegistry;"
+    },
+    "14": {
+      "content": "import org.eclipse.jface.resource.ImageDescriptor;",
+      "matching_line": -1,
+      "context": "import org.eclipse.swt.graphics.Image;  import org.eclipse.jface.resource.ImageRegistry; import org.eclipse.jface.viewers.LabelProvider;"
+    },
+    "15": {
+      "content": "import org.eclipse.jface.resource.ImageRegistry;",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "import org.eclipse.jface.viewers.LabelProvider;",
+      "matching_line": 17,
+      "context": ""
+    },
+    "17": {
+      "content": "",
+      "matching_line": 18,
+      "context": ""
+    },
+    "18": {
+      "content": "import org.eclipse.ui.ISharedImages;",
+      "matching_line": 19,
+      "context": ""
+    },
+    "19": {
+      "content": "import org.eclipse.ui.IWorkbench;",
+      "matching_line": 20,
+      "context": ""
+    },
+    "20": {
+      "content": "",
+      "matching_line": 21,
+      "context": ""
+    },
+    "21": {
+      "content": "import org.eclipse.jdt.core.IClasspathContainer;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "22": {
+      "content": "import org.eclipse.jdt.core.IClasspathEntry;",
+      "matching_line": 23,
+      "context": ""
+    },
+    "23": {
+      "content": "import org.eclipse.jdt.core.JavaCore;",
+      "matching_line": 25,
+      "context": ""
+    },
+    "24": {
+      "content": "import org.eclipse.jdt.core.JavaModelException;",
+      "matching_line": 26,
+      "context": ""
+    },
+    "25": {
+      "content": "",
+      "matching_line": 27,
+      "context": ""
+    },
+    "26": {
+      "content": "import org.eclipse.jdt.ui.JavaElementImageDescriptor;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jdt.core.JavaModelException;   import org.eclipse.jdt.internal.ui.JavaPlugin;"
+    },
+    "27": {
+      "content": "",
+      "matching_line": -1,
+      "context": " import org.eclipse.jdt.ui.JavaElementImageDescriptor; import org.eclipse.jdt.internal.ui.JavaPlugin; import org.eclipse.jdt.internal.ui.JavaPluginImages;"
+    },
+    "28": {
+      "content": "import org.eclipse.jdt.internal.ui.JavaPlugin;",
+      "matching_line": 28,
+      "context": ""
+    },
+    "29": {
+      "content": "import org.eclipse.jdt.internal.ui.JavaPluginImages;",
+      "matching_line": 29,
+      "context": ""
+    },
+    "30": {
+      "content": "import org.eclipse.jdt.internal.ui.viewsupport.ImageDescriptorRegistry;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jdt.internal.ui.JavaPlugin; import org.eclipse.jdt.internal.ui.JavaPluginImages; import org.eclipse.jdt.internal.ui.viewsupport.ImageImageDescriptor; import org.eclipse.jdt.internal.ui.viewsupport.JavaElementImageProvider;"
+    },
+    "31": {
+      "content": "import org.eclipse.jdt.internal.ui.viewsupport.ImageImageDescriptor;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jdt.internal.ui.JavaPluginImages; import org.eclipse.jdt.internal.ui.viewsupport.ImageDescriptorRegistry; import org.eclipse.jdt.internal.ui.viewsupport.JavaElementImageProvider; import org.eclipse.jdt.internal.ui.wizards.NewWizardMessages;"
+    },
+    "32": {
+      "content": "import org.eclipse.jdt.internal.ui.viewsupport.JavaElementImageProvider;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jdt.internal.ui.viewsupport.ImageDescriptorRegistry; import org.eclipse.jdt.internal.ui.viewsupport.ImageImageDescriptor; import org.eclipse.jdt.internal.ui.wizards.NewWizardMessages; "
+    },
+    "33": {
+      "content": "import org.eclipse.jdt.internal.ui.wizards.NewWizardMessages;",
+      "matching_line": 30,
+      "context": ""
+    },
+    "34": {
+      "content": "",
+      "matching_line": 31,
+      "context": ""
+    },
+    "35": {
+      "content": "class CPListLabelProvider extends LabelProvider {",
+      "matching_line": 32,
+      "context": ""
+    },
+    "36": {
+      "content": "",
+      "matching_line": 33,
+      "context": ""
+    },
+    "37": {
+      "content": "private String fNewLabel, fClassLabel, fCreateLabel;",
+      "matching_line": 34,
+      "context": ""
+    },
+    "38": {
+      "content": "private ImageDescriptor fJarIcon, fExtJarIcon, fJarWSrcIcon, fExtJarWSrcIcon;",
+      "matching_line": -1,
+      "context": " private String fNewLabel, fClassLabel, fCreateLabel; private ImageDescriptor fFolderImage, fProjectImage, fVariableImage, fContainerImage; "
+    },
+    "39": {
+      "content": "private ImageDescriptor fFolderImage, fProjectImage, fVariableImage, fContainerImage;",
+      "matching_line": -1,
+      "context": "private String fNewLabel, fClassLabel, fCreateLabel; private ImageDescriptor fJarIcon, fExtJarIcon, fJarWSrcIcon, fExtJarWSrcIcon;  private ImageDescriptorRegistry fRegistry;"
+    },
+    "40": {
+      "content": "",
+      "matching_line": -1,
+      "context": "private ImageDescriptor fJarIcon, fExtJarIcon, fJarWSrcIcon, fExtJarWSrcIcon; private ImageDescriptor fFolderImage, fProjectImage, fVariableImage, fContainerImage; private ImageDescriptorRegistry fRegistry; "
+    },
+    "41": {
+      "content": "private ImageDescriptorRegistry fRegistry;",
+      "matching_line": -1,
+      "context": "private ImageDescriptor fFolderImage, fProjectImage, fVariableImage, fContainerImage;   public CPListLabelProvider() {"
+    },
+    "42": {
+      "content": "",
+      "matching_line": 39,
+      "context": ""
+    },
+    "43": {
+      "content": "public CPListLabelProvider() {",
+      "matching_line": 40,
+      "context": ""
+    },
+    "44": {
+      "content": "fNewLabel= NewWizardMessages.getString(\"CPListLabelProvider.new\"); //$NON-NLS-1$",
+      "matching_line": 41,
+      "context": ""
+    },
+    "45": {
+      "content": "fClassLabel= NewWizardMessages.getString(\"CPListLabelProvider.classcontainer\"); //$NON-NLS-1$",
+      "matching_line": 42,
+      "context": ""
+    },
+    "46": {
+      "content": "fCreateLabel= NewWizardMessages.getString(\"CPListLabelProvider.willbecreated\"); //$NON-NLS-1$",
+      "matching_line": 43,
+      "context": ""
+    },
+    "47": {
+      "content": "fRegistry= JavaPlugin.getImageDescriptorRegistry();",
+      "matching_line": -1,
+      "context": "fClassLabel= NewWizardMessages.getString(\"CPListLabelProvider.classcontainer\"); //$NON-NLS-1$ fCreateLabel= NewWizardMessages.getString(\"CPListLabelProvider.willbecreated\"); //$NON-NLS-1$  fJarIcon= JavaPluginImages.DESC_OBJS_JAR;"
+    },
+    "48": {
+      "content": "",
+      "matching_line": 45,
+      "context": ""
+    },
+    "49": {
+      "content": "fJarIcon= JavaPluginImages.DESC_OBJS_JAR;",
+      "matching_line": -1,
+      "context": "fRegistry= JavaPlugin.getImageDescriptorRegistry();  fExtJarIcon= JavaPluginImages.DESC_OBJS_EXTJAR; fJarWSrcIcon= JavaPluginImages.DESC_OBJS_JAR_WSRC;"
+    },
+    "50": {
+      "content": "fExtJarIcon= JavaPluginImages.DESC_OBJS_EXTJAR;",
+      "matching_line": -1,
+      "context": " fJarIcon= JavaPluginImages.DESC_OBJS_JAR; fJarWSrcIcon= JavaPluginImages.DESC_OBJS_JAR_WSRC; fExtJarWSrcIcon= JavaPluginImages.DESC_OBJS_EXTJAR_WSRC;"
+    },
+    "51": {
+      "content": "fJarWSrcIcon= JavaPluginImages.DESC_OBJS_JAR_WSRC;",
+      "matching_line": -1,
+      "context": "fJarIcon= JavaPluginImages.DESC_OBJS_JAR; fExtJarIcon= JavaPluginImages.DESC_OBJS_EXTJAR; fExtJarWSrcIcon= JavaPluginImages.DESC_OBJS_EXTJAR_WSRC; fFolderImage= JavaPluginImages.DESC_OBJS_PACKFRAG_ROOT;"
+    },
+    "52": {
+      "content": "fExtJarWSrcIcon= JavaPluginImages.DESC_OBJS_EXTJAR_WSRC;",
+      "matching_line": -1,
+      "context": "fExtJarIcon= JavaPluginImages.DESC_OBJS_EXTJAR; fJarWSrcIcon= JavaPluginImages.DESC_OBJS_JAR_WSRC; fFolderImage= JavaPluginImages.DESC_OBJS_PACKFRAG_ROOT; fContainerImage= JavaPluginImages.DESC_OBJS_LIBRARY;"
+    },
+    "53": {
+      "content": "fFolderImage= JavaPluginImages.DESC_OBJS_PACKFRAG_ROOT;",
+      "matching_line": -1,
+      "context": "fJarWSrcIcon= JavaPluginImages.DESC_OBJS_JAR_WSRC; fExtJarWSrcIcon= JavaPluginImages.DESC_OBJS_EXTJAR_WSRC; fContainerImage= JavaPluginImages.DESC_OBJS_LIBRARY; fVariableImage= JavaPluginImages.DESC_OBJS_ENV_VAR;"
+    },
+    "54": {
+      "content": "fContainerImage= JavaPluginImages.DESC_OBJS_LIBRARY;",
+      "matching_line": -1,
+      "context": "fExtJarWSrcIcon= JavaPluginImages.DESC_OBJS_EXTJAR_WSRC; fFolderImage= JavaPluginImages.DESC_OBJS_PACKFRAG_ROOT; fVariableImage= JavaPluginImages.DESC_OBJS_ENV_VAR; "
+    },
+    "55": {
+      "content": "fVariableImage= JavaPluginImages.DESC_OBJS_ENV_VAR;",
+      "matching_line": -1,
+      "context": "fFolderImage= JavaPluginImages.DESC_OBJS_PACKFRAG_ROOT; fContainerImage= JavaPluginImages.DESC_OBJS_LIBRARY;  IWorkbench workbench= JavaPlugin.getDefault().getWorkbench();"
+    },
+    "56": {
+      "content": "",
+      "matching_line": 55,
+      "context": ""
+    },
+    "57": {
+      "content": "IWorkbench workbench= JavaPlugin.getDefault().getWorkbench();",
+      "matching_line": 56,
+      "context": ""
+    },
+    "58": {
+      "content": "fProjectImage= workbench.getSharedImages().getImageDescriptor(ISharedImages.IMG_OBJ_PROJECT);",
+      "matching_line": -1,
+      "context": " IWorkbench workbench= JavaPlugin.getDefault().getWorkbench(); } "
+    },
+    "59": {
+      "content": "}",
+      "matching_line": 66,
+      "context": ""
+    },
+    "60": {
+      "content": "",
+      "matching_line": 67,
+      "context": ""
+    },
+    "61": {
+      "content": "public String getText(Object element) {",
+      "matching_line": 68,
+      "context": ""
+    },
+    "62": {
+      "content": "if (element instanceof CPListElement) {",
+      "matching_line": 69,
+      "context": ""
+    },
+    "63": {
+      "content": "CPListElement cpentry= (CPListElement)element;",
+      "matching_line": 70,
+      "context": ""
+    },
+    "64": {
+      "content": "IPath path= cpentry.getPath();",
+      "matching_line": 71,
+      "context": ""
+    },
+    "65": {
+      "content": "switch (cpentry.getEntryKind()) {",
+      "matching_line": 72,
+      "context": ""
+    },
+    "66": {
+      "content": "case IClasspathEntry.CPE_LIBRARY: {",
+      "matching_line": 73,
+      "context": ""
+    },
+    "67": {
+      "content": "IResource resource= cpentry.getResource();",
+      "matching_line": 74,
+      "context": ""
+    },
+    "68": {
+      "content": "if (resource instanceof IFolder) {",
+      "matching_line": 75,
+      "context": ""
+    },
+    "69": {
+      "content": "StringBuffer buf= new StringBuffer(path.makeRelative().toString());",
+      "matching_line": 76,
+      "context": ""
+    },
+    "70": {
+      "content": "buf.append(' ');",
+      "matching_line": 77,
+      "context": ""
+    },
+    "71": {
+      "content": "buf.append(fClassLabel);",
+      "matching_line": 78,
+      "context": ""
+    },
+    "72": {
+      "content": "if (!resource.exists()) {",
+      "matching_line": 79,
+      "context": ""
+    },
+    "73": {
+      "content": "buf.append(' ');",
+      "matching_line": 80,
+      "context": ""
+    },
+    "74": {
+      "content": "if (cpentry.isMissing()) {",
+      "matching_line": 81,
+      "context": ""
+    },
+    "75": {
+      "content": "buf.append(fCreateLabel);",
+      "matching_line": 82,
+      "context": ""
+    },
+    "76": {
+      "content": "} else {",
+      "matching_line": 83,
+      "context": ""
+    },
+    "77": {
+      "content": "buf.append(fNewLabel);",
+      "matching_line": 84,
+      "context": ""
+    },
+    "78": {
+      "content": "}",
+      "matching_line": 85,
+      "context": ""
+    },
+    "79": {
+      "content": "}",
+      "matching_line": 86,
+      "context": ""
+    },
+    "80": {
+      "content": "return buf.toString();",
+      "matching_line": 87,
+      "context": ""
+    },
+    "81": {
+      "content": "} else if (resource instanceof IFile) {",
+      "matching_line": 88,
+      "context": ""
+    },
+    "82": {
+      "content": "if (ArchiveFileFilter.isArchivePath(path)) {",
+      "matching_line": 89,
+      "context": ""
+    },
+    "83": {
+      "content": "String[] args= new String[] { path.lastSegment(), path.removeLastSegments(1).makeRelative().toString() };",
+      "matching_line": 90,
+      "context": ""
+    },
+    "84": {
+      "content": "return NewWizardMessages.getFormattedString(\"CPListLabelProvider.twopart\", args); //$NON-NLS-1$",
+      "matching_line": 91,
+      "context": ""
+    },
+    "85": {
+      "content": "}",
+      "matching_line": 92,
+      "context": ""
+    },
+    "86": {
+      "content": "} else {",
+      "matching_line": 93,
+      "context": ""
+    },
+    "87": {
+      "content": "if (ArchiveFileFilter.isArchivePath(path)) {",
+      "matching_line": 94,
+      "context": ""
+    },
+    "88": {
+      "content": "String[] args= new String[] { path.lastSegment(), path.removeLastSegments(1).toOSString() };",
+      "matching_line": 95,
+      "context": ""
+    },
+    "89": {
+      "content": "return NewWizardMessages.getFormattedString(\"CPListLabelProvider.twopart\", args); //$NON-NLS-1$",
+      "matching_line": 96,
+      "context": ""
+    },
+    "90": {
+      "content": "}",
+      "matching_line": 97,
+      "context": ""
+    },
+    "91": {
+      "content": "}",
+      "matching_line": 98,
+      "context": ""
+    },
+    "92": {
+      "content": "// should not come here",
+      "matching_line": 99,
+      "context": ""
+    },
+    "93": {
+      "content": "return path.makeRelative().toString();",
+      "matching_line": 100,
+      "context": ""
+    },
+    "94": {
+      "content": "}",
+      "matching_line": 101,
+      "context": ""
+    },
+    "95": {
+      "content": "case IClasspathEntry.CPE_VARIABLE: {",
+      "matching_line": 102,
+      "context": ""
+    },
+    "96": {
+      "content": "String name= path.makeRelative().toString();",
+      "matching_line": 103,
+      "context": ""
+    },
+    "97": {
+      "content": "StringBuffer buf= new StringBuffer(name);",
+      "matching_line": 104,
+      "context": ""
+    },
+    "98": {
+      "content": "IPath entryPath= JavaCore.getClasspathVariable(path.segment(0));",
+      "matching_line": 105,
+      "context": ""
+    },
+    "99": {
+      "content": "if (entryPath != null) {",
+      "matching_line": 106,
+      "context": ""
+    },
+    "100": {
+      "content": "buf.append(\" - \"); //$NON-NLS-1$",
+      "matching_line": 107,
+      "context": ""
+    },
+    "101": {
+      "content": "buf.append(entryPath.append(path.removeFirstSegments(1)).toOSString());",
+      "matching_line": 108,
+      "context": ""
+    },
+    "102": {
+      "content": "}",
+      "matching_line": 109,
+      "context": ""
+    },
+    "103": {
+      "content": "return buf.toString();",
+      "matching_line": 110,
+      "context": ""
+    },
+    "104": {
+      "content": "}",
+      "matching_line": 111,
+      "context": ""
+    },
+    "105": {
+      "content": "case IClasspathEntry.CPE_PROJECT:",
+      "matching_line": 112,
+      "context": ""
+    },
+    "106": {
+      "content": "return path.lastSegment();",
+      "matching_line": 113,
+      "context": ""
+    },
+    "107": {
+      "content": "case IClasspathEntry.CPE_CONTAINER:",
+      "matching_line": 114,
+      "context": ""
+    },
+    "108": {
+      "content": "try {",
+      "matching_line": 115,
+      "context": ""
+    },
+    "109": {
+      "content": "IClasspathContainer container= JavaCore.getClasspathContainer(cpentry.getPath(), cpentry.getJavaProject());",
+      "matching_line": 116,
+      "context": ""
+    },
+    "110": {
+      "content": "if (container != null) {",
+      "matching_line": 117,
+      "context": ""
+    },
+    "111": {
+      "content": "return container.getDescription();",
+      "matching_line": 118,
+      "context": ""
+    },
+    "112": {
+      "content": "}",
+      "matching_line": 119,
+      "context": ""
+    },
+    "113": {
+      "content": "} catch (JavaModelException e) {",
+      "matching_line": 120,
+      "context": ""
+    },
+    "114": {
+      "content": "",
+      "matching_line": 121,
+      "context": ""
+    },
+    "115": {
+      "content": "}",
+      "matching_line": 122,
+      "context": ""
+    },
+    "116": {
+      "content": "return path.toString();",
+      "matching_line": 123,
+      "context": ""
+    },
+    "117": {
+      "content": "case IClasspathEntry.CPE_SOURCE: {",
+      "matching_line": 124,
+      "context": ""
+    },
+    "118": {
+      "content": "StringBuffer buf= new StringBuffer(path.makeRelative().toString());",
+      "matching_line": 125,
+      "context": ""
+    },
+    "119": {
+      "content": "IResource resource= cpentry.getResource();",
+      "matching_line": 126,
+      "context": ""
+    },
+    "120": {
+      "content": "if (resource != null && !resource.exists()) {",
+      "matching_line": 127,
+      "context": ""
+    },
+    "121": {
+      "content": "buf.append(' ');",
+      "matching_line": 128,
+      "context": ""
+    },
+    "122": {
+      "content": "if (cpentry.isMissing()) {",
+      "matching_line": 129,
+      "context": ""
+    },
+    "123": {
+      "content": "buf.append(fCreateLabel);",
+      "matching_line": 130,
+      "context": ""
+    },
+    "124": {
+      "content": "} else {",
+      "matching_line": 131,
+      "context": ""
+    },
+    "125": {
+      "content": "buf.append(fNewLabel);",
+      "matching_line": 132,
+      "context": ""
+    },
+    "126": {
+      "content": "}",
+      "matching_line": 133,
+      "context": ""
+    },
+    "127": {
+      "content": "}",
+      "matching_line": 134,
+      "context": ""
+    },
+    "128": {
+      "content": "return buf.toString();",
+      "matching_line": 135,
+      "context": ""
+    },
+    "129": {
+      "content": "}",
+      "matching_line": 136,
+      "context": ""
+    },
+    "130": {
+      "content": "default:",
+      "matching_line": 137,
+      "context": ""
+    },
+    "131": {
+      "content": "// pass",
+      "matching_line": 138,
+      "context": ""
+    },
+    "132": {
+      "content": "}",
+      "matching_line": 139,
+      "context": ""
+    },
+    "133": {
+      "content": "}",
+      "matching_line": 140,
+      "context": ""
+    },
+    "134": {
+      "content": "return super.getText(element);",
+      "matching_line": 141,
+      "context": ""
+    },
+    "135": {
+      "content": "}",
+      "matching_line": 142,
+      "context": ""
+    },
+    "136": {
+      "content": "",
+      "matching_line": 143,
+      "context": ""
+    },
+    "137": {
+      "content": "private ImageDescriptor getBaseImage(CPListElement cpentry) {",
+      "matching_line": -1,
+      "context": "}  switch (cpentry.getEntryKind()) { case IClasspathEntry.CPE_SOURCE:"
+    },
+    "138": {
+      "content": "switch (cpentry.getEntryKind()) {",
+      "matching_line": 147,
+      "context": ""
+    },
+    "139": {
+      "content": "case IClasspathEntry.CPE_SOURCE:",
+      "matching_line": 148,
+      "context": ""
+    },
+    "140": {
+      "content": "return fFolderImage;",
+      "matching_line": 150,
+      "context": ""
+    },
+    "141": {
+      "content": "case IClasspathEntry.CPE_LIBRARY:",
+      "matching_line": 154,
+      "context": ""
+    },
+    "142": {
+      "content": "IResource res= cpentry.getResource();",
+      "matching_line": 156,
+      "context": ""
+    },
+    "143": {
+      "content": "if (res == null) {",
+      "matching_line": 157,
+      "context": ""
+    },
+    "144": {
+      "content": "if (cpentry.getSourceAttachmentPath() == null) {",
+      "matching_line": 158,
+      "context": ""
+    },
+    "145": {
+      "content": "return fExtJarIcon;",
+      "matching_line": 159,
+      "context": ""
+    },
+    "146": {
+      "content": "} else {",
+      "matching_line": 160,
+      "context": ""
+    },
+    "147": {
+      "content": "return fExtJarWSrcIcon;",
+      "matching_line": 161,
+      "context": ""
+    },
+    "148": {
+      "content": "}",
+      "matching_line": 162,
+      "context": ""
+    },
+    "149": {
+      "content": "} else if (res instanceof IFile) {",
+      "matching_line": 163,
+      "context": ""
+    },
+    "150": {
+      "content": "if (cpentry.getSourceAttachmentPath() == null) {",
+      "matching_line": 164,
+      "context": ""
+    },
+    "151": {
+      "content": "return fJarIcon;",
+      "matching_line": 165,
+      "context": ""
+    },
+    "152": {
+      "content": "} else {",
+      "matching_line": 166,
+      "context": ""
+    },
+    "153": {
+      "content": "return fJarWSrcIcon;",
+      "matching_line": 167,
+      "context": ""
+    },
+    "154": {
+      "content": "}",
+      "matching_line": 168,
+      "context": ""
+    },
+    "155": {
+      "content": "} else {",
+      "matching_line": 169,
+      "context": ""
+    },
+    "156": {
+      "content": "return fFolderImage;",
+      "matching_line": 170,
+      "context": ""
+    },
+    "157": {
+      "content": "}",
+      "matching_line": 171,
+      "context": ""
+    },
+    "158": {
+      "content": "case IClasspathEntry.CPE_PROJECT:",
+      "matching_line": -1,
+      "context": "return fFolderImage; } return fProjectImage; case IClasspathEntry.CPE_VARIABLE:"
+    },
+    "159": {
+      "content": "return fProjectImage;",
+      "matching_line": -1,
+      "context": "} case IClasspathEntry.CPE_PROJECT: case IClasspathEntry.CPE_VARIABLE: return fVariableImage;"
+    },
+    "160": {
+      "content": "case IClasspathEntry.CPE_VARIABLE:",
+      "matching_line": -1,
+      "context": "case IClasspathEntry.CPE_PROJECT: return fProjectImage; return fVariableImage; case IClasspathEntry.CPE_CONTAINER:"
+    },
+    "161": {
+      "content": "return fVariableImage;",
+      "matching_line": -1,
+      "context": "return fProjectImage; case IClasspathEntry.CPE_VARIABLE: case IClasspathEntry.CPE_CONTAINER: return fContainerImage;"
+    },
+    "162": {
+      "content": "case IClasspathEntry.CPE_CONTAINER:",
+      "matching_line": -1,
+      "context": "case IClasspathEntry.CPE_VARIABLE: return fVariableImage; return fContainerImage; default:"
+    },
+    "163": {
+      "content": "return fContainerImage;",
+      "matching_line": -1,
+      "context": "return fVariableImage; case IClasspathEntry.CPE_CONTAINER: default: return null;"
+    },
+    "164": {
+      "content": "default:",
+      "matching_line": -1,
+      "context": "case IClasspathEntry.CPE_CONTAINER: return fContainerImage; return null; }"
+    },
+    "165": {
+      "content": "return null;",
+      "matching_line": -1,
+      "context": "return fContainerImage; default: } }"
+    },
+    "166": {
+      "content": "}",
+      "matching_line": 174,
+      "context": ""
+    },
+    "167": {
+      "content": "}",
+      "matching_line": 180,
+      "context": ""
+    },
+    "168": {
+      "content": "",
+      "matching_line": -1,
+      "context": "} } public Image getImage(Object element) { if (element instanceof CPListElement) {"
+    },
+    "169": {
+      "content": "public Image getImage(Object element) {",
+      "matching_line": -1,
+      "context": "}  if (element instanceof CPListElement) { CPListElement cpentry= (CPListElement) element;"
+    },
+    "170": {
+      "content": "if (element instanceof CPListElement) {",
+      "matching_line": -1,
+      "context": " public Image getImage(Object element) { CPListElement cpentry= (CPListElement) element; ImageDescriptor imageDescriptor= getBaseImage(cpentry);"
+    },
+    "171": {
+      "content": "CPListElement cpentry= (CPListElement) element;",
+      "matching_line": -1,
+      "context": "public Image getImage(Object element) { if (element instanceof CPListElement) { ImageDescriptor imageDescriptor= getBaseImage(cpentry); if (imageDescriptor != null) {"
+    },
+    "172": {
+      "content": "ImageDescriptor imageDescriptor= getBaseImage(cpentry);",
+      "matching_line": -1,
+      "context": "if (element instanceof CPListElement) { CPListElement cpentry= (CPListElement) element; if (imageDescriptor != null) { if (cpentry.isMissing()) {"
+    },
+    "173": {
+      "content": "if (imageDescriptor != null) {",
+      "matching_line": -1,
+      "context": "CPListElement cpentry= (CPListElement) element; ImageDescriptor imageDescriptor= getBaseImage(cpentry); if (cpentry.isMissing()) { imageDescriptor= new JavaElementImageDescriptor(imageDescriptor, JavaElementImageDescriptor.WARNING, JavaElementImageProvider.SMALL_SIZE);"
+    },
+    "174": {
+      "content": "if (cpentry.isMissing()) {",
+      "matching_line": -1,
+      "context": "ImageDescriptor imageDescriptor= getBaseImage(cpentry); if (imageDescriptor != null) { imageDescriptor= new JavaElementImageDescriptor(imageDescriptor, JavaElementImageDescriptor.WARNING, JavaElementImageProvider.SMALL_SIZE); }"
+    },
+    "175": {
+      "content": "imageDescriptor= new JavaElementImageDescriptor(imageDescriptor, JavaElementImageDescriptor.WARNING, JavaElementImageProvider.SMALL_SIZE);",
+      "matching_line": -1,
+      "context": "if (imageDescriptor != null) { if (cpentry.isMissing()) { } return fRegistry.get(imageDescriptor);"
+    },
+    "176": {
+      "content": "}",
+      "matching_line": 186,
+      "context": ""
+    },
+    "177": {
+      "content": "return fRegistry.get(imageDescriptor);",
+      "matching_line": -1,
+      "context": "imageDescriptor= new JavaElementImageDescriptor(imageDescriptor, JavaElementImageDescriptor.WARNING, JavaElementImageProvider.SMALL_SIZE); } } }"
+    },
+    "178": {
+      "content": "}",
+      "matching_line": 195,
+      "context": ""
+    },
+    "179": {
+      "content": "}",
+      "matching_line": 196,
+      "context": ""
+    },
+    "180": {
+      "content": "return null;",
+      "matching_line": 197,
+      "context": ""
+    },
+    "181": {
+      "content": "}",
+      "matching_line": 198,
+      "context": ""
+    },
+    "182": {
+      "content": "",
+      "matching_line": 199,
+      "context": ""
+    },
+    "183": {
+      "content": "",
+      "matching_line": 200,
+      "context": ""
+    },
+    "184": {
+      "content": "}",
+      "matching_line": 201,
+      "context": ""
+    }
+  }
+}

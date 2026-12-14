@@ -1,0 +1,211 @@
+{
+  "file_A": {
+    "1": {
+      "content": "import java.util.Arrays;",
+      "matching_line": -1,
+      "context": " public final class Median {"
+    },
+    "2": {
+      "content": "",
+      "matching_line": 3,
+      "context": ""
+    },
+    "3": {
+      "content": "public final class Median {",
+      "matching_line": 4,
+      "context": ""
+    },
+    "4": {
+      "content": "private Median() {",
+      "matching_line": 5,
+      "context": ""
+    },
+    "5": {
+      "content": "}",
+      "matching_line": 6,
+      "context": ""
+    },
+    "6": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "7": {
+      "content": "public static double median(int[] values) {",
+      "matching_line": -1,
+      "context": "}  if (values == null || values.length == 0) { throw new IllegalArgumentException(\"Values array cannot be empty or null\");"
+    },
+    "8": {
+      "content": "if (values == null || values.length == 0) {",
+      "matching_line": -1,
+      "context": " public static double median(int[] values) { throw new IllegalArgumentException(\"Values array cannot be empty or null\"); }"
+    },
+    "9": {
+      "content": "throw new IllegalArgumentException(\"Values array cannot be empty or null\");",
+      "matching_line": 10,
+      "context": ""
+    },
+    "10": {
+      "content": "}",
+      "matching_line": 11,
+      "context": ""
+    },
+    "11": {
+      "content": "",
+      "matching_line": 12,
+      "context": ""
+    },
+    "12": {
+      "content": "Arrays.sort(values);",
+      "matching_line": -1,
+      "context": "}  int length = values.length; if (length % 2 == 0) {"
+    },
+    "13": {
+      "content": "int length = values.length;",
+      "matching_line": -1,
+      "context": " Arrays.sort(values); if (length % 2 == 0) { return ((long) values[length / 2] + values[length / 2 - 1]) / 2.0;"
+    },
+    "14": {
+      "content": "if (length % 2 == 0) {",
+      "matching_line": 16,
+      "context": ""
+    },
+    "15": {
+      "content": "return ((long) values[length / 2] + values[length / 2 - 1]) / 2.0;",
+      "matching_line": -1,
+      "context": "int length = values.length; if (length % 2 == 0) { } else { return values[length / 2];"
+    },
+    "16": {
+      "content": "} else {",
+      "matching_line": -1,
+      "context": "if (length % 2 == 0) { return ((long) values[length / 2] + values[length / 2 - 1]) / 2.0; return values[length / 2]; }"
+    },
+    "17": {
+      "content": "return values[length / 2];",
+      "matching_line": -1,
+      "context": "return ((long) values[length / 2] + values[length / 2 - 1]) / 2.0; } else { } }"
+    },
+    "18": {
+      "content": "}",
+      "matching_line": 20,
+      "context": ""
+    },
+    "19": {
+      "content": "}",
+      "matching_line": 21,
+      "context": ""
+    },
+    "20": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} }"
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "import java.util.ArrayList;",
+      "matching_line": -1,
+      "context": "import java.util.Collections; "
+    },
+    "2": {
+      "content": "import java.util.Collections;",
+      "matching_line": -1,
+      "context": "import java.util.ArrayList;  public final class Median {"
+    },
+    "3": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "4": {
+      "content": "public final class Median {",
+      "matching_line": 3,
+      "context": ""
+    },
+    "5": {
+      "content": "private Median() {",
+      "matching_line": 4,
+      "context": ""
+    },
+    "6": {
+      "content": "}",
+      "matching_line": 5,
+      "context": ""
+    },
+    "7": {
+      "content": "",
+      "matching_line": 6,
+      "context": ""
+    },
+    "8": {
+      "content": "public static double median(ArrayList<Integer> values) {",
+      "matching_line": -1,
+      "context": "}  if (values == null || values.isEmpty()) { throw new IllegalArgumentException(\"Values array cannot be empty or null\");"
+    },
+    "9": {
+      "content": "if (values == null || values.isEmpty()) {",
+      "matching_line": -1,
+      "context": " public static double median(ArrayList<Integer> values) { throw new IllegalArgumentException(\"Values array cannot be empty or null\"); }"
+    },
+    "10": {
+      "content": "throw new IllegalArgumentException(\"Values array cannot be empty or null\");",
+      "matching_line": 9,
+      "context": ""
+    },
+    "11": {
+      "content": "}",
+      "matching_line": 10,
+      "context": ""
+    },
+    "12": {
+      "content": "",
+      "matching_line": 11,
+      "context": ""
+    },
+    "13": {
+      "content": "Collections.sort(values);",
+      "matching_line": -1,
+      "context": "}  int length = values.size(); int middle = length / 2;"
+    },
+    "14": {
+      "content": "int length = values.size();",
+      "matching_line": -1,
+      "context": " Collections.sort(values); int middle = length / 2; if (length % 2 == 0) {"
+    },
+    "15": {
+      "content": "int middle = length / 2;",
+      "matching_line": -1,
+      "context": "Collections.sort(values); int length = values.size(); if (length % 2 == 0) { return ((long) values.get(middle) + values.get(middle - 1)) / 2.0;"
+    },
+    "16": {
+      "content": "if (length % 2 == 0) {",
+      "matching_line": 14,
+      "context": ""
+    },
+    "17": {
+      "content": "return ((long) values.get(middle) + values.get(middle - 1)) / 2.0;",
+      "matching_line": -1,
+      "context": "int middle = length / 2; if (length % 2 == 0) { } return values.get(middle);"
+    },
+    "18": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "if (length % 2 == 0) { return ((long) values.get(middle) + values.get(middle - 1)) / 2.0; return values.get(middle); }"
+    },
+    "19": {
+      "content": "return values.get(middle);",
+      "matching_line": -1,
+      "context": "return ((long) values.get(middle) + values.get(middle - 1)) / 2.0; } } }"
+    },
+    "20": {
+      "content": "}",
+      "matching_line": 18,
+      "context": ""
+    },
+    "21": {
+      "content": "}",
+      "matching_line": 19,
+      "context": ""
+    }
+  }
+}

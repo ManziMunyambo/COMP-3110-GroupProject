@@ -1,0 +1,1391 @@
+{
+  "file_A": {
+    "1": {
+      "content": "package org.eclipse.jdt.internal.compiler.codegen;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "public class DoubleCache {",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "private double keyTable[];",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "private int valueTable[];",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "private int elementSize;",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "/**",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "* Constructs a new, empty hashtable. A default capacity and",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "* load factor is used. Note that the hashtable will automatically",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "* grow when it gets full.",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "*/",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "public DoubleCache() {",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "this(13);",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "}",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "",
+      "matching_line": -1,
+      "context": "this(13); } /** * Constructs a new, empty hashtable with the specified initial"
+    },
+    "16": {
+      "content": "/**",
+      "matching_line": 15,
+      "context": ""
+    },
+    "17": {
+      "content": "* Constructs a new, empty hashtable with the specified initial",
+      "matching_line": 16,
+      "context": ""
+    },
+    "18": {
+      "content": "* capacity.",
+      "matching_line": 17,
+      "context": ""
+    },
+    "19": {
+      "content": "* @param initialCapacity int",
+      "matching_line": 18,
+      "context": ""
+    },
+    "20": {
+      "content": "*\tthe initial number of buckets",
+      "matching_line": 19,
+      "context": ""
+    },
+    "21": {
+      "content": "*/",
+      "matching_line": 20,
+      "context": ""
+    },
+    "22": {
+      "content": "public DoubleCache(int initialCapacity) {",
+      "matching_line": 21,
+      "context": ""
+    },
+    "23": {
+      "content": "elementSize = 0;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "24": {
+      "content": "keyTable = new double[initialCapacity];",
+      "matching_line": 23,
+      "context": ""
+    },
+    "25": {
+      "content": "valueTable = new int[initialCapacity];",
+      "matching_line": 24,
+      "context": ""
+    },
+    "26": {
+      "content": "}",
+      "matching_line": 25,
+      "context": ""
+    },
+    "27": {
+      "content": "",
+      "matching_line": -1,
+      "context": "valueTable = new int[initialCapacity]; } /** * Clears the hash table so that it has no more elements in it."
+    },
+    "28": {
+      "content": "/**",
+      "matching_line": 26,
+      "context": ""
+    },
+    "29": {
+      "content": "* Clears the hash table so that it has no more elements in it.",
+      "matching_line": 27,
+      "context": ""
+    },
+    "30": {
+      "content": "*/",
+      "matching_line": 28,
+      "context": ""
+    },
+    "31": {
+      "content": "public void clear() {",
+      "matching_line": 29,
+      "context": ""
+    },
+    "32": {
+      "content": "for (int i = keyTable.length; --i >= 0;) {",
+      "matching_line": 30,
+      "context": ""
+    },
+    "33": {
+      "content": "keyTable[i] = 0.0;",
+      "matching_line": 31,
+      "context": ""
+    },
+    "34": {
+      "content": "valueTable[i] = 0;",
+      "matching_line": 32,
+      "context": ""
+    },
+    "35": {
+      "content": "}",
+      "matching_line": 33,
+      "context": ""
+    },
+    "36": {
+      "content": "elementSize = 0;",
+      "matching_line": 34,
+      "context": ""
+    },
+    "37": {
+      "content": "}",
+      "matching_line": 35,
+      "context": ""
+    },
+    "38": {
+      "content": "",
+      "matching_line": -1,
+      "context": "elementSize = 0; } /** Returns true if the collection contains an element for the key. *"
+    },
+    "39": {
+      "content": "/** Returns true if the collection contains an element for the key.",
+      "matching_line": 36,
+      "context": ""
+    },
+    "40": {
+      "content": "*",
+      "matching_line": 37,
+      "context": ""
+    },
+    "41": {
+      "content": "* @param key <CODE>double</CODE> the key that we are looking for",
+      "matching_line": 38,
+      "context": ""
+    },
+    "42": {
+      "content": "* @return boolean",
+      "matching_line": 39,
+      "context": ""
+    },
+    "43": {
+      "content": "* @see ConstantPoolCache#contains",
+      "matching_line": 40,
+      "context": ""
+    },
+    "44": {
+      "content": "*/",
+      "matching_line": 41,
+      "context": ""
+    },
+    "45": {
+      "content": "public boolean containsKey(double key) {",
+      "matching_line": 42,
+      "context": ""
+    },
+    "46": {
+      "content": "if (key == 0.0) {",
+      "matching_line": 43,
+      "context": ""
+    },
+    "47": {
+      "content": "for (int i = 0, max = elementSize; i < max; i++) {",
+      "matching_line": 44,
+      "context": ""
+    },
+    "48": {
+      "content": "if (keyTable[i] == 0.0) {",
+      "matching_line": 45,
+      "context": ""
+    },
+    "49": {
+      "content": "long value1 = Double.doubleToLongBits(key);",
+      "matching_line": 46,
+      "context": ""
+    },
+    "50": {
+      "content": "long value2 = Double.doubleToLongBits(keyTable[i]);",
+      "matching_line": 47,
+      "context": ""
+    },
+    "51": {
+      "content": "if (value1 == -9223372036854775808L && value2 == -9223372036854775808L)",
+      "matching_line": 48,
+      "context": ""
+    },
+    "52": {
+      "content": "return true;",
+      "matching_line": 49,
+      "context": ""
+    },
+    "53": {
+      "content": "if (value1 == 0 && value2 == 0)",
+      "matching_line": 50,
+      "context": ""
+    },
+    "54": {
+      "content": "return true;",
+      "matching_line": 51,
+      "context": ""
+    },
+    "55": {
+      "content": "}",
+      "matching_line": 52,
+      "context": ""
+    },
+    "56": {
+      "content": "}",
+      "matching_line": 53,
+      "context": ""
+    },
+    "57": {
+      "content": "} else {",
+      "matching_line": 54,
+      "context": ""
+    },
+    "58": {
+      "content": "for (int i = 0, max = elementSize; i < max; i++) {",
+      "matching_line": 55,
+      "context": ""
+    },
+    "59": {
+      "content": "if (keyTable[i] == key) {",
+      "matching_line": 56,
+      "context": ""
+    },
+    "60": {
+      "content": "return true;",
+      "matching_line": 57,
+      "context": ""
+    },
+    "61": {
+      "content": "}",
+      "matching_line": 58,
+      "context": ""
+    },
+    "62": {
+      "content": "}",
+      "matching_line": 59,
+      "context": ""
+    },
+    "63": {
+      "content": "}",
+      "matching_line": 60,
+      "context": ""
+    },
+    "64": {
+      "content": "return false;",
+      "matching_line": 61,
+      "context": ""
+    },
+    "65": {
+      "content": "}",
+      "matching_line": 62,
+      "context": ""
+    },
+    "66": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return false; } /** Gets the object associated with the specified key in the * hashtable."
+    },
+    "67": {
+      "content": "/** Gets the object associated with the specified key in the",
+      "matching_line": 63,
+      "context": ""
+    },
+    "68": {
+      "content": "* hashtable.",
+      "matching_line": 64,
+      "context": ""
+    },
+    "69": {
+      "content": "* @param key <CODE>double</CODE> the specified key",
+      "matching_line": 65,
+      "context": ""
+    },
+    "70": {
+      "content": "* @return int the element for the key or -1 if the key is not",
+      "matching_line": 66,
+      "context": ""
+    },
+    "71": {
+      "content": "*\tdefined in the hash table.",
+      "matching_line": 67,
+      "context": ""
+    },
+    "72": {
+      "content": "* @see ConstantPoolCache#put",
+      "matching_line": 68,
+      "context": ""
+    },
+    "73": {
+      "content": "*/",
+      "matching_line": 69,
+      "context": ""
+    },
+    "74": {
+      "content": "public int get(double key) {",
+      "matching_line": 70,
+      "context": ""
+    },
+    "75": {
+      "content": "if (key == 0.0) {",
+      "matching_line": 71,
+      "context": ""
+    },
+    "76": {
+      "content": "for (int i = 0, max = elementSize; i < max; i++) {",
+      "matching_line": 72,
+      "context": ""
+    },
+    "77": {
+      "content": "if (keyTable[i] == 0.0) {",
+      "matching_line": 73,
+      "context": ""
+    },
+    "78": {
+      "content": "long value1 = Double.doubleToLongBits(key);",
+      "matching_line": 74,
+      "context": ""
+    },
+    "79": {
+      "content": "long value2 = Double.doubleToLongBits(keyTable[i]);",
+      "matching_line": 75,
+      "context": ""
+    },
+    "80": {
+      "content": "if (value1 == -9223372036854775808L && value2 == -9223372036854775808L)",
+      "matching_line": 76,
+      "context": ""
+    },
+    "81": {
+      "content": "return valueTable[i];",
+      "matching_line": 77,
+      "context": ""
+    },
+    "82": {
+      "content": "if (value1 == 0 && value2 == 0)",
+      "matching_line": 78,
+      "context": ""
+    },
+    "83": {
+      "content": "return valueTable[i];",
+      "matching_line": 79,
+      "context": ""
+    },
+    "84": {
+      "content": "}",
+      "matching_line": 80,
+      "context": ""
+    },
+    "85": {
+      "content": "}",
+      "matching_line": 81,
+      "context": ""
+    },
+    "86": {
+      "content": "} else {",
+      "matching_line": 82,
+      "context": ""
+    },
+    "87": {
+      "content": "for (int i = 0, max = elementSize; i < max; i++) {",
+      "matching_line": 83,
+      "context": ""
+    },
+    "88": {
+      "content": "if (keyTable[i] == key) {",
+      "matching_line": 84,
+      "context": ""
+    },
+    "89": {
+      "content": "return valueTable[i];",
+      "matching_line": 85,
+      "context": ""
+    },
+    "90": {
+      "content": "}",
+      "matching_line": 86,
+      "context": ""
+    },
+    "91": {
+      "content": "}",
+      "matching_line": 87,
+      "context": ""
+    },
+    "92": {
+      "content": "}",
+      "matching_line": 88,
+      "context": ""
+    },
+    "93": {
+      "content": "return -1;",
+      "matching_line": 89,
+      "context": ""
+    },
+    "94": {
+      "content": "}",
+      "matching_line": 90,
+      "context": ""
+    },
+    "95": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return -1; } /** * Puts the specified element into the hashtable, using the specified"
+    },
+    "96": {
+      "content": "/**",
+      "matching_line": 91,
+      "context": ""
+    },
+    "97": {
+      "content": "* Puts the specified element into the hashtable, using the specified",
+      "matching_line": 92,
+      "context": ""
+    },
+    "98": {
+      "content": "* key.  The element may be retrieved by doing a get() with the same key.",
+      "matching_line": 93,
+      "context": ""
+    },
+    "99": {
+      "content": "*",
+      "matching_line": 94,
+      "context": ""
+    },
+    "100": {
+      "content": "* @param key <CODE>double</CODE> the specified key in the hashtable",
+      "matching_line": 95,
+      "context": ""
+    },
+    "101": {
+      "content": "* @param value <CODE>int</CODE> the specified element",
+      "matching_line": 96,
+      "context": ""
+    },
+    "102": {
+      "content": "* @return int value",
+      "matching_line": 97,
+      "context": ""
+    },
+    "103": {
+      "content": "*/",
+      "matching_line": 98,
+      "context": ""
+    },
+    "104": {
+      "content": "public int put(double key, int value) {",
+      "matching_line": 99,
+      "context": ""
+    },
+    "105": {
+      "content": "if (elementSize == keyTable.length) {",
+      "matching_line": 100,
+      "context": ""
+    },
+    "106": {
+      "content": "// resize",
+      "matching_line": 101,
+      "context": ""
+    },
+    "107": {
+      "content": "System.arraycopy(",
+      "matching_line": -1,
+      "context": "if (elementSize == keyTable.length) { // resize keyTable, 0,"
+    },
+    "108": {
+      "content": "keyTable,",
+      "matching_line": -1,
+      "context": "// resize System.arraycopy( 0, (keyTable = new double[elementSize * 2]),"
+    },
+    "109": {
+      "content": "0,",
+      "matching_line": -1,
+      "context": "System.arraycopy( keyTable, (keyTable = new double[elementSize * 2]), 0,"
+    },
+    "110": {
+      "content": "(keyTable = new double[elementSize * 2]),",
+      "matching_line": -1,
+      "context": "keyTable, 0, 0, elementSize);"
+    },
+    "111": {
+      "content": "0,",
+      "matching_line": -1,
+      "context": "0, (keyTable = new double[elementSize * 2]), elementSize); System.arraycopy("
+    },
+    "112": {
+      "content": "elementSize);",
+      "matching_line": -1,
+      "context": "(keyTable = new double[elementSize * 2]), 0, System.arraycopy( valueTable,"
+    },
+    "113": {
+      "content": "System.arraycopy(",
+      "matching_line": -1,
+      "context": "0, elementSize); valueTable, 0,"
+    },
+    "114": {
+      "content": "valueTable,",
+      "matching_line": -1,
+      "context": "elementSize); System.arraycopy( 0, (valueTable = new int[elementSize * 2]),"
+    },
+    "115": {
+      "content": "0,",
+      "matching_line": -1,
+      "context": "System.arraycopy( valueTable, (valueTable = new int[elementSize * 2]), 0,"
+    },
+    "116": {
+      "content": "(valueTable = new int[elementSize * 2]),",
+      "matching_line": -1,
+      "context": "valueTable, 0, 0, elementSize);"
+    },
+    "117": {
+      "content": "0,",
+      "matching_line": -1,
+      "context": "0, (valueTable = new int[elementSize * 2]), elementSize); }"
+    },
+    "118": {
+      "content": "elementSize);",
+      "matching_line": -1,
+      "context": "(valueTable = new int[elementSize * 2]), 0, } keyTable[elementSize] = key;"
+    },
+    "119": {
+      "content": "}",
+      "matching_line": 104,
+      "context": ""
+    },
+    "120": {
+      "content": "keyTable[elementSize] = key;",
+      "matching_line": 105,
+      "context": ""
+    },
+    "121": {
+      "content": "valueTable[elementSize] = value;",
+      "matching_line": 106,
+      "context": ""
+    },
+    "122": {
+      "content": "elementSize++;",
+      "matching_line": 107,
+      "context": ""
+    },
+    "123": {
+      "content": "return value;",
+      "matching_line": 108,
+      "context": ""
+    },
+    "124": {
+      "content": "}",
+      "matching_line": 109,
+      "context": ""
+    },
+    "125": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return value; } /** * Converts to a rather lengthy String."
+    },
+    "126": {
+      "content": "/**",
+      "matching_line": 110,
+      "context": ""
+    },
+    "127": {
+      "content": "* Converts to a rather lengthy String.",
+      "matching_line": 111,
+      "context": ""
+    },
+    "128": {
+      "content": "*",
+      "matching_line": 112,
+      "context": ""
+    },
+    "129": {
+      "content": "* return String the ascii representation of the receiver",
+      "matching_line": 113,
+      "context": ""
+    },
+    "130": {
+      "content": "*/",
+      "matching_line": 114,
+      "context": ""
+    },
+    "131": {
+      "content": "public String toString() {",
+      "matching_line": 115,
+      "context": ""
+    },
+    "132": {
+      "content": "int max = elementSize;",
+      "matching_line": 116,
+      "context": ""
+    },
+    "133": {
+      "content": "StringBuffer buf = new StringBuffer();",
+      "matching_line": 117,
+      "context": ""
+    },
+    "134": {
+      "content": "buf.append(\"{\");",
+      "matching_line": 118,
+      "context": ""
+    },
+    "135": {
+      "content": "for (int i = 0; i < max; ++i) {",
+      "matching_line": 119,
+      "context": ""
+    },
+    "136": {
+      "content": "if ((keyTable[i] != 0) || ((keyTable[i] == 0) && (valueTable[i] != 0))) {",
+      "matching_line": -1,
+      "context": "buf.append(\"{\"); for (int i = 0; i < max; ++i) { buf.append(keyTable[i]).append(\"->\").append(valueTable[i]); }"
+    },
+    "137": {
+      "content": "buf.append(keyTable[i]).append(\"->\").append(valueTable[i]);",
+      "matching_line": 121,
+      "context": ""
+    },
+    "138": {
+      "content": "}",
+      "matching_line": 122,
+      "context": ""
+    },
+    "139": {
+      "content": "if (i < max) {",
+      "matching_line": 123,
+      "context": ""
+    },
+    "140": {
+      "content": "buf.append(\", \");",
+      "matching_line": 124,
+      "context": ""
+    },
+    "141": {
+      "content": "}",
+      "matching_line": 125,
+      "context": ""
+    },
+    "142": {
+      "content": "}",
+      "matching_line": 126,
+      "context": ""
+    },
+    "143": {
+      "content": "buf.append(\"}\");",
+      "matching_line": 127,
+      "context": ""
+    },
+    "144": {
+      "content": "return buf.toString();",
+      "matching_line": 128,
+      "context": ""
+    },
+    "145": {
+      "content": "}",
+      "matching_line": 129,
+      "context": ""
+    },
+    "146": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return buf.toString(); } }"
+    },
+    "147": {
+      "content": "}",
+      "matching_line": 130,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "package org.eclipse.jdt.internal.compiler.codegen;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "public class DoubleCache {",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "private double keyTable[];",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "private int valueTable[];",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "private int elementSize;",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "/**",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "* Constructs a new, empty hashtable. A default capacity and",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "* load factor is used. Note that the hashtable will automatically",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "* grow when it gets full.",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "*/",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "public DoubleCache() {",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "this(13);",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "}",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "/**",
+      "matching_line": 16,
+      "context": ""
+    },
+    "16": {
+      "content": "* Constructs a new, empty hashtable with the specified initial",
+      "matching_line": 17,
+      "context": ""
+    },
+    "17": {
+      "content": "* capacity.",
+      "matching_line": 18,
+      "context": ""
+    },
+    "18": {
+      "content": "* @param initialCapacity int",
+      "matching_line": 19,
+      "context": ""
+    },
+    "19": {
+      "content": "*\tthe initial number of buckets",
+      "matching_line": 20,
+      "context": ""
+    },
+    "20": {
+      "content": "*/",
+      "matching_line": 21,
+      "context": ""
+    },
+    "21": {
+      "content": "public DoubleCache(int initialCapacity) {",
+      "matching_line": 22,
+      "context": ""
+    },
+    "22": {
+      "content": "elementSize = 0;",
+      "matching_line": 23,
+      "context": ""
+    },
+    "23": {
+      "content": "keyTable = new double[initialCapacity];",
+      "matching_line": 24,
+      "context": ""
+    },
+    "24": {
+      "content": "valueTable = new int[initialCapacity];",
+      "matching_line": 25,
+      "context": ""
+    },
+    "25": {
+      "content": "}",
+      "matching_line": 26,
+      "context": ""
+    },
+    "26": {
+      "content": "/**",
+      "matching_line": 28,
+      "context": ""
+    },
+    "27": {
+      "content": "* Clears the hash table so that it has no more elements in it.",
+      "matching_line": 29,
+      "context": ""
+    },
+    "28": {
+      "content": "*/",
+      "matching_line": 30,
+      "context": ""
+    },
+    "29": {
+      "content": "public void clear() {",
+      "matching_line": 31,
+      "context": ""
+    },
+    "30": {
+      "content": "for (int i = keyTable.length; --i >= 0;) {",
+      "matching_line": 32,
+      "context": ""
+    },
+    "31": {
+      "content": "keyTable[i] = 0.0;",
+      "matching_line": 33,
+      "context": ""
+    },
+    "32": {
+      "content": "valueTable[i] = 0;",
+      "matching_line": 34,
+      "context": ""
+    },
+    "33": {
+      "content": "}",
+      "matching_line": 35,
+      "context": ""
+    },
+    "34": {
+      "content": "elementSize = 0;",
+      "matching_line": 36,
+      "context": ""
+    },
+    "35": {
+      "content": "}",
+      "matching_line": 37,
+      "context": ""
+    },
+    "36": {
+      "content": "/** Returns true if the collection contains an element for the key.",
+      "matching_line": 39,
+      "context": ""
+    },
+    "37": {
+      "content": "*",
+      "matching_line": 40,
+      "context": ""
+    },
+    "38": {
+      "content": "* @param key <CODE>double</CODE> the key that we are looking for",
+      "matching_line": 41,
+      "context": ""
+    },
+    "39": {
+      "content": "* @return boolean",
+      "matching_line": 42,
+      "context": ""
+    },
+    "40": {
+      "content": "* @see ConstantPoolCache#contains",
+      "matching_line": 43,
+      "context": ""
+    },
+    "41": {
+      "content": "*/",
+      "matching_line": 44,
+      "context": ""
+    },
+    "42": {
+      "content": "public boolean containsKey(double key) {",
+      "matching_line": 45,
+      "context": ""
+    },
+    "43": {
+      "content": "if (key == 0.0) {",
+      "matching_line": 46,
+      "context": ""
+    },
+    "44": {
+      "content": "for (int i = 0, max = elementSize; i < max; i++) {",
+      "matching_line": 47,
+      "context": ""
+    },
+    "45": {
+      "content": "if (keyTable[i] == 0.0) {",
+      "matching_line": 48,
+      "context": ""
+    },
+    "46": {
+      "content": "long value1 = Double.doubleToLongBits(key);",
+      "matching_line": 49,
+      "context": ""
+    },
+    "47": {
+      "content": "long value2 = Double.doubleToLongBits(keyTable[i]);",
+      "matching_line": 50,
+      "context": ""
+    },
+    "48": {
+      "content": "if (value1 == -9223372036854775808L && value2 == -9223372036854775808L)",
+      "matching_line": 51,
+      "context": ""
+    },
+    "49": {
+      "content": "return true;",
+      "matching_line": 52,
+      "context": ""
+    },
+    "50": {
+      "content": "if (value1 == 0 && value2 == 0)",
+      "matching_line": 53,
+      "context": ""
+    },
+    "51": {
+      "content": "return true;",
+      "matching_line": 54,
+      "context": ""
+    },
+    "52": {
+      "content": "}",
+      "matching_line": 55,
+      "context": ""
+    },
+    "53": {
+      "content": "}",
+      "matching_line": 56,
+      "context": ""
+    },
+    "54": {
+      "content": "} else {",
+      "matching_line": 57,
+      "context": ""
+    },
+    "55": {
+      "content": "for (int i = 0, max = elementSize; i < max; i++) {",
+      "matching_line": 58,
+      "context": ""
+    },
+    "56": {
+      "content": "if (keyTable[i] == key) {",
+      "matching_line": 59,
+      "context": ""
+    },
+    "57": {
+      "content": "return true;",
+      "matching_line": 60,
+      "context": ""
+    },
+    "58": {
+      "content": "}",
+      "matching_line": 61,
+      "context": ""
+    },
+    "59": {
+      "content": "}",
+      "matching_line": 62,
+      "context": ""
+    },
+    "60": {
+      "content": "}",
+      "matching_line": 63,
+      "context": ""
+    },
+    "61": {
+      "content": "return false;",
+      "matching_line": 64,
+      "context": ""
+    },
+    "62": {
+      "content": "}",
+      "matching_line": 65,
+      "context": ""
+    },
+    "63": {
+      "content": "/** Gets the object associated with the specified key in the",
+      "matching_line": 67,
+      "context": ""
+    },
+    "64": {
+      "content": "* hashtable.",
+      "matching_line": 68,
+      "context": ""
+    },
+    "65": {
+      "content": "* @param key <CODE>double</CODE> the specified key",
+      "matching_line": 69,
+      "context": ""
+    },
+    "66": {
+      "content": "* @return int the element for the key or -1 if the key is not",
+      "matching_line": 70,
+      "context": ""
+    },
+    "67": {
+      "content": "*\tdefined in the hash table.",
+      "matching_line": 71,
+      "context": ""
+    },
+    "68": {
+      "content": "* @see ConstantPoolCache#put",
+      "matching_line": 72,
+      "context": ""
+    },
+    "69": {
+      "content": "*/",
+      "matching_line": 73,
+      "context": ""
+    },
+    "70": {
+      "content": "public int get(double key) {",
+      "matching_line": 74,
+      "context": ""
+    },
+    "71": {
+      "content": "if (key == 0.0) {",
+      "matching_line": 75,
+      "context": ""
+    },
+    "72": {
+      "content": "for (int i = 0, max = elementSize; i < max; i++) {",
+      "matching_line": 76,
+      "context": ""
+    },
+    "73": {
+      "content": "if (keyTable[i] == 0.0) {",
+      "matching_line": 77,
+      "context": ""
+    },
+    "74": {
+      "content": "long value1 = Double.doubleToLongBits(key);",
+      "matching_line": 78,
+      "context": ""
+    },
+    "75": {
+      "content": "long value2 = Double.doubleToLongBits(keyTable[i]);",
+      "matching_line": 79,
+      "context": ""
+    },
+    "76": {
+      "content": "if (value1 == -9223372036854775808L && value2 == -9223372036854775808L)",
+      "matching_line": 80,
+      "context": ""
+    },
+    "77": {
+      "content": "return valueTable[i];",
+      "matching_line": 81,
+      "context": ""
+    },
+    "78": {
+      "content": "if (value1 == 0 && value2 == 0)",
+      "matching_line": 82,
+      "context": ""
+    },
+    "79": {
+      "content": "return valueTable[i];",
+      "matching_line": 83,
+      "context": ""
+    },
+    "80": {
+      "content": "}",
+      "matching_line": 84,
+      "context": ""
+    },
+    "81": {
+      "content": "}",
+      "matching_line": 85,
+      "context": ""
+    },
+    "82": {
+      "content": "} else {",
+      "matching_line": 86,
+      "context": ""
+    },
+    "83": {
+      "content": "for (int i = 0, max = elementSize; i < max; i++) {",
+      "matching_line": 87,
+      "context": ""
+    },
+    "84": {
+      "content": "if (keyTable[i] == key) {",
+      "matching_line": 88,
+      "context": ""
+    },
+    "85": {
+      "content": "return valueTable[i];",
+      "matching_line": 89,
+      "context": ""
+    },
+    "86": {
+      "content": "}",
+      "matching_line": 90,
+      "context": ""
+    },
+    "87": {
+      "content": "}",
+      "matching_line": 91,
+      "context": ""
+    },
+    "88": {
+      "content": "}",
+      "matching_line": 92,
+      "context": ""
+    },
+    "89": {
+      "content": "return -1;",
+      "matching_line": 93,
+      "context": ""
+    },
+    "90": {
+      "content": "}",
+      "matching_line": 94,
+      "context": ""
+    },
+    "91": {
+      "content": "/**",
+      "matching_line": 96,
+      "context": ""
+    },
+    "92": {
+      "content": "* Puts the specified element into the hashtable, using the specified",
+      "matching_line": 97,
+      "context": ""
+    },
+    "93": {
+      "content": "* key.  The element may be retrieved by doing a get() with the same key.",
+      "matching_line": 98,
+      "context": ""
+    },
+    "94": {
+      "content": "*",
+      "matching_line": 99,
+      "context": ""
+    },
+    "95": {
+      "content": "* @param key <CODE>double</CODE> the specified key in the hashtable",
+      "matching_line": 100,
+      "context": ""
+    },
+    "96": {
+      "content": "* @param value <CODE>int</CODE> the specified element",
+      "matching_line": 101,
+      "context": ""
+    },
+    "97": {
+      "content": "* @return int value",
+      "matching_line": 102,
+      "context": ""
+    },
+    "98": {
+      "content": "*/",
+      "matching_line": 103,
+      "context": ""
+    },
+    "99": {
+      "content": "public int put(double key, int value) {",
+      "matching_line": 104,
+      "context": ""
+    },
+    "100": {
+      "content": "if (elementSize == keyTable.length) {",
+      "matching_line": 105,
+      "context": ""
+    },
+    "101": {
+      "content": "// resize",
+      "matching_line": 106,
+      "context": ""
+    },
+    "102": {
+      "content": "System.arraycopy(keyTable, 0, (keyTable = new double[elementSize * 2]), 0, elementSize);",
+      "matching_line": -1,
+      "context": "if (elementSize == keyTable.length) { // resize System.arraycopy(valueTable, 0, (valueTable = new int[elementSize * 2]), 0, elementSize); }"
+    },
+    "103": {
+      "content": "System.arraycopy(valueTable, 0, (valueTable = new int[elementSize * 2]), 0, elementSize);",
+      "matching_line": -1,
+      "context": "// resize System.arraycopy(keyTable, 0, (keyTable = new double[elementSize * 2]), 0, elementSize); } keyTable[elementSize] = key;"
+    },
+    "104": {
+      "content": "}",
+      "matching_line": 119,
+      "context": ""
+    },
+    "105": {
+      "content": "keyTable[elementSize] = key;",
+      "matching_line": 120,
+      "context": ""
+    },
+    "106": {
+      "content": "valueTable[elementSize] = value;",
+      "matching_line": 121,
+      "context": ""
+    },
+    "107": {
+      "content": "elementSize++;",
+      "matching_line": 122,
+      "context": ""
+    },
+    "108": {
+      "content": "return value;",
+      "matching_line": 123,
+      "context": ""
+    },
+    "109": {
+      "content": "}",
+      "matching_line": 124,
+      "context": ""
+    },
+    "110": {
+      "content": "/**",
+      "matching_line": 126,
+      "context": ""
+    },
+    "111": {
+      "content": "* Converts to a rather lengthy String.",
+      "matching_line": 127,
+      "context": ""
+    },
+    "112": {
+      "content": "*",
+      "matching_line": 128,
+      "context": ""
+    },
+    "113": {
+      "content": "* return String the ascii representation of the receiver",
+      "matching_line": 129,
+      "context": ""
+    },
+    "114": {
+      "content": "*/",
+      "matching_line": 130,
+      "context": ""
+    },
+    "115": {
+      "content": "public String toString() {",
+      "matching_line": 131,
+      "context": ""
+    },
+    "116": {
+      "content": "int max = elementSize;",
+      "matching_line": 132,
+      "context": ""
+    },
+    "117": {
+      "content": "StringBuffer buf = new StringBuffer();",
+      "matching_line": 133,
+      "context": ""
+    },
+    "118": {
+      "content": "buf.append(\"{\");",
+      "matching_line": 134,
+      "context": ""
+    },
+    "119": {
+      "content": "for (int i = 0; i < max; ++i) {",
+      "matching_line": 135,
+      "context": ""
+    },
+    "120": {
+      "content": "if ((keyTable[i] != 0) || ((keyTable[i] == 0) &&(valueTable[i] != 0))) {",
+      "matching_line": -1,
+      "context": "buf.append(\"{\"); for (int i = 0; i < max; ++i) { buf.append(keyTable[i]).append(\"->\").append(valueTable[i]); }"
+    },
+    "121": {
+      "content": "buf.append(keyTable[i]).append(\"->\").append(valueTable[i]);",
+      "matching_line": 137,
+      "context": ""
+    },
+    "122": {
+      "content": "}",
+      "matching_line": 138,
+      "context": ""
+    },
+    "123": {
+      "content": "if (i < max) {",
+      "matching_line": 139,
+      "context": ""
+    },
+    "124": {
+      "content": "buf.append(\", \");",
+      "matching_line": 140,
+      "context": ""
+    },
+    "125": {
+      "content": "}",
+      "matching_line": 141,
+      "context": ""
+    },
+    "126": {
+      "content": "}",
+      "matching_line": 142,
+      "context": ""
+    },
+    "127": {
+      "content": "buf.append(\"}\");",
+      "matching_line": 143,
+      "context": ""
+    },
+    "128": {
+      "content": "return buf.toString();",
+      "matching_line": 144,
+      "context": ""
+    },
+    "129": {
+      "content": "}",
+      "matching_line": 145,
+      "context": ""
+    },
+    "130": {
+      "content": "}",
+      "matching_line": 147,
+      "context": ""
+    }
+  }
+}

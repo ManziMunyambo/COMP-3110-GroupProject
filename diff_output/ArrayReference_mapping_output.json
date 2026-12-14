@@ -1,0 +1,1941 @@
+{
+  "file_A": {
+    "1": {
+      "content": "/*******************************************************************************",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "* Copyright (c) 2000, 2001, 2002 International Business Machines Corp. and others.",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "* All rights reserved. This program and the accompanying materials",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* are made available under the terms of the Common Public License v0.5",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "* which accompanies this distribution, and is available at",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "* http://www.eclipse.org/legal/cpl-v05.html",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "*",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "* Contributors:",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "*     IBM Corporation - initial API and implementation",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "******************************************************************************/",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "package org.eclipse.jdt.internal.compiler.ast;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "import org.eclipse.jdt.internal.compiler.IAbstractSyntaxTreeVisitor;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "import org.eclipse.jdt.internal.compiler.impl.*;",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "import org.eclipse.jdt.internal.compiler.codegen.*;",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "import org.eclipse.jdt.internal.compiler.flow.*;",
+      "matching_line": 16,
+      "context": ""
+    },
+    "17": {
+      "content": "import org.eclipse.jdt.internal.compiler.lookup.*;",
+      "matching_line": 17,
+      "context": ""
+    },
+    "18": {
+      "content": "",
+      "matching_line": 18,
+      "context": ""
+    },
+    "19": {
+      "content": "public class ArrayReference extends Reference {",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "public Expression receiver;",
+      "matching_line": 21,
+      "context": ""
+    },
+    "22": {
+      "content": "public Expression position;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "23": {
+      "content": "",
+      "matching_line": -1,
+      "context": "public Expression receiver; public Expression position; public TypeBinding arrayElementBinding; "
+    },
+    "24": {
+      "content": "public TypeBinding arrayElementBinding;",
+      "matching_line": -1,
+      "context": "public Expression position;   public ArrayReference(Expression rec, Expression pos) {"
+    },
+    "25": {
+      "content": "",
+      "matching_line": 23,
+      "context": ""
+    },
+    "26": {
+      "content": "public ArrayReference(Expression rec, Expression pos) {",
+      "matching_line": 24,
+      "context": ""
+    },
+    "27": {
+      "content": "this.receiver = rec;",
+      "matching_line": 25,
+      "context": ""
+    },
+    "28": {
+      "content": "this.position = pos;",
+      "matching_line": 26,
+      "context": ""
+    },
+    "29": {
+      "content": "sourceStart = rec.sourceStart;",
+      "matching_line": 27,
+      "context": ""
+    },
+    "30": {
+      "content": "}",
+      "matching_line": 28,
+      "context": ""
+    },
+    "31": {
+      "content": "",
+      "matching_line": 29,
+      "context": ""
+    },
+    "32": {
+      "content": "public FlowInfo analyseAssignment(",
+      "matching_line": 30,
+      "context": ""
+    },
+    "33": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 31,
+      "context": ""
+    },
+    "34": {
+      "content": "FlowContext flowContext,",
+      "matching_line": 32,
+      "context": ""
+    },
+    "35": {
+      "content": "FlowInfo flowInfo,",
+      "matching_line": 33,
+      "context": ""
+    },
+    "36": {
+      "content": "Assignment assignment,",
+      "matching_line": 34,
+      "context": ""
+    },
+    "37": {
+      "content": "boolean compoundAssignment) {",
+      "matching_line": 35,
+      "context": ""
+    },
+    "38": {
+      "content": "",
+      "matching_line": 36,
+      "context": ""
+    },
+    "39": {
+      "content": "if (assignment.expression == null) {",
+      "matching_line": 37,
+      "context": ""
+    },
+    "40": {
+      "content": "return analyseCode(currentScope, flowContext, flowInfo).unconditionalInits();",
+      "matching_line": 38,
+      "context": ""
+    },
+    "41": {
+      "content": "} else {",
+      "matching_line": 39,
+      "context": ""
+    },
+    "42": {
+      "content": "return assignment",
+      "matching_line": 40,
+      "context": ""
+    },
+    "43": {
+      "content": ".expression",
+      "matching_line": 41,
+      "context": ""
+    },
+    "44": {
+      "content": ".analyseCode(",
+      "matching_line": 42,
+      "context": ""
+    },
+    "45": {
+      "content": "currentScope,",
+      "matching_line": 43,
+      "context": ""
+    },
+    "46": {
+      "content": "flowContext,",
+      "matching_line": 44,
+      "context": ""
+    },
+    "47": {
+      "content": "analyseCode(currentScope, flowContext, flowInfo).unconditionalInits())",
+      "matching_line": 45,
+      "context": ""
+    },
+    "48": {
+      "content": ".unconditionalInits();",
+      "matching_line": 46,
+      "context": ""
+    },
+    "49": {
+      "content": "}",
+      "matching_line": 47,
+      "context": ""
+    },
+    "50": {
+      "content": "}",
+      "matching_line": 48,
+      "context": ""
+    },
+    "51": {
+      "content": "",
+      "matching_line": 49,
+      "context": ""
+    },
+    "52": {
+      "content": "public FlowInfo analyseCode(",
+      "matching_line": 50,
+      "context": ""
+    },
+    "53": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 51,
+      "context": ""
+    },
+    "54": {
+      "content": "FlowContext flowContext,",
+      "matching_line": 52,
+      "context": ""
+    },
+    "55": {
+      "content": "FlowInfo flowInfo) {",
+      "matching_line": 53,
+      "context": ""
+    },
+    "56": {
+      "content": "",
+      "matching_line": 54,
+      "context": ""
+    },
+    "57": {
+      "content": "return position.analyseCode(",
+      "matching_line": 55,
+      "context": ""
+    },
+    "58": {
+      "content": "currentScope,",
+      "matching_line": 56,
+      "context": ""
+    },
+    "59": {
+      "content": "flowContext,",
+      "matching_line": 57,
+      "context": ""
+    },
+    "60": {
+      "content": "receiver.analyseCode(currentScope, flowContext, flowInfo));",
+      "matching_line": 58,
+      "context": ""
+    },
+    "61": {
+      "content": "}",
+      "matching_line": 59,
+      "context": ""
+    },
+    "62": {
+      "content": "",
+      "matching_line": 60,
+      "context": ""
+    },
+    "63": {
+      "content": "public void generateAssignment(",
+      "matching_line": 61,
+      "context": ""
+    },
+    "64": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 62,
+      "context": ""
+    },
+    "65": {
+      "content": "CodeStream codeStream,",
+      "matching_line": 63,
+      "context": ""
+    },
+    "66": {
+      "content": "Assignment assignment,",
+      "matching_line": 64,
+      "context": ""
+    },
+    "67": {
+      "content": "boolean valueRequired) {",
+      "matching_line": 65,
+      "context": ""
+    },
+    "68": {
+      "content": "",
+      "matching_line": 66,
+      "context": ""
+    },
+    "69": {
+      "content": "receiver.generateCode(currentScope, codeStream, true);",
+      "matching_line": 67,
+      "context": ""
+    },
+    "70": {
+      "content": "position.generateCode(currentScope, codeStream, true);",
+      "matching_line": 68,
+      "context": ""
+    },
+    "71": {
+      "content": "assignment.expression.generateCode(currentScope, codeStream, true);",
+      "matching_line": 69,
+      "context": ""
+    },
+    "72": {
+      "content": "codeStream.arrayAtPut(arrayElementBinding.id, valueRequired);",
+      "matching_line": -1,
+      "context": "position.generateCode(currentScope, codeStream, true); assignment.expression.generateCode(currentScope, codeStream, true); if (valueRequired) { codeStream.generateImplicitConversion(assignment.implicitConversion);"
+    },
+    "73": {
+      "content": "if (valueRequired) {",
+      "matching_line": 71,
+      "context": ""
+    },
+    "74": {
+      "content": "codeStream.generateImplicitConversion(assignment.implicitConversion);",
+      "matching_line": 72,
+      "context": ""
+    },
+    "75": {
+      "content": "}",
+      "matching_line": 73,
+      "context": ""
+    },
+    "76": {
+      "content": "}",
+      "matching_line": 74,
+      "context": ""
+    },
+    "77": {
+      "content": "",
+      "matching_line": 75,
+      "context": ""
+    },
+    "78": {
+      "content": "/**",
+      "matching_line": 76,
+      "context": ""
+    },
+    "79": {
+      "content": "* Code generation for a array reference",
+      "matching_line": 77,
+      "context": ""
+    },
+    "80": {
+      "content": "*/",
+      "matching_line": 78,
+      "context": ""
+    },
+    "81": {
+      "content": "public void generateCode(",
+      "matching_line": 79,
+      "context": ""
+    },
+    "82": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 80,
+      "context": ""
+    },
+    "83": {
+      "content": "CodeStream codeStream,",
+      "matching_line": 81,
+      "context": ""
+    },
+    "84": {
+      "content": "boolean valueRequired) {",
+      "matching_line": 82,
+      "context": ""
+    },
+    "85": {
+      "content": "",
+      "matching_line": 83,
+      "context": ""
+    },
+    "86": {
+      "content": "int pc = codeStream.position;",
+      "matching_line": 84,
+      "context": ""
+    },
+    "87": {
+      "content": "receiver.generateCode(currentScope, codeStream, true);",
+      "matching_line": 85,
+      "context": ""
+    },
+    "88": {
+      "content": "position.generateCode(currentScope, codeStream, true);",
+      "matching_line": 86,
+      "context": ""
+    },
+    "89": {
+      "content": "codeStream.arrayAt(arrayElementBinding.id);",
+      "matching_line": -1,
+      "context": "receiver.generateCode(currentScope, codeStream, true); position.generateCode(currentScope, codeStream, true); // Generating code for the potential runtime type checking if (valueRequired) {"
+    },
+    "90": {
+      "content": "// Generating code for the potential runtime type checking",
+      "matching_line": 88,
+      "context": ""
+    },
+    "91": {
+      "content": "if (valueRequired) {",
+      "matching_line": 89,
+      "context": ""
+    },
+    "92": {
+      "content": "codeStream.generateImplicitConversion(implicitConversion);",
+      "matching_line": 90,
+      "context": ""
+    },
+    "93": {
+      "content": "} else {",
+      "matching_line": 91,
+      "context": ""
+    },
+    "94": {
+      "content": "if (arrayElementBinding == LongBinding",
+      "matching_line": -1,
+      "context": "codeStream.generateImplicitConversion(implicitConversion); } else { || arrayElementBinding == DoubleBinding) { codeStream.pop2();"
+    },
+    "95": {
+      "content": "|| arrayElementBinding == DoubleBinding) {",
+      "matching_line": -1,
+      "context": "} else { if (arrayElementBinding == LongBinding codeStream.pop2(); } else {"
+    },
+    "96": {
+      "content": "codeStream.pop2();",
+      "matching_line": 94,
+      "context": ""
+    },
+    "97": {
+      "content": "} else {",
+      "matching_line": 95,
+      "context": ""
+    },
+    "98": {
+      "content": "codeStream.pop();",
+      "matching_line": 96,
+      "context": ""
+    },
+    "99": {
+      "content": "}",
+      "matching_line": 97,
+      "context": ""
+    },
+    "100": {
+      "content": "}",
+      "matching_line": 98,
+      "context": ""
+    },
+    "101": {
+      "content": "codeStream.recordPositionsFrom(pc, this.sourceStart);",
+      "matching_line": 99,
+      "context": ""
+    },
+    "102": {
+      "content": "}",
+      "matching_line": 100,
+      "context": ""
+    },
+    "103": {
+      "content": "",
+      "matching_line": 101,
+      "context": ""
+    },
+    "104": {
+      "content": "public void generateCompoundAssignment(",
+      "matching_line": 102,
+      "context": ""
+    },
+    "105": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 103,
+      "context": ""
+    },
+    "106": {
+      "content": "CodeStream codeStream,",
+      "matching_line": 104,
+      "context": ""
+    },
+    "107": {
+      "content": "Expression expression,",
+      "matching_line": 105,
+      "context": ""
+    },
+    "108": {
+      "content": "int operator,",
+      "matching_line": 106,
+      "context": ""
+    },
+    "109": {
+      "content": "int assignmentImplicitConversion,",
+      "matching_line": 107,
+      "context": ""
+    },
+    "110": {
+      "content": "boolean valueRequired) {",
+      "matching_line": 108,
+      "context": ""
+    },
+    "111": {
+      "content": "",
+      "matching_line": 109,
+      "context": ""
+    },
+    "112": {
+      "content": "receiver.generateCode(currentScope, codeStream, true);",
+      "matching_line": 110,
+      "context": ""
+    },
+    "113": {
+      "content": "position.generateCode(currentScope, codeStream, true);",
+      "matching_line": 111,
+      "context": ""
+    },
+    "114": {
+      "content": "codeStream.dup2();",
+      "matching_line": 112,
+      "context": ""
+    },
+    "115": {
+      "content": "codeStream.arrayAt(arrayElementBinding.id);",
+      "matching_line": -1,
+      "context": "position.generateCode(currentScope, codeStream, true); codeStream.dup2(); int operationTypeID; if ((operationTypeID = implicitConversion >> 4) == T_String) {"
+    },
+    "116": {
+      "content": "int operationTypeID;",
+      "matching_line": 114,
+      "context": ""
+    },
+    "117": {
+      "content": "if ((operationTypeID = implicitConversion >> 4) == T_String) {",
+      "matching_line": 115,
+      "context": ""
+    },
+    "118": {
+      "content": "codeStream.generateStringAppend(currentScope, null, expression);",
+      "matching_line": 116,
+      "context": ""
+    },
+    "119": {
+      "content": "} else {",
+      "matching_line": 117,
+      "context": ""
+    },
+    "120": {
+      "content": "// promote the array reference to the suitable operation type",
+      "matching_line": 118,
+      "context": ""
+    },
+    "121": {
+      "content": "codeStream.generateImplicitConversion(implicitConversion);",
+      "matching_line": 119,
+      "context": ""
+    },
+    "122": {
+      "content": "// generate the increment value (will by itself  be promoted to the operation value)",
+      "matching_line": 120,
+      "context": ""
+    },
+    "123": {
+      "content": "if (expression == IntLiteral.One) { // prefix operation",
+      "matching_line": 121,
+      "context": ""
+    },
+    "124": {
+      "content": "codeStream.generateConstant(expression.constant, implicitConversion);",
+      "matching_line": 122,
+      "context": ""
+    },
+    "125": {
+      "content": "} else {",
+      "matching_line": 123,
+      "context": ""
+    },
+    "126": {
+      "content": "expression.generateCode(currentScope, codeStream, true);",
+      "matching_line": 124,
+      "context": ""
+    },
+    "127": {
+      "content": "}",
+      "matching_line": 125,
+      "context": ""
+    },
+    "128": {
+      "content": "// perform the operation",
+      "matching_line": 126,
+      "context": ""
+    },
+    "129": {
+      "content": "codeStream.sendOperator(operator, operationTypeID);",
+      "matching_line": 127,
+      "context": ""
+    },
+    "130": {
+      "content": "// cast the value back to the array reference type",
+      "matching_line": 128,
+      "context": ""
+    },
+    "131": {
+      "content": "codeStream.generateImplicitConversion(assignmentImplicitConversion);",
+      "matching_line": 129,
+      "context": ""
+    },
+    "132": {
+      "content": "}",
+      "matching_line": 130,
+      "context": ""
+    },
+    "133": {
+      "content": "codeStream.arrayAtPut(arrayElementBinding.id, valueRequired);",
+      "matching_line": -1,
+      "context": "codeStream.generateImplicitConversion(assignmentImplicitConversion); } } "
+    },
+    "134": {
+      "content": "}",
+      "matching_line": 132,
+      "context": ""
+    },
+    "135": {
+      "content": "",
+      "matching_line": 133,
+      "context": ""
+    },
+    "136": {
+      "content": "public void generatePostIncrement(",
+      "matching_line": 134,
+      "context": ""
+    },
+    "137": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 135,
+      "context": ""
+    },
+    "138": {
+      "content": "CodeStream codeStream,",
+      "matching_line": 136,
+      "context": ""
+    },
+    "139": {
+      "content": "CompoundAssignment postIncrement,",
+      "matching_line": 137,
+      "context": ""
+    },
+    "140": {
+      "content": "boolean valueRequired) {",
+      "matching_line": 138,
+      "context": ""
+    },
+    "141": {
+      "content": "",
+      "matching_line": 139,
+      "context": ""
+    },
+    "142": {
+      "content": "receiver.generateCode(currentScope, codeStream, true);",
+      "matching_line": 140,
+      "context": ""
+    },
+    "143": {
+      "content": "position.generateCode(currentScope, codeStream, true);",
+      "matching_line": 141,
+      "context": ""
+    },
+    "144": {
+      "content": "codeStream.dup2();",
+      "matching_line": 142,
+      "context": ""
+    },
+    "145": {
+      "content": "codeStream.arrayAt(arrayElementBinding.id);",
+      "matching_line": -1,
+      "context": "position.generateCode(currentScope, codeStream, true); codeStream.dup2(); if (valueRequired) { if ((arrayElementBinding == LongBinding)"
+    },
+    "146": {
+      "content": "if (valueRequired) {",
+      "matching_line": 144,
+      "context": ""
+    },
+    "147": {
+      "content": "if ((arrayElementBinding == LongBinding)",
+      "matching_line": -1,
+      "context": "codeStream.arrayAt(arrayElementBinding.id); if (valueRequired) { || (arrayElementBinding == DoubleBinding)) { codeStream.dup2_x2();"
+    },
+    "148": {
+      "content": "|| (arrayElementBinding == DoubleBinding)) {",
+      "matching_line": -1,
+      "context": "if (valueRequired) { if ((arrayElementBinding == LongBinding) codeStream.dup2_x2(); } else {"
+    },
+    "149": {
+      "content": "codeStream.dup2_x2();",
+      "matching_line": 147,
+      "context": ""
+    },
+    "150": {
+      "content": "} else {",
+      "matching_line": 148,
+      "context": ""
+    },
+    "151": {
+      "content": "codeStream.dup_x2();",
+      "matching_line": 149,
+      "context": ""
+    },
+    "152": {
+      "content": "}",
+      "matching_line": 150,
+      "context": ""
+    },
+    "153": {
+      "content": "}",
+      "matching_line": 151,
+      "context": ""
+    },
+    "154": {
+      "content": "codeStream.generateConstant(",
+      "matching_line": 152,
+      "context": ""
+    },
+    "155": {
+      "content": "postIncrement.expression.constant,",
+      "matching_line": 153,
+      "context": ""
+    },
+    "156": {
+      "content": "implicitConversion);",
+      "matching_line": 154,
+      "context": ""
+    },
+    "157": {
+      "content": "codeStream.sendOperator(postIncrement.operator, arrayElementBinding.id);",
+      "matching_line": -1,
+      "context": "postIncrement.expression.constant, implicitConversion); codeStream.generateImplicitConversion( postIncrement.assignmentImplicitConversion);"
+    },
+    "158": {
+      "content": "codeStream.generateImplicitConversion(",
+      "matching_line": 156,
+      "context": ""
+    },
+    "159": {
+      "content": "postIncrement.assignmentImplicitConversion);",
+      "matching_line": 157,
+      "context": ""
+    },
+    "160": {
+      "content": "codeStream.arrayAtPut(arrayElementBinding.id, false);",
+      "matching_line": -1,
+      "context": "codeStream.generateImplicitConversion( postIncrement.assignmentImplicitConversion); } "
+    },
+    "161": {
+      "content": "}",
+      "matching_line": 159,
+      "context": ""
+    },
+    "162": {
+      "content": "",
+      "matching_line": 160,
+      "context": ""
+    },
+    "163": {
+      "content": "public TypeBinding resolveType(BlockScope scope) {",
+      "matching_line": 161,
+      "context": ""
+    },
+    "164": {
+      "content": "",
+      "matching_line": 162,
+      "context": ""
+    },
+    "165": {
+      "content": "constant = Constant.NotAConstant;",
+      "matching_line": 163,
+      "context": ""
+    },
+    "166": {
+      "content": "TypeBinding arrayTb = receiver.resolveType(scope);",
+      "matching_line": -1,
+      "context": " constant = Constant.NotAConstant; if (arrayTb == null) return null;"
+    },
+    "167": {
+      "content": "if (arrayTb == null)",
+      "matching_line": -1,
+      "context": "constant = Constant.NotAConstant; TypeBinding arrayTb = receiver.resolveType(scope); return null; if (!arrayTb.isArrayType()) {"
+    },
+    "168": {
+      "content": "return null;",
+      "matching_line": -1,
+      "context": "TypeBinding arrayTb = receiver.resolveType(scope); if (arrayTb == null) if (!arrayTb.isArrayType()) { scope.problemReporter().referenceMustBeArrayTypeAt(arrayTb, this);"
+    },
+    "169": {
+      "content": "if (!arrayTb.isArrayType()) {",
+      "matching_line": -1,
+      "context": "if (arrayTb == null) return null; scope.problemReporter().referenceMustBeArrayTypeAt(arrayTb, this); return null;"
+    },
+    "170": {
+      "content": "scope.problemReporter().referenceMustBeArrayTypeAt(arrayTb, this);",
+      "matching_line": -1,
+      "context": "return null; if (!arrayTb.isArrayType()) { return null; }"
+    },
+    "171": {
+      "content": "return null;",
+      "matching_line": -1,
+      "context": "if (!arrayTb.isArrayType()) { scope.problemReporter().referenceMustBeArrayTypeAt(arrayTb, this); } TypeBinding positionTb = position.resolveTypeExpecting(scope, IntBinding);"
+    },
+    "172": {
+      "content": "}",
+      "matching_line": 170,
+      "context": ""
+    },
+    "173": {
+      "content": "TypeBinding positionTb = position.resolveTypeExpecting(scope, IntBinding);",
+      "matching_line": -1,
+      "context": "return null; } if (positionTb == null) return null;"
+    },
+    "174": {
+      "content": "if (positionTb == null)",
+      "matching_line": -1,
+      "context": "} TypeBinding positionTb = position.resolveTypeExpecting(scope, IntBinding); return null; position.implicitWidening(IntBinding, positionTb);"
+    },
+    "175": {
+      "content": "return null;",
+      "matching_line": -1,
+      "context": "TypeBinding positionTb = position.resolveTypeExpecting(scope, IntBinding); if (positionTb == null) position.implicitWidening(IntBinding, positionTb); return this.expressionType = arrayElementBinding = ((ArrayBinding) arrayTb).elementsType(scope);"
+    },
+    "176": {
+      "content": "position.implicitWidening(IntBinding, positionTb);",
+      "matching_line": -1,
+      "context": "if (positionTb == null) return null; return this.expressionType = arrayElementBinding = ((ArrayBinding) arrayTb).elementsType(scope); }"
+    },
+    "177": {
+      "content": "return this.expressionType = arrayElementBinding = ((ArrayBinding) arrayTb).elementsType(scope);",
+      "matching_line": -1,
+      "context": "return null; position.implicitWidening(IntBinding, positionTb); } "
+    },
+    "178": {
+      "content": "}",
+      "matching_line": 177,
+      "context": ""
+    },
+    "179": {
+      "content": "",
+      "matching_line": 178,
+      "context": ""
+    },
+    "180": {
+      "content": "public String toStringExpression() {",
+      "matching_line": 179,
+      "context": ""
+    },
+    "181": {
+      "content": "",
+      "matching_line": 180,
+      "context": ""
+    },
+    "182": {
+      "content": "return receiver.toStringExpression() + \"[\" //$NON-NLS-1$",
+      "matching_line": 181,
+      "context": ""
+    },
+    "183": {
+      "content": "+position.toStringExpression() + \"]\"; //$NON-NLS-1$",
+      "matching_line": 182,
+      "context": ""
+    },
+    "184": {
+      "content": "}",
+      "matching_line": 183,
+      "context": ""
+    },
+    "185": {
+      "content": "",
+      "matching_line": 184,
+      "context": ""
+    },
+    "186": {
+      "content": "public void traverse(IAbstractSyntaxTreeVisitor visitor, BlockScope scope) {",
+      "matching_line": 185,
+      "context": ""
+    },
+    "187": {
+      "content": "",
+      "matching_line": 186,
+      "context": ""
+    },
+    "188": {
+      "content": "if (visitor.visit(this, scope)) {",
+      "matching_line": 187,
+      "context": ""
+    },
+    "189": {
+      "content": "receiver.traverse(visitor, scope);",
+      "matching_line": 188,
+      "context": ""
+    },
+    "190": {
+      "content": "position.traverse(visitor, scope);",
+      "matching_line": 189,
+      "context": ""
+    },
+    "191": {
+      "content": "}",
+      "matching_line": 190,
+      "context": ""
+    },
+    "192": {
+      "content": "visitor.endVisit(this, scope);",
+      "matching_line": 191,
+      "context": ""
+    },
+    "193": {
+      "content": "}",
+      "matching_line": 192,
+      "context": ""
+    },
+    "194": {
+      "content": "}",
+      "matching_line": 193,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "/*******************************************************************************",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "* Copyright (c) 2000, 2001, 2002 International Business Machines Corp. and others.",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "* All rights reserved. This program and the accompanying materials",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* are made available under the terms of the Common Public License v0.5",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "* which accompanies this distribution, and is available at",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "* http://www.eclipse.org/legal/cpl-v05.html",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "*",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "* Contributors:",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "*     IBM Corporation - initial API and implementation",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "******************************************************************************/",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "package org.eclipse.jdt.internal.compiler.ast;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "import org.eclipse.jdt.internal.compiler.IAbstractSyntaxTreeVisitor;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "import org.eclipse.jdt.internal.compiler.impl.*;",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "import org.eclipse.jdt.internal.compiler.codegen.*;",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "import org.eclipse.jdt.internal.compiler.flow.*;",
+      "matching_line": 16,
+      "context": ""
+    },
+    "17": {
+      "content": "import org.eclipse.jdt.internal.compiler.lookup.*;",
+      "matching_line": 17,
+      "context": ""
+    },
+    "18": {
+      "content": "",
+      "matching_line": 18,
+      "context": ""
+    },
+    "19": {
+      "content": "public class ArrayReference extends Reference {",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "public Expression receiver;",
+      "matching_line": 21,
+      "context": ""
+    },
+    "22": {
+      "content": "public Expression position;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "23": {
+      "content": "",
+      "matching_line": 25,
+      "context": ""
+    },
+    "24": {
+      "content": "public ArrayReference(Expression rec, Expression pos) {",
+      "matching_line": 26,
+      "context": ""
+    },
+    "25": {
+      "content": "this.receiver = rec;",
+      "matching_line": 27,
+      "context": ""
+    },
+    "26": {
+      "content": "this.position = pos;",
+      "matching_line": 28,
+      "context": ""
+    },
+    "27": {
+      "content": "sourceStart = rec.sourceStart;",
+      "matching_line": 29,
+      "context": ""
+    },
+    "28": {
+      "content": "}",
+      "matching_line": 30,
+      "context": ""
+    },
+    "29": {
+      "content": "",
+      "matching_line": 31,
+      "context": ""
+    },
+    "30": {
+      "content": "public FlowInfo analyseAssignment(",
+      "matching_line": 32,
+      "context": ""
+    },
+    "31": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 33,
+      "context": ""
+    },
+    "32": {
+      "content": "FlowContext flowContext,",
+      "matching_line": 34,
+      "context": ""
+    },
+    "33": {
+      "content": "FlowInfo flowInfo,",
+      "matching_line": 35,
+      "context": ""
+    },
+    "34": {
+      "content": "Assignment assignment,",
+      "matching_line": 36,
+      "context": ""
+    },
+    "35": {
+      "content": "boolean compoundAssignment) {",
+      "matching_line": 37,
+      "context": ""
+    },
+    "36": {
+      "content": "",
+      "matching_line": 38,
+      "context": ""
+    },
+    "37": {
+      "content": "if (assignment.expression == null) {",
+      "matching_line": 39,
+      "context": ""
+    },
+    "38": {
+      "content": "return analyseCode(currentScope, flowContext, flowInfo).unconditionalInits();",
+      "matching_line": 40,
+      "context": ""
+    },
+    "39": {
+      "content": "} else {",
+      "matching_line": 41,
+      "context": ""
+    },
+    "40": {
+      "content": "return assignment",
+      "matching_line": 42,
+      "context": ""
+    },
+    "41": {
+      "content": ".expression",
+      "matching_line": 43,
+      "context": ""
+    },
+    "42": {
+      "content": ".analyseCode(",
+      "matching_line": 44,
+      "context": ""
+    },
+    "43": {
+      "content": "currentScope,",
+      "matching_line": 45,
+      "context": ""
+    },
+    "44": {
+      "content": "flowContext,",
+      "matching_line": 46,
+      "context": ""
+    },
+    "45": {
+      "content": "analyseCode(currentScope, flowContext, flowInfo).unconditionalInits())",
+      "matching_line": 47,
+      "context": ""
+    },
+    "46": {
+      "content": ".unconditionalInits();",
+      "matching_line": 48,
+      "context": ""
+    },
+    "47": {
+      "content": "}",
+      "matching_line": 49,
+      "context": ""
+    },
+    "48": {
+      "content": "}",
+      "matching_line": 50,
+      "context": ""
+    },
+    "49": {
+      "content": "",
+      "matching_line": 51,
+      "context": ""
+    },
+    "50": {
+      "content": "public FlowInfo analyseCode(",
+      "matching_line": 52,
+      "context": ""
+    },
+    "51": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 53,
+      "context": ""
+    },
+    "52": {
+      "content": "FlowContext flowContext,",
+      "matching_line": 54,
+      "context": ""
+    },
+    "53": {
+      "content": "FlowInfo flowInfo) {",
+      "matching_line": 55,
+      "context": ""
+    },
+    "54": {
+      "content": "",
+      "matching_line": 56,
+      "context": ""
+    },
+    "55": {
+      "content": "return position.analyseCode(",
+      "matching_line": 57,
+      "context": ""
+    },
+    "56": {
+      "content": "currentScope,",
+      "matching_line": 58,
+      "context": ""
+    },
+    "57": {
+      "content": "flowContext,",
+      "matching_line": 59,
+      "context": ""
+    },
+    "58": {
+      "content": "receiver.analyseCode(currentScope, flowContext, flowInfo));",
+      "matching_line": 60,
+      "context": ""
+    },
+    "59": {
+      "content": "}",
+      "matching_line": 61,
+      "context": ""
+    },
+    "60": {
+      "content": "",
+      "matching_line": 62,
+      "context": ""
+    },
+    "61": {
+      "content": "public void generateAssignment(",
+      "matching_line": 63,
+      "context": ""
+    },
+    "62": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 64,
+      "context": ""
+    },
+    "63": {
+      "content": "CodeStream codeStream,",
+      "matching_line": 65,
+      "context": ""
+    },
+    "64": {
+      "content": "Assignment assignment,",
+      "matching_line": 66,
+      "context": ""
+    },
+    "65": {
+      "content": "boolean valueRequired) {",
+      "matching_line": 67,
+      "context": ""
+    },
+    "66": {
+      "content": "",
+      "matching_line": 68,
+      "context": ""
+    },
+    "67": {
+      "content": "receiver.generateCode(currentScope, codeStream, true);",
+      "matching_line": 69,
+      "context": ""
+    },
+    "68": {
+      "content": "position.generateCode(currentScope, codeStream, true);",
+      "matching_line": 70,
+      "context": ""
+    },
+    "69": {
+      "content": "assignment.expression.generateCode(currentScope, codeStream, true);",
+      "matching_line": 71,
+      "context": ""
+    },
+    "70": {
+      "content": "codeStream.arrayAtPut(this.resolvedType.id, valueRequired);",
+      "matching_line": -1,
+      "context": "position.generateCode(currentScope, codeStream, true); assignment.expression.generateCode(currentScope, codeStream, true); if (valueRequired) { codeStream.generateImplicitConversion(assignment.implicitConversion);"
+    },
+    "71": {
+      "content": "if (valueRequired) {",
+      "matching_line": 73,
+      "context": ""
+    },
+    "72": {
+      "content": "codeStream.generateImplicitConversion(assignment.implicitConversion);",
+      "matching_line": 74,
+      "context": ""
+    },
+    "73": {
+      "content": "}",
+      "matching_line": 75,
+      "context": ""
+    },
+    "74": {
+      "content": "}",
+      "matching_line": 76,
+      "context": ""
+    },
+    "75": {
+      "content": "",
+      "matching_line": 77,
+      "context": ""
+    },
+    "76": {
+      "content": "/**",
+      "matching_line": 78,
+      "context": ""
+    },
+    "77": {
+      "content": "* Code generation for a array reference",
+      "matching_line": 79,
+      "context": ""
+    },
+    "78": {
+      "content": "*/",
+      "matching_line": 80,
+      "context": ""
+    },
+    "79": {
+      "content": "public void generateCode(",
+      "matching_line": 81,
+      "context": ""
+    },
+    "80": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 82,
+      "context": ""
+    },
+    "81": {
+      "content": "CodeStream codeStream,",
+      "matching_line": 83,
+      "context": ""
+    },
+    "82": {
+      "content": "boolean valueRequired) {",
+      "matching_line": 84,
+      "context": ""
+    },
+    "83": {
+      "content": "",
+      "matching_line": 85,
+      "context": ""
+    },
+    "84": {
+      "content": "int pc = codeStream.position;",
+      "matching_line": 86,
+      "context": ""
+    },
+    "85": {
+      "content": "receiver.generateCode(currentScope, codeStream, true);",
+      "matching_line": 87,
+      "context": ""
+    },
+    "86": {
+      "content": "position.generateCode(currentScope, codeStream, true);",
+      "matching_line": 88,
+      "context": ""
+    },
+    "87": {
+      "content": "codeStream.arrayAt(this.resolvedType.id);",
+      "matching_line": -1,
+      "context": "receiver.generateCode(currentScope, codeStream, true); position.generateCode(currentScope, codeStream, true); // Generating code for the potential runtime type checking if (valueRequired) {"
+    },
+    "88": {
+      "content": "// Generating code for the potential runtime type checking",
+      "matching_line": 90,
+      "context": ""
+    },
+    "89": {
+      "content": "if (valueRequired) {",
+      "matching_line": 91,
+      "context": ""
+    },
+    "90": {
+      "content": "codeStream.generateImplicitConversion(implicitConversion);",
+      "matching_line": 92,
+      "context": ""
+    },
+    "91": {
+      "content": "} else {",
+      "matching_line": 93,
+      "context": ""
+    },
+    "92": {
+      "content": "if (this.resolvedType == LongBinding",
+      "matching_line": -1,
+      "context": "codeStream.generateImplicitConversion(implicitConversion); } else { || this.resolvedType == DoubleBinding) { codeStream.pop2();"
+    },
+    "93": {
+      "content": "|| this.resolvedType == DoubleBinding) {",
+      "matching_line": -1,
+      "context": "} else { if (this.resolvedType == LongBinding codeStream.pop2(); } else {"
+    },
+    "94": {
+      "content": "codeStream.pop2();",
+      "matching_line": 96,
+      "context": ""
+    },
+    "95": {
+      "content": "} else {",
+      "matching_line": 97,
+      "context": ""
+    },
+    "96": {
+      "content": "codeStream.pop();",
+      "matching_line": 98,
+      "context": ""
+    },
+    "97": {
+      "content": "}",
+      "matching_line": 99,
+      "context": ""
+    },
+    "98": {
+      "content": "}",
+      "matching_line": 100,
+      "context": ""
+    },
+    "99": {
+      "content": "codeStream.recordPositionsFrom(pc, this.sourceStart);",
+      "matching_line": 101,
+      "context": ""
+    },
+    "100": {
+      "content": "}",
+      "matching_line": 102,
+      "context": ""
+    },
+    "101": {
+      "content": "",
+      "matching_line": 103,
+      "context": ""
+    },
+    "102": {
+      "content": "public void generateCompoundAssignment(",
+      "matching_line": 104,
+      "context": ""
+    },
+    "103": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 105,
+      "context": ""
+    },
+    "104": {
+      "content": "CodeStream codeStream,",
+      "matching_line": 106,
+      "context": ""
+    },
+    "105": {
+      "content": "Expression expression,",
+      "matching_line": 107,
+      "context": ""
+    },
+    "106": {
+      "content": "int operator,",
+      "matching_line": 108,
+      "context": ""
+    },
+    "107": {
+      "content": "int assignmentImplicitConversion,",
+      "matching_line": 109,
+      "context": ""
+    },
+    "108": {
+      "content": "boolean valueRequired) {",
+      "matching_line": 110,
+      "context": ""
+    },
+    "109": {
+      "content": "",
+      "matching_line": 111,
+      "context": ""
+    },
+    "110": {
+      "content": "receiver.generateCode(currentScope, codeStream, true);",
+      "matching_line": 112,
+      "context": ""
+    },
+    "111": {
+      "content": "position.generateCode(currentScope, codeStream, true);",
+      "matching_line": 113,
+      "context": ""
+    },
+    "112": {
+      "content": "codeStream.dup2();",
+      "matching_line": 114,
+      "context": ""
+    },
+    "113": {
+      "content": "codeStream.arrayAt(this.resolvedType.id);",
+      "matching_line": -1,
+      "context": "position.generateCode(currentScope, codeStream, true); codeStream.dup2(); int operationTypeID; if ((operationTypeID = implicitConversion >> 4) == T_String) {"
+    },
+    "114": {
+      "content": "int operationTypeID;",
+      "matching_line": 116,
+      "context": ""
+    },
+    "115": {
+      "content": "if ((operationTypeID = implicitConversion >> 4) == T_String) {",
+      "matching_line": 117,
+      "context": ""
+    },
+    "116": {
+      "content": "codeStream.generateStringAppend(currentScope, null, expression);",
+      "matching_line": 118,
+      "context": ""
+    },
+    "117": {
+      "content": "} else {",
+      "matching_line": 119,
+      "context": ""
+    },
+    "118": {
+      "content": "// promote the array reference to the suitable operation type",
+      "matching_line": 120,
+      "context": ""
+    },
+    "119": {
+      "content": "codeStream.generateImplicitConversion(implicitConversion);",
+      "matching_line": 121,
+      "context": ""
+    },
+    "120": {
+      "content": "// generate the increment value (will by itself  be promoted to the operation value)",
+      "matching_line": 122,
+      "context": ""
+    },
+    "121": {
+      "content": "if (expression == IntLiteral.One) { // prefix operation",
+      "matching_line": 123,
+      "context": ""
+    },
+    "122": {
+      "content": "codeStream.generateConstant(expression.constant, implicitConversion);",
+      "matching_line": 124,
+      "context": ""
+    },
+    "123": {
+      "content": "} else {",
+      "matching_line": 125,
+      "context": ""
+    },
+    "124": {
+      "content": "expression.generateCode(currentScope, codeStream, true);",
+      "matching_line": 126,
+      "context": ""
+    },
+    "125": {
+      "content": "}",
+      "matching_line": 127,
+      "context": ""
+    },
+    "126": {
+      "content": "// perform the operation",
+      "matching_line": 128,
+      "context": ""
+    },
+    "127": {
+      "content": "codeStream.sendOperator(operator, operationTypeID);",
+      "matching_line": 129,
+      "context": ""
+    },
+    "128": {
+      "content": "// cast the value back to the array reference type",
+      "matching_line": 130,
+      "context": ""
+    },
+    "129": {
+      "content": "codeStream.generateImplicitConversion(assignmentImplicitConversion);",
+      "matching_line": 131,
+      "context": ""
+    },
+    "130": {
+      "content": "}",
+      "matching_line": 132,
+      "context": ""
+    },
+    "131": {
+      "content": "codeStream.arrayAtPut(this.resolvedType.id, valueRequired);",
+      "matching_line": -1,
+      "context": "codeStream.generateImplicitConversion(assignmentImplicitConversion); } } "
+    },
+    "132": {
+      "content": "}",
+      "matching_line": 134,
+      "context": ""
+    },
+    "133": {
+      "content": "",
+      "matching_line": 135,
+      "context": ""
+    },
+    "134": {
+      "content": "public void generatePostIncrement(",
+      "matching_line": 136,
+      "context": ""
+    },
+    "135": {
+      "content": "BlockScope currentScope,",
+      "matching_line": 137,
+      "context": ""
+    },
+    "136": {
+      "content": "CodeStream codeStream,",
+      "matching_line": 138,
+      "context": ""
+    },
+    "137": {
+      "content": "CompoundAssignment postIncrement,",
+      "matching_line": 139,
+      "context": ""
+    },
+    "138": {
+      "content": "boolean valueRequired) {",
+      "matching_line": 140,
+      "context": ""
+    },
+    "139": {
+      "content": "",
+      "matching_line": 141,
+      "context": ""
+    },
+    "140": {
+      "content": "receiver.generateCode(currentScope, codeStream, true);",
+      "matching_line": 142,
+      "context": ""
+    },
+    "141": {
+      "content": "position.generateCode(currentScope, codeStream, true);",
+      "matching_line": 143,
+      "context": ""
+    },
+    "142": {
+      "content": "codeStream.dup2();",
+      "matching_line": 144,
+      "context": ""
+    },
+    "143": {
+      "content": "codeStream.arrayAt(this.resolvedType.id);",
+      "matching_line": -1,
+      "context": "position.generateCode(currentScope, codeStream, true); codeStream.dup2(); if (valueRequired) { if ((this.resolvedType == LongBinding)"
+    },
+    "144": {
+      "content": "if (valueRequired) {",
+      "matching_line": 146,
+      "context": ""
+    },
+    "145": {
+      "content": "if ((this.resolvedType == LongBinding)",
+      "matching_line": -1,
+      "context": "codeStream.arrayAt(this.resolvedType.id); if (valueRequired) { || (this.resolvedType == DoubleBinding)) { codeStream.dup2_x2();"
+    },
+    "146": {
+      "content": "|| (this.resolvedType == DoubleBinding)) {",
+      "matching_line": -1,
+      "context": "if (valueRequired) { if ((this.resolvedType == LongBinding) codeStream.dup2_x2(); } else {"
+    },
+    "147": {
+      "content": "codeStream.dup2_x2();",
+      "matching_line": 149,
+      "context": ""
+    },
+    "148": {
+      "content": "} else {",
+      "matching_line": 150,
+      "context": ""
+    },
+    "149": {
+      "content": "codeStream.dup_x2();",
+      "matching_line": 151,
+      "context": ""
+    },
+    "150": {
+      "content": "}",
+      "matching_line": 152,
+      "context": ""
+    },
+    "151": {
+      "content": "}",
+      "matching_line": 153,
+      "context": ""
+    },
+    "152": {
+      "content": "codeStream.generateConstant(",
+      "matching_line": 154,
+      "context": ""
+    },
+    "153": {
+      "content": "postIncrement.expression.constant,",
+      "matching_line": 155,
+      "context": ""
+    },
+    "154": {
+      "content": "implicitConversion);",
+      "matching_line": 156,
+      "context": ""
+    },
+    "155": {
+      "content": "codeStream.sendOperator(postIncrement.operator, this.resolvedType.id);",
+      "matching_line": -1,
+      "context": "postIncrement.expression.constant, implicitConversion); codeStream.generateImplicitConversion( postIncrement.assignmentImplicitConversion);"
+    },
+    "156": {
+      "content": "codeStream.generateImplicitConversion(",
+      "matching_line": 158,
+      "context": ""
+    },
+    "157": {
+      "content": "postIncrement.assignmentImplicitConversion);",
+      "matching_line": 159,
+      "context": ""
+    },
+    "158": {
+      "content": "codeStream.arrayAtPut(this.resolvedType.id, false);",
+      "matching_line": -1,
+      "context": "codeStream.generateImplicitConversion( postIncrement.assignmentImplicitConversion); } "
+    },
+    "159": {
+      "content": "}",
+      "matching_line": 161,
+      "context": ""
+    },
+    "160": {
+      "content": "",
+      "matching_line": 162,
+      "context": ""
+    },
+    "161": {
+      "content": "public TypeBinding resolveType(BlockScope scope) {",
+      "matching_line": 163,
+      "context": ""
+    },
+    "162": {
+      "content": "",
+      "matching_line": 164,
+      "context": ""
+    },
+    "163": {
+      "content": "constant = Constant.NotAConstant;",
+      "matching_line": 165,
+      "context": ""
+    },
+    "164": {
+      "content": "TypeBinding arrayType = receiver.resolveType(scope);",
+      "matching_line": -1,
+      "context": " constant = Constant.NotAConstant; if (arrayType != null) { if (arrayType.isArrayType()) {"
+    },
+    "165": {
+      "content": "if (arrayType != null) {",
+      "matching_line": -1,
+      "context": "constant = Constant.NotAConstant; TypeBinding arrayType = receiver.resolveType(scope); if (arrayType.isArrayType()) { this.resolvedType = ((ArrayBinding) arrayType).elementsType(scope);"
+    },
+    "166": {
+      "content": "if (arrayType.isArrayType()) {",
+      "matching_line": -1,
+      "context": "TypeBinding arrayType = receiver.resolveType(scope); if (arrayType != null) { this.resolvedType = ((ArrayBinding) arrayType).elementsType(scope); } else {"
+    },
+    "167": {
+      "content": "this.resolvedType = ((ArrayBinding) arrayType).elementsType(scope);",
+      "matching_line": -1,
+      "context": "if (arrayType != null) { if (arrayType.isArrayType()) { } else { scope.problemReporter().referenceMustBeArrayTypeAt(arrayType, this);"
+    },
+    "168": {
+      "content": "} else {",
+      "matching_line": -1,
+      "context": "if (arrayType.isArrayType()) { this.resolvedType = ((ArrayBinding) arrayType).elementsType(scope); scope.problemReporter().referenceMustBeArrayTypeAt(arrayType, this); }"
+    },
+    "169": {
+      "content": "scope.problemReporter().referenceMustBeArrayTypeAt(arrayType, this);",
+      "matching_line": -1,
+      "context": "this.resolvedType = ((ArrayBinding) arrayType).elementsType(scope); } else { } }"
+    },
+    "170": {
+      "content": "}",
+      "matching_line": 172,
+      "context": ""
+    },
+    "171": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "scope.problemReporter().referenceMustBeArrayTypeAt(arrayType, this); } TypeBinding positionType = position.resolveTypeExpecting(scope, IntBinding); if (positionType != null) {"
+    },
+    "172": {
+      "content": "TypeBinding positionType = position.resolveTypeExpecting(scope, IntBinding);",
+      "matching_line": -1,
+      "context": "} } if (positionType != null) { position.implicitWidening(IntBinding, positionType);"
+    },
+    "173": {
+      "content": "if (positionType != null) {",
+      "matching_line": -1,
+      "context": "} TypeBinding positionType = position.resolveTypeExpecting(scope, IntBinding); position.implicitWidening(IntBinding, positionType); }"
+    },
+    "174": {
+      "content": "position.implicitWidening(IntBinding, positionType);",
+      "matching_line": -1,
+      "context": "TypeBinding positionType = position.resolveTypeExpecting(scope, IntBinding); if (positionType != null) { } return this.resolvedType;"
+    },
+    "175": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "if (positionType != null) { position.implicitWidening(IntBinding, positionType); return this.resolvedType; }"
+    },
+    "176": {
+      "content": "return this.resolvedType;",
+      "matching_line": -1,
+      "context": "position.implicitWidening(IntBinding, positionType); } } "
+    },
+    "177": {
+      "content": "}",
+      "matching_line": 178,
+      "context": ""
+    },
+    "178": {
+      "content": "",
+      "matching_line": 179,
+      "context": ""
+    },
+    "179": {
+      "content": "public String toStringExpression() {",
+      "matching_line": 180,
+      "context": ""
+    },
+    "180": {
+      "content": "",
+      "matching_line": 181,
+      "context": ""
+    },
+    "181": {
+      "content": "return receiver.toStringExpression() + \"[\" //$NON-NLS-1$",
+      "matching_line": 182,
+      "context": ""
+    },
+    "182": {
+      "content": "+position.toStringExpression() + \"]\"; //$NON-NLS-1$",
+      "matching_line": 183,
+      "context": ""
+    },
+    "183": {
+      "content": "}",
+      "matching_line": 184,
+      "context": ""
+    },
+    "184": {
+      "content": "",
+      "matching_line": 185,
+      "context": ""
+    },
+    "185": {
+      "content": "public void traverse(IAbstractSyntaxTreeVisitor visitor, BlockScope scope) {",
+      "matching_line": 186,
+      "context": ""
+    },
+    "186": {
+      "content": "",
+      "matching_line": 187,
+      "context": ""
+    },
+    "187": {
+      "content": "if (visitor.visit(this, scope)) {",
+      "matching_line": 188,
+      "context": ""
+    },
+    "188": {
+      "content": "receiver.traverse(visitor, scope);",
+      "matching_line": 189,
+      "context": ""
+    },
+    "189": {
+      "content": "position.traverse(visitor, scope);",
+      "matching_line": 190,
+      "context": ""
+    },
+    "190": {
+      "content": "}",
+      "matching_line": 191,
+      "context": ""
+    },
+    "191": {
+      "content": "visitor.endVisit(this, scope);",
+      "matching_line": 192,
+      "context": ""
+    },
+    "192": {
+      "content": "}",
+      "matching_line": 193,
+      "context": ""
+    },
+    "193": {
+      "content": "}",
+      "matching_line": 194,
+      "context": ""
+    }
+  }
+}

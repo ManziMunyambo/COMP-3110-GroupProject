@@ -1,0 +1,4 @@
+Evaluation Results for test_files/DirectoryDialog.xml
+Correct Mappings: 3/3
+Accuracy: 100.00%
+Perfect score! :D

@@ -1,0 +1,1516 @@
+{
+  "file_A": {
+    "1": {
+      "content": "/*",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "* (c) Copyright IBM Corp. 2000, 2001.",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "* All Rights Reserved.",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "*/",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "package org.eclipse.jdt.internal.ui.preferences;",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "import java.lang.reflect.InvocationTargetException;",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "import org.eclipse.swt.SWT;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.swt.layout.FillLayout;",
+      "matching_line": -1,
+      "context": " import org.eclipse.swt.SWT; import org.eclipse.swt.widgets.Composite; import org.eclipse.swt.widgets.Control;"
+    },
+    "11": {
+      "content": "import org.eclipse.swt.widgets.Composite;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "12": {
+      "content": "import org.eclipse.swt.widgets.Control;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "13": {
+      "content": "import org.eclipse.swt.widgets.Label;",
+      "matching_line": 12,
+      "context": ""
+    },
+    "14": {
+      "content": "import org.eclipse.swt.widgets.Shell;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "15": {
+      "content": "",
+      "matching_line": 14,
+      "context": ""
+    },
+    "16": {
+      "content": "import org.eclipse.core.resources.IProject;",
+      "matching_line": 15,
+      "context": ""
+    },
+    "17": {
+      "content": "import org.eclipse.core.resources.IWorkspaceRoot;",
+      "matching_line": 16,
+      "context": ""
+    },
+    "18": {
+      "content": "import org.eclipse.core.runtime.CoreException;",
+      "matching_line": 17,
+      "context": ""
+    },
+    "19": {
+      "content": "import org.eclipse.core.runtime.IStatus;",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "import org.eclipse.jface.dialogs.ErrorDialog;",
+      "matching_line": -1,
+      "context": "import org.eclipse.core.runtime.IStatus;  import org.eclipse.jface.dialogs.MessageDialog; import org.eclipse.jface.dialogs.ProgressMonitorDialog;"
+    },
+    "22": {
+      "content": "import org.eclipse.jface.dialogs.MessageDialog;",
+      "matching_line": 21,
+      "context": ""
+    },
+    "23": {
+      "content": "import org.eclipse.jface.dialogs.ProgressMonitorDialog;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "24": {
+      "content": "import org.eclipse.jface.operation.IRunnableWithProgress;",
+      "matching_line": 23,
+      "context": ""
+    },
+    "25": {
+      "content": "",
+      "matching_line": 24,
+      "context": ""
+    },
+    "26": {
+      "content": "import org.eclipse.ui.actions.WorkspaceModifyDelegatingOperation;",
+      "matching_line": 25,
+      "context": ""
+    },
+    "27": {
+      "content": "import org.eclipse.ui.dialogs.PropertyPage;",
+      "matching_line": 26,
+      "context": ""
+    },
+    "28": {
+      "content": "import org.eclipse.ui.help.DialogPageContextComputer;",
+      "matching_line": 27,
+      "context": ""
+    },
+    "29": {
+      "content": "import org.eclipse.ui.help.WorkbenchHelp;",
+      "matching_line": 28,
+      "context": ""
+    },
+    "30": {
+      "content": "",
+      "matching_line": 29,
+      "context": ""
+    },
+    "31": {
+      "content": "import org.eclipse.jdt.core.IJavaProject;",
+      "matching_line": 31,
+      "context": ""
+    },
+    "32": {
+      "content": "import org.eclipse.jdt.core.JavaCore;",
+      "matching_line": 32,
+      "context": ""
+    },
+    "33": {
+      "content": "",
+      "matching_line": 33,
+      "context": ""
+    },
+    "34": {
+      "content": "import org.eclipse.jdt.internal.ui.IJavaHelpContextIds;",
+      "matching_line": 34,
+      "context": ""
+    },
+    "35": {
+      "content": "import org.eclipse.jdt.internal.ui.JavaPlugin;",
+      "matching_line": 35,
+      "context": ""
+    },
+    "36": {
+      "content": "import org.eclipse.jdt.internal.ui.dialogs.IStatusChangeListener;",
+      "matching_line": 37,
+      "context": ""
+    },
+    "37": {
+      "content": "import org.eclipse.jdt.internal.ui.dialogs.StatusTool;",
+      "matching_line": 38,
+      "context": ""
+    },
+    "38": {
+      "content": "import org.eclipse.jdt.internal.ui.util.ExceptionHandler;",
+      "matching_line": 39,
+      "context": ""
+    },
+    "39": {
+      "content": "import org.eclipse.jdt.internal.ui.wizards.buildpaths.BuildPathsBlock;",
+      "matching_line": 40,
+      "context": ""
+    },
+    "40": {
+      "content": "import org.eclipse.jdt.internal.ui.JavaUIMessages;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jdt.internal.ui.util.ExceptionHandler; import org.eclipse.jdt.internal.ui.wizards.buildpaths.BuildPathsBlock;  public class BuildPathsPropertyPage extends PropertyPage implements IStatusChangeListener {"
+    },
+    "41": {
+      "content": "",
+      "matching_line": 41,
+      "context": ""
+    },
+    "42": {
+      "content": "public class BuildPathsPropertyPage extends PropertyPage implements IStatusChangeListener {",
+      "matching_line": 45,
+      "context": ""
+    },
+    "43": {
+      "content": "",
+      "matching_line": 46,
+      "context": ""
+    },
+    "44": {
+      "content": "private BuildPathsBlock fBuildPathsBlock;",
+      "matching_line": 47,
+      "context": ""
+    },
+    "45": {
+      "content": "private Composite fNoJavaProjectComposite;",
+      "matching_line": -1,
+      "context": " private BuildPathsBlock fBuildPathsBlock;  protected Control createContents(Composite parent) {"
+    },
+    "46": {
+      "content": "",
+      "matching_line": 48,
+      "context": ""
+    },
+    "47": {
+      "content": "protected Control createContents(Composite parent) {",
+      "matching_line": 52,
+      "context": ""
+    },
+    "48": {
+      "content": "// ensure the page has no special buttons",
+      "matching_line": 55,
+      "context": ""
+    },
+    "49": {
+      "content": "noDefaultAndApplyButton();",
+      "matching_line": 56,
+      "context": ""
+    },
+    "50": {
+      "content": "",
+      "matching_line": 57,
+      "context": ""
+    },
+    "51": {
+      "content": "Composite composite= new Composite(parent, SWT.NONE);",
+      "matching_line": -1,
+      "context": "noDefaultAndApplyButton();  composite.setLayout(new FillLayout()); IProject project= getProject();"
+    },
+    "52": {
+      "content": "composite.setLayout(new FillLayout());",
+      "matching_line": -1,
+      "context": " Composite composite= new Composite(parent, SWT.NONE); IProject project= getProject(); if (!project.isOpen()) {"
+    },
+    "53": {
+      "content": "IProject project= getProject();",
+      "matching_line": 58,
+      "context": ""
+    },
+    "54": {
+      "content": "if (!project.isOpen()) {",
+      "matching_line": -1,
+      "context": "composite.setLayout(new FillLayout()); IProject project= getProject(); createForClosedProject(composite); } else if (!isJavaProject(project)) {"
+    },
+    "55": {
+      "content": "createForClosedProject(composite);",
+      "matching_line": -1,
+      "context": "IProject project= getProject(); if (!project.isOpen()) { } else if (!isJavaProject(project)) { createWithoutJava(composite);"
+    },
+    "56": {
+      "content": "} else if (!isJavaProject(project)) {",
+      "matching_line": -1,
+      "context": "if (!project.isOpen()) { createForClosedProject(composite); createWithoutJava(composite); } else {"
+    },
+    "57": {
+      "content": "createWithoutJava(composite);",
+      "matching_line": -1,
+      "context": "createForClosedProject(composite); } else if (!isJavaProject(project)) { } else { createWithJava(composite);"
+    },
+    "58": {
+      "content": "} else {",
+      "matching_line": 63,
+      "context": ""
+    },
+    "59": {
+      "content": "createWithJava(composite);",
+      "matching_line": -1,
+      "context": "createWithoutJava(composite); } else { } fNoJavaProjectComposite= composite;"
+    },
+    "60": {
+      "content": "}",
+      "matching_line": 65,
+      "context": ""
+    },
+    "61": {
+      "content": "fNoJavaProjectComposite= composite;",
+      "matching_line": -1,
+      "context": "createWithJava(composite); }  WorkbenchHelp.setHelp(parent, new DialogPageContextComputer(this, IJavaHelpContextIds.BUILD_PATH_PROPERTY_PAGE));"
+    },
+    "62": {
+      "content": "",
+      "matching_line": -1,
+      "context": "} fNoJavaProjectComposite= composite; WorkbenchHelp.setHelp(parent, new DialogPageContextComputer(this, IJavaHelpContextIds.BUILD_PATH_PROPERTY_PAGE)); return composite;"
+    },
+    "63": {
+      "content": "WorkbenchHelp.setHelp(parent, new DialogPageContextComputer(this, IJavaHelpContextIds.BUILD_PATH_PROPERTY_PAGE));",
+      "matching_line": -1,
+      "context": "fNoJavaProjectComposite= composite;  return composite; }"
+    },
+    "64": {
+      "content": "return composite;",
+      "matching_line": -1,
+      "context": " WorkbenchHelp.setHelp(parent, new DialogPageContextComputer(this, IJavaHelpContextIds.BUILD_PATH_PROPERTY_PAGE)); } "
+    },
+    "65": {
+      "content": "}",
+      "matching_line": 66,
+      "context": ""
+    },
+    "66": {
+      "content": "",
+      "matching_line": 67,
+      "context": ""
+    },
+    "67": {
+      "content": "private void createWithJava(Composite parent) {",
+      "matching_line": -1,
+      "context": "}  IWorkspaceRoot root= JavaPlugin.getWorkspace().getRoot(); fBuildPathsBlock= new BuildPathsBlock(root, this, false);"
+    },
+    "68": {
+      "content": "IWorkspaceRoot root= JavaPlugin.getWorkspace().getRoot();",
+      "matching_line": 72,
+      "context": ""
+    },
+    "69": {
+      "content": "fBuildPathsBlock= new BuildPathsBlock(root, this, false);",
+      "matching_line": 73,
+      "context": ""
+    },
+    "70": {
+      "content": "fBuildPathsBlock.createControl(parent);",
+      "matching_line": -1,
+      "context": "IWorkspaceRoot root= JavaPlugin.getWorkspace().getRoot(); fBuildPathsBlock= new BuildPathsBlock(root, this, false); fBuildPathsBlock.init(getProject(), false); }"
+    },
+    "71": {
+      "content": "fBuildPathsBlock.init(getProject(), false);",
+      "matching_line": -1,
+      "context": "fBuildPathsBlock= new BuildPathsBlock(root, this, false); fBuildPathsBlock.createControl(parent); } "
+    },
+    "72": {
+      "content": "}",
+      "matching_line": 76,
+      "context": ""
+    },
+    "73": {
+      "content": "",
+      "matching_line": 77,
+      "context": ""
+    },
+    "74": {
+      "content": "private void createWithoutJava(Composite parent) {",
+      "matching_line": -1,
+      "context": "}  Label label= new Label(parent, SWT.LEFT); label.setText(JavaUIMessages.getString(\"BuildPathspropertyPage.notJava\")); //$NON-NLS-1$"
+    },
+    "75": {
+      "content": "Label label= new Label(parent, SWT.LEFT);",
+      "matching_line": 82,
+      "context": ""
+    },
+    "76": {
+      "content": "label.setText(JavaUIMessages.getString(\"BuildPathspropertyPage.notJava\")); //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "private void createWithoutJava(Composite parent) { Label label= new Label(parent, SWT.LEFT); label.setFont(parent.getFont()); "
+    },
+    "77": {
+      "content": "label.setFont(parent.getFont());",
+      "matching_line": -1,
+      "context": "Label label= new Label(parent, SWT.LEFT); label.setText(JavaUIMessages.getString(\"BuildPathspropertyPage.notJava\")); //$NON-NLS-1$  fBuildPathsBlock= null;"
+    },
+    "78": {
+      "content": "",
+      "matching_line": 84,
+      "context": ""
+    },
+    "79": {
+      "content": "fBuildPathsBlock= null;",
+      "matching_line": 85,
+      "context": ""
+    },
+    "80": {
+      "content": "setValid(true);",
+      "matching_line": 86,
+      "context": ""
+    },
+    "81": {
+      "content": "}",
+      "matching_line": 88,
+      "context": ""
+    },
+    "82": {
+      "content": "",
+      "matching_line": 89,
+      "context": ""
+    },
+    "83": {
+      "content": "private void createForClosedProject(Composite parent) {",
+      "matching_line": -1,
+      "context": "}  Label label= new Label(parent, SWT.LEFT); label.setText(JavaUIMessages.getString(\"BuildPathspropertyPage.closed\")); //$NON-NLS-1$"
+    },
+    "84": {
+      "content": "Label label= new Label(parent, SWT.LEFT);",
+      "matching_line": 94,
+      "context": ""
+    },
+    "85": {
+      "content": "label.setText(JavaUIMessages.getString(\"BuildPathspropertyPage.closed\")); //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "private void createForClosedProject(Composite parent) { Label label= new Label(parent, SWT.LEFT); label.setFont(parent.getFont()); "
+    },
+    "86": {
+      "content": "label.setFont(parent.getFont());",
+      "matching_line": -1,
+      "context": "Label label= new Label(parent, SWT.LEFT); label.setText(JavaUIMessages.getString(\"BuildPathspropertyPage.closed\")); //$NON-NLS-1$  fBuildPathsBlock= null;"
+    },
+    "87": {
+      "content": "",
+      "matching_line": 96,
+      "context": ""
+    },
+    "88": {
+      "content": "fBuildPathsBlock= null;",
+      "matching_line": 97,
+      "context": ""
+    },
+    "89": {
+      "content": "setValid(true);",
+      "matching_line": 98,
+      "context": ""
+    },
+    "90": {
+      "content": "}",
+      "matching_line": 100,
+      "context": ""
+    },
+    "91": {
+      "content": "",
+      "matching_line": 101,
+      "context": ""
+    },
+    "92": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "}  * @see IPreferencePage#performOk */"
+    },
+    "93": {
+      "content": "* @see IPreferencePage#performOk",
+      "matching_line": 123,
+      "context": ""
+    },
+    "94": {
+      "content": "*/",
+      "matching_line": 124,
+      "context": ""
+    },
+    "95": {
+      "content": "public boolean performOk() {",
+      "matching_line": 125,
+      "context": ""
+    },
+    "96": {
+      "content": "if (fBuildPathsBlock != null) {",
+      "matching_line": 126,
+      "context": ""
+    },
+    "97": {
+      "content": "fBuildPathsBlock.init(getProject(), false);",
+      "matching_line": 127,
+      "context": ""
+    },
+    "98": {
+      "content": "IRunnableWithProgress runnable= fBuildPathsBlock.getRunnable();",
+      "matching_line": 128,
+      "context": ""
+    },
+    "99": {
+      "content": "",
+      "matching_line": 129,
+      "context": ""
+    },
+    "100": {
+      "content": "IRunnableWithProgress op= new WorkspaceModifyDelegatingOperation(runnable);",
+      "matching_line": 130,
+      "context": ""
+    },
+    "101": {
+      "content": "Shell shell= getControl().getShell();",
+      "matching_line": 131,
+      "context": ""
+    },
+    "102": {
+      "content": "try {",
+      "matching_line": 132,
+      "context": ""
+    },
+    "103": {
+      "content": "new ProgressMonitorDialog(shell).run(true, true, op);",
+      "matching_line": 133,
+      "context": ""
+    },
+    "104": {
+      "content": "} catch (InvocationTargetException e) {",
+      "matching_line": 134,
+      "context": ""
+    },
+    "105": {
+      "content": "if (!ExceptionHandler.handle(e.getTargetException(), shell, JavaUIMessages.getString(\"BuildPathspropertyPage.errorTitle\"),  //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "new ProgressMonitorDialog(shell).run(true, true, op); } catch (InvocationTargetException e) { JavaUIMessages.getString(\"BuildPathspropertyPage.errorMessage\"))) { //$NON-NLS-1$ MessageDialog.openError(shell, JavaUIMessages.getString(\"BuildPathspropertyPage.error\"), e.getMessage()); //$NON-NLS-1$"
+    },
+    "106": {
+      "content": "JavaUIMessages.getString(\"BuildPathspropertyPage.errorMessage\"))) { //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "} catch (InvocationTargetException e) { if (!ExceptionHandler.handle(e.getTargetException(), shell, JavaUIMessages.getString(\"BuildPathspropertyPage.errorTitle\"),  //$NON-NLS-1$ MessageDialog.openError(shell, JavaUIMessages.getString(\"BuildPathspropertyPage.error\"), e.getMessage()); //$NON-NLS-1$ }"
+    },
+    "107": {
+      "content": "MessageDialog.openError(shell, JavaUIMessages.getString(\"BuildPathspropertyPage.error\"), e.getMessage()); //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "if (!ExceptionHandler.handle(e.getTargetException(), shell, JavaUIMessages.getString(\"BuildPathspropertyPage.errorTitle\"),  //$NON-NLS-1$ JavaUIMessages.getString(\"BuildPathspropertyPage.errorMessage\"))) { //$NON-NLS-1$ } return false;"
+    },
+    "108": {
+      "content": "}",
+      "matching_line": 140,
+      "context": ""
+    },
+    "109": {
+      "content": "return false;",
+      "matching_line": 141,
+      "context": ""
+    },
+    "110": {
+      "content": "} catch (InterruptedException e) {",
+      "matching_line": 142,
+      "context": ""
+    },
+    "111": {
+      "content": "return false;",
+      "matching_line": 144,
+      "context": ""
+    },
+    "112": {
+      "content": "}",
+      "matching_line": 145,
+      "context": ""
+    },
+    "113": {
+      "content": "}",
+      "matching_line": 146,
+      "context": ""
+    },
+    "114": {
+      "content": "return true;",
+      "matching_line": 147,
+      "context": ""
+    },
+    "115": {
+      "content": "}",
+      "matching_line": 148,
+      "context": ""
+    },
+    "116": {
+      "content": "",
+      "matching_line": 149,
+      "context": ""
+    },
+    "117": {
+      "content": "private IProject getProject() {",
+      "matching_line": -1,
+      "context": "}  Object element= getElement(); if (element instanceof IProject) {"
+    },
+    "118": {
+      "content": "Object element= getElement();",
+      "matching_line": -1,
+      "context": " private IProject getProject() { if (element instanceof IProject) { return (IProject)element;"
+    },
+    "119": {
+      "content": "if (element instanceof IProject) {",
+      "matching_line": -1,
+      "context": "private IProject getProject() { Object element= getElement(); return (IProject)element; } else if (element instanceof IJavaProject) {"
+    },
+    "120": {
+      "content": "return (IProject)element;",
+      "matching_line": -1,
+      "context": "Object element= getElement(); if (element instanceof IProject) { } else if (element instanceof IJavaProject) { return ((IJavaProject)element).getProject();"
+    },
+    "121": {
+      "content": "} else if (element instanceof IJavaProject) {",
+      "matching_line": -1,
+      "context": "if (element instanceof IProject) { return (IProject)element; return ((IJavaProject)element).getProject(); }"
+    },
+    "122": {
+      "content": "return ((IJavaProject)element).getProject();",
+      "matching_line": -1,
+      "context": "return (IProject)element; } else if (element instanceof IJavaProject) { } return null;"
+    },
+    "123": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} else if (element instanceof IJavaProject) { return ((IJavaProject)element).getProject(); return null; }"
+    },
+    "124": {
+      "content": "return null;",
+      "matching_line": -1,
+      "context": "return ((IJavaProject)element).getProject(); } } "
+    },
+    "125": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} return null;  private boolean isJavaProject(IProject proj) {"
+    },
+    "126": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return null; } private boolean isJavaProject(IProject proj) { try {"
+    },
+    "127": {
+      "content": "private boolean isJavaProject(IProject proj) {",
+      "matching_line": -1,
+      "context": "}  try { return proj.hasNature(JavaCore.NATURE_ID);"
+    },
+    "128": {
+      "content": "try {",
+      "matching_line": -1,
+      "context": " private boolean isJavaProject(IProject proj) { return proj.hasNature(JavaCore.NATURE_ID); } catch (CoreException e) {"
+    },
+    "129": {
+      "content": "return proj.hasNature(JavaCore.NATURE_ID);",
+      "matching_line": -1,
+      "context": "private boolean isJavaProject(IProject proj) { try { } catch (CoreException e) { ErrorDialog.openError(getControl().getShell(), JavaUIMessages.getString(\"BuildPathspropertyPage.error\"), null, e.getStatus()); //$NON-NLS-1$"
+    },
+    "130": {
+      "content": "} catch (CoreException e) {",
+      "matching_line": -1,
+      "context": "try { return proj.hasNature(JavaCore.NATURE_ID); ErrorDialog.openError(getControl().getShell(), JavaUIMessages.getString(\"BuildPathspropertyPage.error\"), null, e.getStatus()); //$NON-NLS-1$ }"
+    },
+    "131": {
+      "content": "ErrorDialog.openError(getControl().getShell(), JavaUIMessages.getString(\"BuildPathspropertyPage.error\"), null, e.getStatus()); //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "return proj.hasNature(JavaCore.NATURE_ID); } catch (CoreException e) { } return false;"
+    },
+    "132": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} catch (CoreException e) { ErrorDialog.openError(getControl().getShell(), JavaUIMessages.getString(\"BuildPathspropertyPage.error\"), null, e.getStatus()); //$NON-NLS-1$ return false; }"
+    },
+    "133": {
+      "content": "return false;",
+      "matching_line": -1,
+      "context": "ErrorDialog.openError(getControl().getShell(), JavaUIMessages.getString(\"BuildPathspropertyPage.error\"), null, e.getStatus()); //$NON-NLS-1$ } } "
+    },
+    "134": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} return false;  "
+    },
+    "135": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return false; }  // ------- IStatusChangeListener --------"
+    },
+    "136": {
+      "content": "",
+      "matching_line": -1,
+      "context": "}  // ------- IStatusChangeListener -------- "
+    },
+    "137": {
+      "content": "// ------- IStatusChangeListener --------",
+      "matching_line": -1,
+      "context": "   public void statusChanged(IStatus status) {"
+    },
+    "138": {
+      "content": "",
+      "matching_line": -1,
+      "context": " // ------- IStatusChangeListener -------- public void statusChanged(IStatus status) { setValid(!status.matches(IStatus.ERROR));"
+    },
+    "139": {
+      "content": "public void statusChanged(IStatus status) {",
+      "matching_line": 153,
+      "context": ""
+    },
+    "140": {
+      "content": "setValid(!status.matches(IStatus.ERROR));",
+      "matching_line": 154,
+      "context": ""
+    },
+    "141": {
+      "content": "StatusTool.applyToStatusLine(this, status);",
+      "matching_line": 155,
+      "context": ""
+    },
+    "142": {
+      "content": "}",
+      "matching_line": 156,
+      "context": ""
+    },
+    "143": {
+      "content": "",
+      "matching_line": 157,
+      "context": ""
+    },
+    "144": {
+      "content": "}",
+      "matching_line": 158,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "/*",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "* (c) Copyright IBM Corp. 2000, 2001.",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "* All Rights Reserved.",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "*/",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "package org.eclipse.jdt.internal.ui.preferences;",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "import java.lang.reflect.InvocationTargetException;",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "import org.eclipse.swt.SWT;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.swt.widgets.Composite;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "11": {
+      "content": "import org.eclipse.swt.widgets.Control;",
+      "matching_line": 12,
+      "context": ""
+    },
+    "12": {
+      "content": "import org.eclipse.swt.widgets.Label;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "13": {
+      "content": "import org.eclipse.swt.widgets.Shell;",
+      "matching_line": 14,
+      "context": ""
+    },
+    "14": {
+      "content": "",
+      "matching_line": 15,
+      "context": ""
+    },
+    "15": {
+      "content": "import org.eclipse.core.resources.IProject;",
+      "matching_line": 16,
+      "context": ""
+    },
+    "16": {
+      "content": "import org.eclipse.core.resources.IWorkspaceRoot;",
+      "matching_line": 17,
+      "context": ""
+    },
+    "17": {
+      "content": "import org.eclipse.core.runtime.CoreException;",
+      "matching_line": 18,
+      "context": ""
+    },
+    "18": {
+      "content": "import org.eclipse.core.runtime.IAdaptable;",
+      "matching_line": -1,
+      "context": "import org.eclipse.core.resources.IWorkspaceRoot; import org.eclipse.core.runtime.CoreException; import org.eclipse.core.runtime.IStatus; "
+    },
+    "19": {
+      "content": "import org.eclipse.core.runtime.IStatus;",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "import org.eclipse.jface.dialogs.MessageDialog;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "22": {
+      "content": "import org.eclipse.jface.dialogs.ProgressMonitorDialog;",
+      "matching_line": 23,
+      "context": ""
+    },
+    "23": {
+      "content": "import org.eclipse.jface.operation.IRunnableWithProgress;",
+      "matching_line": 24,
+      "context": ""
+    },
+    "24": {
+      "content": "",
+      "matching_line": 25,
+      "context": ""
+    },
+    "25": {
+      "content": "import org.eclipse.ui.actions.WorkspaceModifyDelegatingOperation;",
+      "matching_line": 26,
+      "context": ""
+    },
+    "26": {
+      "content": "import org.eclipse.ui.dialogs.PropertyPage;",
+      "matching_line": 27,
+      "context": ""
+    },
+    "27": {
+      "content": "import org.eclipse.ui.help.DialogPageContextComputer;",
+      "matching_line": 28,
+      "context": ""
+    },
+    "28": {
+      "content": "import org.eclipse.ui.help.WorkbenchHelp;",
+      "matching_line": 29,
+      "context": ""
+    },
+    "29": {
+      "content": "",
+      "matching_line": 30,
+      "context": ""
+    },
+    "30": {
+      "content": "import org.eclipse.jdt.core.IJavaElement;",
+      "matching_line": -1,
+      "context": "import org.eclipse.ui.help.WorkbenchHelp;  import org.eclipse.jdt.core.IJavaProject; import org.eclipse.jdt.core.JavaCore;"
+    },
+    "31": {
+      "content": "import org.eclipse.jdt.core.IJavaProject;",
+      "matching_line": 31,
+      "context": ""
+    },
+    "32": {
+      "content": "import org.eclipse.jdt.core.JavaCore;",
+      "matching_line": 32,
+      "context": ""
+    },
+    "33": {
+      "content": "",
+      "matching_line": 33,
+      "context": ""
+    },
+    "34": {
+      "content": "import org.eclipse.jdt.internal.ui.IJavaHelpContextIds;",
+      "matching_line": 34,
+      "context": ""
+    },
+    "35": {
+      "content": "import org.eclipse.jdt.internal.ui.JavaPlugin;",
+      "matching_line": 35,
+      "context": ""
+    },
+    "36": {
+      "content": "import org.eclipse.jdt.internal.ui.JavaUIMessages;",
+      "matching_line": -1,
+      "context": "import org.eclipse.jdt.internal.ui.IJavaHelpContextIds; import org.eclipse.jdt.internal.ui.JavaPlugin; import org.eclipse.jdt.internal.ui.dialogs.IStatusChangeListener; import org.eclipse.jdt.internal.ui.dialogs.StatusTool;"
+    },
+    "37": {
+      "content": "import org.eclipse.jdt.internal.ui.dialogs.IStatusChangeListener;",
+      "matching_line": 36,
+      "context": ""
+    },
+    "38": {
+      "content": "import org.eclipse.jdt.internal.ui.dialogs.StatusTool;",
+      "matching_line": 37,
+      "context": ""
+    },
+    "39": {
+      "content": "import org.eclipse.jdt.internal.ui.util.ExceptionHandler;",
+      "matching_line": 38,
+      "context": ""
+    },
+    "40": {
+      "content": "import org.eclipse.jdt.internal.ui.wizards.buildpaths.BuildPathsBlock;",
+      "matching_line": 39,
+      "context": ""
+    },
+    "41": {
+      "content": "",
+      "matching_line": 41,
+      "context": ""
+    },
+    "42": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "import org.eclipse.jdt.internal.ui.wizards.buildpaths.BuildPathsBlock;  * Property page for configuring the Java build path */"
+    },
+    "43": {
+      "content": "* Property page for configuring the Java build path",
+      "matching_line": -1,
+      "context": " /** */ public class BuildPathsPropertyPage extends PropertyPage implements IStatusChangeListener {"
+    },
+    "44": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * Property page for configuring the Java build path public class BuildPathsPropertyPage extends PropertyPage implements IStatusChangeListener { "
+    },
+    "45": {
+      "content": "public class BuildPathsPropertyPage extends PropertyPage implements IStatusChangeListener {",
+      "matching_line": 42,
+      "context": ""
+    },
+    "46": {
+      "content": "",
+      "matching_line": 43,
+      "context": ""
+    },
+    "47": {
+      "content": "private BuildPathsBlock fBuildPathsBlock;",
+      "matching_line": 44,
+      "context": ""
+    },
+    "48": {
+      "content": "",
+      "matching_line": 46,
+      "context": ""
+    },
+    "49": {
+      "content": "/*",
+      "matching_line": -1,
+      "context": "private BuildPathsBlock fBuildPathsBlock;  * @see PreferencePage#createControl(Composite) */"
+    },
+    "50": {
+      "content": "* @see PreferencePage#createControl(Composite)",
+      "matching_line": -1,
+      "context": " /* */ protected Control createContents(Composite parent) {"
+    },
+    "51": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/* * @see PreferencePage#createControl(Composite) protected Control createContents(Composite parent) { WorkbenchHelp.setHelp(parent, new DialogPageContextComputer(this, IJavaHelpContextIds.BUILD_PATH_PROPERTY_PAGE));"
+    },
+    "52": {
+      "content": "protected Control createContents(Composite parent) {",
+      "matching_line": 47,
+      "context": ""
+    },
+    "53": {
+      "content": "WorkbenchHelp.setHelp(parent, new DialogPageContextComputer(this, IJavaHelpContextIds.BUILD_PATH_PROPERTY_PAGE));",
+      "matching_line": -1,
+      "context": "*/ protected Control createContents(Composite parent) {  // ensure the page has no special buttons"
+    },
+    "54": {
+      "content": "",
+      "matching_line": -1,
+      "context": "protected Control createContents(Composite parent) { WorkbenchHelp.setHelp(parent, new DialogPageContextComputer(this, IJavaHelpContextIds.BUILD_PATH_PROPERTY_PAGE)); // ensure the page has no special buttons noDefaultAndApplyButton();"
+    },
+    "55": {
+      "content": "// ensure the page has no special buttons",
+      "matching_line": 48,
+      "context": ""
+    },
+    "56": {
+      "content": "noDefaultAndApplyButton();",
+      "matching_line": 49,
+      "context": ""
+    },
+    "57": {
+      "content": "",
+      "matching_line": 50,
+      "context": ""
+    },
+    "58": {
+      "content": "IProject project= getProject();",
+      "matching_line": 53,
+      "context": ""
+    },
+    "59": {
+      "content": "if (project == null || !isJavaProject(project)) {",
+      "matching_line": -1,
+      "context": " IProject project= getProject(); return createWithoutJava(parent); } else if (!project.isOpen()) {"
+    },
+    "60": {
+      "content": "return createWithoutJava(parent);",
+      "matching_line": -1,
+      "context": "IProject project= getProject(); if (project == null || !isJavaProject(project)) { } else if (!project.isOpen()) { return createForClosedProject(parent);"
+    },
+    "61": {
+      "content": "} else if (!project.isOpen()) {",
+      "matching_line": -1,
+      "context": "if (project == null || !isJavaProject(project)) { return createWithoutJava(parent); return createForClosedProject(parent); } else {"
+    },
+    "62": {
+      "content": "return createForClosedProject(parent);",
+      "matching_line": -1,
+      "context": "return createWithoutJava(parent); } else if (!project.isOpen()) { } else { return createWithJava(parent, project);"
+    },
+    "63": {
+      "content": "} else {",
+      "matching_line": 58,
+      "context": ""
+    },
+    "64": {
+      "content": "return createWithJava(parent, project);",
+      "matching_line": -1,
+      "context": "return createForClosedProject(parent); } else { } }"
+    },
+    "65": {
+      "content": "}",
+      "matching_line": 60,
+      "context": ""
+    },
+    "66": {
+      "content": "}",
+      "matching_line": 65,
+      "context": ""
+    },
+    "67": {
+      "content": "",
+      "matching_line": 66,
+      "context": ""
+    },
+    "68": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "}  * Content for valid projects. */"
+    },
+    "69": {
+      "content": "* Content for valid projects.",
+      "matching_line": -1,
+      "context": " /** */ private Control createWithJava(Composite parent, IProject project) {"
+    },
+    "70": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * Content for valid projects. private Control createWithJava(Composite parent, IProject project) { IWorkspaceRoot root= JavaPlugin.getWorkspace().getRoot();"
+    },
+    "71": {
+      "content": "private Control createWithJava(Composite parent, IProject project) {",
+      "matching_line": -1,
+      "context": "* Content for valid projects. */ IWorkspaceRoot root= JavaPlugin.getWorkspace().getRoot(); fBuildPathsBlock= new BuildPathsBlock(root, this, false);"
+    },
+    "72": {
+      "content": "IWorkspaceRoot root= JavaPlugin.getWorkspace().getRoot();",
+      "matching_line": 68,
+      "context": ""
+    },
+    "73": {
+      "content": "fBuildPathsBlock= new BuildPathsBlock(root, this, false);",
+      "matching_line": 69,
+      "context": ""
+    },
+    "74": {
+      "content": "fBuildPathsBlock.init(project, false);",
+      "matching_line": -1,
+      "context": "IWorkspaceRoot root= JavaPlugin.getWorkspace().getRoot(); fBuildPathsBlock= new BuildPathsBlock(root, this, false); return fBuildPathsBlock.createControl(parent); }"
+    },
+    "75": {
+      "content": "return fBuildPathsBlock.createControl(parent);",
+      "matching_line": -1,
+      "context": "fBuildPathsBlock= new BuildPathsBlock(root, this, false); fBuildPathsBlock.init(project, false); } "
+    },
+    "76": {
+      "content": "}",
+      "matching_line": 72,
+      "context": ""
+    },
+    "77": {
+      "content": "",
+      "matching_line": 73,
+      "context": ""
+    },
+    "78": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "}  * Content for non-Java projects. */"
+    },
+    "79": {
+      "content": "* Content for non-Java projects.",
+      "matching_line": -1,
+      "context": " /** */ private Control createWithoutJava(Composite parent) {"
+    },
+    "80": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * Content for non-Java projects. private Control createWithoutJava(Composite parent) { Label label= new Label(parent, SWT.LEFT);"
+    },
+    "81": {
+      "content": "private Control createWithoutJava(Composite parent) {",
+      "matching_line": -1,
+      "context": "* Content for non-Java projects. */ Label label= new Label(parent, SWT.LEFT); label.setText(JavaUIMessages.getString(\"BuildPathsPropertyPage.no_java_project.message\")); //$NON-NLS-1$"
+    },
+    "82": {
+      "content": "Label label= new Label(parent, SWT.LEFT);",
+      "matching_line": 75,
+      "context": ""
+    },
+    "83": {
+      "content": "label.setText(JavaUIMessages.getString(\"BuildPathsPropertyPage.no_java_project.message\")); //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "private Control createWithoutJava(Composite parent) { Label label= new Label(parent, SWT.LEFT);  fBuildPathsBlock= null;"
+    },
+    "84": {
+      "content": "",
+      "matching_line": 78,
+      "context": ""
+    },
+    "85": {
+      "content": "fBuildPathsBlock= null;",
+      "matching_line": 79,
+      "context": ""
+    },
+    "86": {
+      "content": "setValid(true);",
+      "matching_line": 80,
+      "context": ""
+    },
+    "87": {
+      "content": "return label;",
+      "matching_line": -1,
+      "context": "fBuildPathsBlock= null; setValid(true); } "
+    },
+    "88": {
+      "content": "}",
+      "matching_line": 81,
+      "context": ""
+    },
+    "89": {
+      "content": "",
+      "matching_line": 82,
+      "context": ""
+    },
+    "90": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "}  * Content for closed projects. */"
+    },
+    "91": {
+      "content": "* Content for closed projects.",
+      "matching_line": -1,
+      "context": " /** */ private Control createForClosedProject(Composite parent) {"
+    },
+    "92": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * Content for closed projects. private Control createForClosedProject(Composite parent) { Label label= new Label(parent, SWT.LEFT);"
+    },
+    "93": {
+      "content": "private Control createForClosedProject(Composite parent) {",
+      "matching_line": -1,
+      "context": "* Content for closed projects. */ Label label= new Label(parent, SWT.LEFT); label.setText(JavaUIMessages.getString(\"BuildPathsPropertyPage.closed_project.message\")); //$NON-NLS-1$"
+    },
+    "94": {
+      "content": "Label label= new Label(parent, SWT.LEFT);",
+      "matching_line": 84,
+      "context": ""
+    },
+    "95": {
+      "content": "label.setText(JavaUIMessages.getString(\"BuildPathsPropertyPage.closed_project.message\")); //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "private Control createForClosedProject(Composite parent) { Label label= new Label(parent, SWT.LEFT);  fBuildPathsBlock= null;"
+    },
+    "96": {
+      "content": "",
+      "matching_line": 87,
+      "context": ""
+    },
+    "97": {
+      "content": "fBuildPathsBlock= null;",
+      "matching_line": 88,
+      "context": ""
+    },
+    "98": {
+      "content": "setValid(true);",
+      "matching_line": 89,
+      "context": ""
+    },
+    "99": {
+      "content": "return label;",
+      "matching_line": -1,
+      "context": "fBuildPathsBlock= null; setValid(true); } "
+    },
+    "100": {
+      "content": "}",
+      "matching_line": 90,
+      "context": ""
+    },
+    "101": {
+      "content": "",
+      "matching_line": 91,
+      "context": ""
+    },
+    "102": {
+      "content": "private IProject getProject() {",
+      "matching_line": -1,
+      "context": "}  IAdaptable adaptable= getElement(); if (adaptable != null) {"
+    },
+    "103": {
+      "content": "IAdaptable adaptable= getElement();",
+      "matching_line": -1,
+      "context": " private IProject getProject() { if (adaptable != null) { IJavaElement elem= (IJavaElement) adaptable.getAdapter(IJavaElement.class);"
+    },
+    "104": {
+      "content": "if (adaptable != null) {",
+      "matching_line": -1,
+      "context": "private IProject getProject() { IAdaptable adaptable= getElement(); IJavaElement elem= (IJavaElement) adaptable.getAdapter(IJavaElement.class); if (elem instanceof IJavaProject) {"
+    },
+    "105": {
+      "content": "IJavaElement elem= (IJavaElement) adaptable.getAdapter(IJavaElement.class);",
+      "matching_line": -1,
+      "context": "IAdaptable adaptable= getElement(); if (adaptable != null) { if (elem instanceof IJavaProject) { return ((IJavaProject) elem).getProject();"
+    },
+    "106": {
+      "content": "if (elem instanceof IJavaProject) {",
+      "matching_line": -1,
+      "context": "if (adaptable != null) { IJavaElement elem= (IJavaElement) adaptable.getAdapter(IJavaElement.class); return ((IJavaProject) elem).getProject(); }"
+    },
+    "107": {
+      "content": "return ((IJavaProject) elem).getProject();",
+      "matching_line": -1,
+      "context": "IJavaElement elem= (IJavaElement) adaptable.getAdapter(IJavaElement.class); if (elem instanceof IJavaProject) { } }"
+    },
+    "108": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "if (elem instanceof IJavaProject) { return ((IJavaProject) elem).getProject(); } return null;"
+    },
+    "109": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "return ((IJavaProject) elem).getProject(); } return null; }"
+    },
+    "110": {
+      "content": "return null;",
+      "matching_line": -1,
+      "context": "} } } "
+    },
+    "111": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} return null;  private boolean isJavaProject(IProject proj) {"
+    },
+    "112": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return null; } private boolean isJavaProject(IProject proj) { try {"
+    },
+    "113": {
+      "content": "private boolean isJavaProject(IProject proj) {",
+      "matching_line": -1,
+      "context": "}  try { return proj.hasNature(JavaCore.NATURE_ID);"
+    },
+    "114": {
+      "content": "try {",
+      "matching_line": -1,
+      "context": " private boolean isJavaProject(IProject proj) { return proj.hasNature(JavaCore.NATURE_ID); } catch (CoreException e) {"
+    },
+    "115": {
+      "content": "return proj.hasNature(JavaCore.NATURE_ID);",
+      "matching_line": -1,
+      "context": "private boolean isJavaProject(IProject proj) { try { } catch (CoreException e) { JavaPlugin.log(e);"
+    },
+    "116": {
+      "content": "} catch (CoreException e) {",
+      "matching_line": -1,
+      "context": "try { return proj.hasNature(JavaCore.NATURE_ID); JavaPlugin.log(e); }"
+    },
+    "117": {
+      "content": "JavaPlugin.log(e);",
+      "matching_line": -1,
+      "context": "return proj.hasNature(JavaCore.NATURE_ID); } catch (CoreException e) { } return false;"
+    },
+    "118": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} catch (CoreException e) { JavaPlugin.log(e); return false; }"
+    },
+    "119": {
+      "content": "return false;",
+      "matching_line": -1,
+      "context": "JavaPlugin.log(e); } } "
+    },
+    "120": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} return false;  /*"
+    },
+    "121": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return false; } /* * @see IPreferencePage#performOk"
+    },
+    "122": {
+      "content": "/*",
+      "matching_line": -1,
+      "context": "}  * @see IPreferencePage#performOk */"
+    },
+    "123": {
+      "content": "* @see IPreferencePage#performOk",
+      "matching_line": 93,
+      "context": ""
+    },
+    "124": {
+      "content": "*/",
+      "matching_line": 94,
+      "context": ""
+    },
+    "125": {
+      "content": "public boolean performOk() {",
+      "matching_line": 95,
+      "context": ""
+    },
+    "126": {
+      "content": "if (fBuildPathsBlock != null) {",
+      "matching_line": 96,
+      "context": ""
+    },
+    "127": {
+      "content": "fBuildPathsBlock.init(getProject(), false);",
+      "matching_line": 97,
+      "context": ""
+    },
+    "128": {
+      "content": "IRunnableWithProgress runnable= fBuildPathsBlock.getRunnable();",
+      "matching_line": 98,
+      "context": ""
+    },
+    "129": {
+      "content": "",
+      "matching_line": 99,
+      "context": ""
+    },
+    "130": {
+      "content": "IRunnableWithProgress op= new WorkspaceModifyDelegatingOperation(runnable);",
+      "matching_line": 100,
+      "context": ""
+    },
+    "131": {
+      "content": "Shell shell= getControl().getShell();",
+      "matching_line": 101,
+      "context": ""
+    },
+    "132": {
+      "content": "try {",
+      "matching_line": 102,
+      "context": ""
+    },
+    "133": {
+      "content": "new ProgressMonitorDialog(shell).run(true, true, op);",
+      "matching_line": 103,
+      "context": ""
+    },
+    "134": {
+      "content": "} catch (InvocationTargetException e) {",
+      "matching_line": 104,
+      "context": ""
+    },
+    "135": {
+      "content": "String title= JavaUIMessages.getString(\"BuildPathsPropertyPage.error.title\"); //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "new ProgressMonitorDialog(shell).run(true, true, op); } catch (InvocationTargetException e) { String message= JavaUIMessages.getString(\"BuildPathsPropertyPage.error.message\"); //$NON-NLS-1$ if (!ExceptionHandler.handle(e.getTargetException(), shell, title, message)) {"
+    },
+    "136": {
+      "content": "String message= JavaUIMessages.getString(\"BuildPathsPropertyPage.error.message\"); //$NON-NLS-1$",
+      "matching_line": -1,
+      "context": "} catch (InvocationTargetException e) { String title= JavaUIMessages.getString(\"BuildPathsPropertyPage.error.title\"); //$NON-NLS-1$ if (!ExceptionHandler.handle(e.getTargetException(), shell, title, message)) { JavaPlugin.log(e);"
+    },
+    "137": {
+      "content": "if (!ExceptionHandler.handle(e.getTargetException(), shell, title, message)) {",
+      "matching_line": -1,
+      "context": "String title= JavaUIMessages.getString(\"BuildPathsPropertyPage.error.title\"); //$NON-NLS-1$ String message= JavaUIMessages.getString(\"BuildPathsPropertyPage.error.message\"); //$NON-NLS-1$ JavaPlugin.log(e); MessageDialog.openError(shell, title, e.getMessage());"
+    },
+    "138": {
+      "content": "JavaPlugin.log(e);",
+      "matching_line": -1,
+      "context": "String message= JavaUIMessages.getString(\"BuildPathsPropertyPage.error.message\"); //$NON-NLS-1$ if (!ExceptionHandler.handle(e.getTargetException(), shell, title, message)) { MessageDialog.openError(shell, title, e.getMessage()); }"
+    },
+    "139": {
+      "content": "MessageDialog.openError(shell, title, e.getMessage());",
+      "matching_line": -1,
+      "context": "if (!ExceptionHandler.handle(e.getTargetException(), shell, title, message)) { JavaPlugin.log(e); } return false;"
+    },
+    "140": {
+      "content": "}",
+      "matching_line": 108,
+      "context": ""
+    },
+    "141": {
+      "content": "return false;",
+      "matching_line": 109,
+      "context": ""
+    },
+    "142": {
+      "content": "} catch (InterruptedException e) {",
+      "matching_line": 110,
+      "context": ""
+    },
+    "143": {
+      "content": "// cancelled",
+      "matching_line": -1,
+      "context": "return false; } catch (InterruptedException e) { return false; }"
+    },
+    "144": {
+      "content": "return false;",
+      "matching_line": 111,
+      "context": ""
+    },
+    "145": {
+      "content": "}",
+      "matching_line": 112,
+      "context": ""
+    },
+    "146": {
+      "content": "}",
+      "matching_line": 113,
+      "context": ""
+    },
+    "147": {
+      "content": "return true;",
+      "matching_line": 114,
+      "context": ""
+    },
+    "148": {
+      "content": "}",
+      "matching_line": 115,
+      "context": ""
+    },
+    "149": {
+      "content": "",
+      "matching_line": 116,
+      "context": ""
+    },
+    "150": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "}  * @see IStatusChangeListener#statusChanged */"
+    },
+    "151": {
+      "content": "* @see IStatusChangeListener#statusChanged",
+      "matching_line": -1,
+      "context": " /** */ public void statusChanged(IStatus status) {"
+    },
+    "152": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * @see IStatusChangeListener#statusChanged public void statusChanged(IStatus status) { setValid(!status.matches(IStatus.ERROR));"
+    },
+    "153": {
+      "content": "public void statusChanged(IStatus status) {",
+      "matching_line": 139,
+      "context": ""
+    },
+    "154": {
+      "content": "setValid(!status.matches(IStatus.ERROR));",
+      "matching_line": 140,
+      "context": ""
+    },
+    "155": {
+      "content": "StatusTool.applyToStatusLine(this, status);",
+      "matching_line": 141,
+      "context": ""
+    },
+    "156": {
+      "content": "}",
+      "matching_line": 142,
+      "context": ""
+    },
+    "157": {
+      "content": "",
+      "matching_line": 143,
+      "context": ""
+    },
+    "158": {
+      "content": "}",
+      "matching_line": 144,
+      "context": ""
+    }
+  }
+}

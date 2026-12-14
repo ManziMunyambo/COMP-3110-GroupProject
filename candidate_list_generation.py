@@ -1,3 +1,9 @@
+#* potential accuracy issue: already match lines that take p place in the top 5 candidat list, pushing out valid condidates
+#* seems like there is a bug with missing context, we need to modify the following way:
+#*  both available: 60% content, 40% content
+#*  one missing: 100% content
+#*  both missing: 100% content
+
 #This file defines methods to use with simhashing and hamming distance
 #Note: the final method, create_full_candidate_list, will be the one called externally to create the full candidate list
     # All other functions are helper functions to get to the final candidate list
@@ -50,6 +56,10 @@ def candidate_pairings_one_line(lineA_values, FileB, candidate_length, threshold
     top_candidates = {}
     #For each line passed for file B:
     for line_num, line_data in FileB.items():
+        # Skip lines already matched by diff
+        if line_data["matching_line"] != -1:
+            continue
+
         #Calculate the line's simhash
         simhash_lineB = calculate_simhash(line_data["content"])
         # Calculate the line's context simhash    
@@ -82,27 +92,22 @@ def candidate_pairings_one_line(lineA_values, FileB, candidate_length, threshold
 def generate_candidate_list(FileA, FileB, num_candidates, threshold):
     #Define dictionary that will hold all candidate lists
     total_candidate_list = {}
-    #Filter FileB's lines to include only those which have not been matched
-    filtered_FileB = {
-        line_num: line_data
-        for line_num, line_data in FileB.items()
-        if line_data.get("matching_line") == -1
-    }
     # Iterate through each line in File A
     for line_num, line_data in FileA.items():
         #Call candidate_pairing_one_line for lines which have not yet been matched - returns candidates for that line in File A
         if FileA[line_num]["matching_line"] == -1:
+            # print(line_num)
             #Creat the entry in the dictionary
             if line_num not in total_candidate_list:
                 total_candidate_list[line_num] = {"content":"",
                                                 "context":"",
                                                 "candidate_list":{}
                                                 }
-            candidates = candidate_pairings_one_line(line_data, filtered_FileB, num_candidates, threshold)
+            candidates = candidate_pairings_one_line(line_data, FileB, num_candidates, threshold)
+            # print(candidates)
             #Convert the candidates into the proper dictionary format and add to the total candidates dictionary
             total_candidate_list[line_num]["content"] = FileA[line_num]["content"]
             total_candidate_list[line_num]["context"] = FileA[line_num]["context"]
             total_candidate_list[line_num]["candidate_list"] = candidates
     #Return the full candidate list
-    print(total_candidate_list)
     return total_candidate_list

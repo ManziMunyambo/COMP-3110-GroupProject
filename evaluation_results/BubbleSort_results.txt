@@ -1,0 +1,6 @@
+Evaluation Results for data/dataset/BubbleSort.xml
+Correct Mappings: 10/11
+Accuracy: 90.91%
+
+Errors:
+Old 13: Expected 16, Got -1

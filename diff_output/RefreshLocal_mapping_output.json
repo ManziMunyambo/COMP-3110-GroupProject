@@ -1,0 +1,921 @@
+{
+  "file_A": {
+    "1": {
+      "content": "package org.eclipse.ant.core;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "3": {
+      "content": "import org.eclipse.core.resources.*;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "4": {
+      "content": "import org.eclipse.core.runtime.CoreException;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "5": {
+      "content": "import org.eclipse.core.runtime.Path;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "6": {
+      "content": "import java.util.Vector;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "7": {
+      "content": "import org.apache.tools.ant.*;",
+      "matching_line": 12,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.apache.tools.ant.types.PatternSet;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "9": {
+      "content": "",
+      "matching_line": 14,
+      "context": ""
+    },
+    "10": {
+      "content": "public class RefreshLocal extends Task {",
+      "matching_line": 15,
+      "context": ""
+    },
+    "11": {
+      "content": "protected IResource resource;",
+      "matching_line": 16,
+      "context": ""
+    },
+    "12": {
+      "content": "protected int depth= IResource.DEPTH_INFINITE;",
+      "matching_line": -1,
+      "context": "public class RefreshLocal extends Task { protected IResource resource; protected PatternSet patternSet= new PatternSet(); protected boolean useDefaultExcludes= true;"
+    },
+    "13": {
+      "content": "protected PatternSet patternSet= new PatternSet();",
+      "matching_line": -1,
+      "context": "protected IResource resource; protected int depth= IResource.DEPTH_INFINITE; protected boolean useDefaultExcludes= true; private IWorkspaceRoot root= ResourcesPlugin.getWorkspace().getRoot();"
+    },
+    "14": {
+      "content": "protected boolean useDefaultExcludes= true;",
+      "matching_line": -1,
+      "context": "protected int depth= IResource.DEPTH_INFINITE; protected PatternSet patternSet= new PatternSet(); private IWorkspaceRoot root= ResourcesPlugin.getWorkspace().getRoot(); public RefreshLocal() {"
+    },
+    "15": {
+      "content": "private IWorkspaceRoot root= ResourcesPlugin.getWorkspace().getRoot();",
+      "matching_line": -1,
+      "context": "protected PatternSet patternSet= new PatternSet(); protected boolean useDefaultExcludes= true; public RefreshLocal() { super();"
+    },
+    "16": {
+      "content": "public RefreshLocal() {",
+      "matching_line": 20,
+      "context": ""
+    },
+    "17": {
+      "content": "super();",
+      "matching_line": 21,
+      "context": ""
+    },
+    "18": {
+      "content": "}",
+      "matching_line": 22,
+      "context": ""
+    },
+    "19": {
+      "content": "/**",
+      "matching_line": 24,
+      "context": ""
+    },
+    "20": {
+      "content": "* add a name entry on the exclude list",
+      "matching_line": -1,
+      "context": "} /** */ public PatternSet.NameEntry createExclude() {"
+    },
+    "21": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * add a name entry on the exclude list public PatternSet.NameEntry createExclude() { return patternSet.createExclude();"
+    },
+    "22": {
+      "content": "public PatternSet.NameEntry createExclude() {",
+      "matching_line": -1,
+      "context": "* add a name entry on the exclude list */ return patternSet.createExclude(); }"
+    },
+    "23": {
+      "content": "return patternSet.createExclude();",
+      "matching_line": -1,
+      "context": "*/ public PatternSet.NameEntry createExclude() { } /**"
+    },
+    "24": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "public PatternSet.NameEntry createExclude() { return patternSet.createExclude(); /** * add a name entry on the include list"
+    },
+    "25": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "return patternSet.createExclude(); } * add a name entry on the include list */"
+    },
+    "26": {
+      "content": "* add a name entry on the include list",
+      "matching_line": -1,
+      "context": "} /** */ public PatternSet.NameEntry createInclude() {"
+    },
+    "27": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * add a name entry on the include list public PatternSet.NameEntry createInclude() { return patternSet.createInclude();"
+    },
+    "28": {
+      "content": "public PatternSet.NameEntry createInclude() {",
+      "matching_line": -1,
+      "context": "* add a name entry on the include list */ return patternSet.createInclude(); }"
+    },
+    "29": {
+      "content": "return patternSet.createInclude();",
+      "matching_line": -1,
+      "context": "*/ public PatternSet.NameEntry createInclude() { } /**"
+    },
+    "30": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "public PatternSet.NameEntry createInclude() { return patternSet.createInclude(); /** * Performs the copy operation."
+    },
+    "31": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "return patternSet.createInclude(); } * Performs the copy operation. */"
+    },
+    "32": {
+      "content": "* Performs the copy operation.",
+      "matching_line": -1,
+      "context": "} /** */ public void execute() throws BuildException {"
+    },
+    "33": {
+      "content": "*/",
+      "matching_line": 26,
+      "context": ""
+    },
+    "34": {
+      "content": "public void execute() throws BuildException {",
+      "matching_line": 27,
+      "context": ""
+    },
+    "35": {
+      "content": "// make sure we don't have an illegal set of options",
+      "matching_line": 28,
+      "context": ""
+    },
+    "36": {
+      "content": "validateAttributes();",
+      "matching_line": 29,
+      "context": ""
+    },
+    "37": {
+      "content": "",
+      "matching_line": 30,
+      "context": ""
+    },
+    "38": {
+      "content": "// deal with the single resource",
+      "matching_line": 31,
+      "context": ""
+    },
+    "39": {
+      "content": "if (resource != null) {",
+      "matching_line": 32,
+      "context": ""
+    },
+    "40": {
+      "content": "if (!resource.exists())",
+      "matching_line": 33,
+      "context": ""
+    },
+    "41": {
+      "content": "throw new BuildException(\"Resource \" + resource + \" not found\");",
+      "matching_line": 34,
+      "context": ""
+    },
+    "42": {
+      "content": "try {",
+      "matching_line": 35,
+      "context": ""
+    },
+    "43": {
+      "content": "resource.refreshLocal(depth, null);",
+      "matching_line": 36,
+      "context": ""
+    },
+    "44": {
+      "content": "return;",
+      "matching_line": 37,
+      "context": ""
+    },
+    "45": {
+      "content": "} catch (CoreException e) {",
+      "matching_line": 38,
+      "context": ""
+    },
+    "46": {
+      "content": "throw new BuildException(e);",
+      "matching_line": 39,
+      "context": ""
+    },
+    "47": {
+      "content": "}",
+      "matching_line": 40,
+      "context": ""
+    },
+    "48": {
+      "content": "}",
+      "matching_line": 41,
+      "context": ""
+    },
+    "49": {
+      "content": "",
+      "matching_line": 43,
+      "context": ""
+    },
+    "50": {
+      "content": "// handle the patterns",
+      "matching_line": -1,
+      "context": "}  DirectoryScanner ds= getWorkspaceScanner(); refreshResources(ds.getIncludedDirectories());"
+    },
+    "51": {
+      "content": "DirectoryScanner ds= getWorkspaceScanner();",
+      "matching_line": -1,
+      "context": " // handle the patterns refreshResources(ds.getIncludedDirectories()); refreshResources(ds.getIncludedFiles());"
+    },
+    "52": {
+      "content": "refreshResources(ds.getIncludedDirectories());",
+      "matching_line": -1,
+      "context": "// handle the patterns DirectoryScanner ds= getWorkspaceScanner(); refreshResources(ds.getIncludedFiles()); }"
+    },
+    "53": {
+      "content": "refreshResources(ds.getIncludedFiles());",
+      "matching_line": -1,
+      "context": "DirectoryScanner ds= getWorkspaceScanner(); refreshResources(ds.getIncludedDirectories()); } /**"
+    },
+    "54": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "refreshResources(ds.getIncludedDirectories()); refreshResources(ds.getIncludedFiles()); /** * Returns the directory scanner needed to access the files to process."
+    },
+    "55": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "refreshResources(ds.getIncludedFiles()); } * Returns the directory scanner needed to access the files to process. */"
+    },
+    "56": {
+      "content": "* Returns the directory scanner needed to access the files to process.",
+      "matching_line": -1,
+      "context": "} /** */ protected WorkspaceScanner getWorkspaceScanner() {"
+    },
+    "57": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * Returns the directory scanner needed to access the files to process. protected WorkspaceScanner getWorkspaceScanner() { WorkspaceScanner scanner= new WorkspaceScanner();"
+    },
+    "58": {
+      "content": "protected WorkspaceScanner getWorkspaceScanner() {",
+      "matching_line": -1,
+      "context": "* Returns the directory scanner needed to access the files to process. */ WorkspaceScanner scanner= new WorkspaceScanner(); scanner.setIncludes(patternSet.getIncludePatterns(getProject()));"
+    },
+    "59": {
+      "content": "WorkspaceScanner scanner= new WorkspaceScanner();",
+      "matching_line": -1,
+      "context": "*/ protected WorkspaceScanner getWorkspaceScanner() { scanner.setIncludes(patternSet.getIncludePatterns(getProject())); scanner.setExcludes(patternSet.getExcludePatterns(getProject()));"
+    },
+    "60": {
+      "content": "scanner.setIncludes(patternSet.getIncludePatterns(getProject()));",
+      "matching_line": -1,
+      "context": "protected WorkspaceScanner getWorkspaceScanner() { WorkspaceScanner scanner= new WorkspaceScanner(); scanner.setExcludes(patternSet.getExcludePatterns(getProject())); if (useDefaultExcludes)"
+    },
+    "61": {
+      "content": "scanner.setExcludes(patternSet.getExcludePatterns(getProject()));",
+      "matching_line": -1,
+      "context": "WorkspaceScanner scanner= new WorkspaceScanner(); scanner.setIncludes(patternSet.getIncludePatterns(getProject())); if (useDefaultExcludes) scanner.addDefaultExcludes();"
+    },
+    "62": {
+      "content": "if (useDefaultExcludes)",
+      "matching_line": -1,
+      "context": "scanner.setIncludes(patternSet.getIncludePatterns(getProject())); scanner.setExcludes(patternSet.getExcludePatterns(getProject())); scanner.addDefaultExcludes(); scanner.scan();"
+    },
+    "63": {
+      "content": "scanner.addDefaultExcludes();",
+      "matching_line": -1,
+      "context": "scanner.setExcludes(patternSet.getExcludePatterns(getProject())); if (useDefaultExcludes) scanner.scan(); return scanner;"
+    },
+    "64": {
+      "content": "scanner.scan();",
+      "matching_line": -1,
+      "context": "if (useDefaultExcludes) scanner.addDefaultExcludes(); return scanner; }"
+    },
+    "65": {
+      "content": "return scanner;",
+      "matching_line": -1,
+      "context": "scanner.addDefaultExcludes(); scanner.scan(); } protected void refreshResources(String[] resources) throws BuildException {"
+    },
+    "66": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "scanner.scan(); return scanner; protected void refreshResources(String[] resources) throws BuildException { for (int i= 0; i < resources.length; i++) {"
+    },
+    "67": {
+      "content": "protected void refreshResources(String[] resources) throws BuildException {",
+      "matching_line": 44,
+      "context": ""
+    },
+    "68": {
+      "content": "for (int i= 0; i < resources.length; i++) {",
+      "matching_line": -1,
+      "context": "} protected void refreshResources(String[] resources) throws BuildException { IResource target= root.findMember(resources[i]); if (target == null)"
+    },
+    "69": {
+      "content": "IResource target= root.findMember(resources[i]);",
+      "matching_line": -1,
+      "context": "protected void refreshResources(String[] resources) throws BuildException { for (int i= 0; i < resources.length; i++) { if (target == null) throw new BuildException(\"Resource \" + resources[i] + \" not found\");"
+    },
+    "70": {
+      "content": "if (target == null)",
+      "matching_line": 47,
+      "context": ""
+    },
+    "71": {
+      "content": "throw new BuildException(\"Resource \" + resources[i] + \" not found\");",
+      "matching_line": 48,
+      "context": ""
+    },
+    "72": {
+      "content": "try {",
+      "matching_line": 49,
+      "context": ""
+    },
+    "73": {
+      "content": "target.refreshLocal(depth, null);",
+      "matching_line": 50,
+      "context": ""
+    },
+    "74": {
+      "content": "} catch (CoreException e) {",
+      "matching_line": 51,
+      "context": ""
+    },
+    "75": {
+      "content": "throw new BuildException(e);",
+      "matching_line": 52,
+      "context": ""
+    },
+    "76": {
+      "content": "}",
+      "matching_line": 53,
+      "context": ""
+    },
+    "77": {
+      "content": "}",
+      "matching_line": 54,
+      "context": ""
+    },
+    "78": {
+      "content": "}",
+      "matching_line": 55,
+      "context": ""
+    },
+    "79": {
+      "content": "/**",
+      "matching_line": 57,
+      "context": ""
+    },
+    "80": {
+      "content": "* Sets whether default exclusions should be used or not.",
+      "matching_line": -1,
+      "context": "} /** * * @param useDefaultExcludes \"true\"|\"on\"|\"yes\" when default exclusions"
+    },
+    "81": {
+      "content": "*",
+      "matching_line": -1,
+      "context": "/** * Sets whether default exclusions should be used or not. * @param useDefaultExcludes \"true\"|\"on\"|\"yes\" when default exclusions *                           should be used, \"false\"|\"off\"|\"no\" when they"
+    },
+    "82": {
+      "content": "* @param useDefaultExcludes \"true\"|\"on\"|\"yes\" when default exclusions",
+      "matching_line": -1,
+      "context": "* Sets whether default exclusions should be used or not. * *                           should be used, \"false\"|\"off\"|\"no\" when they *                           shouldn't be used."
+    },
+    "83": {
+      "content": "*                           should be used, \"false\"|\"off\"|\"no\" when they",
+      "matching_line": -1,
+      "context": "* * @param useDefaultExcludes \"true\"|\"on\"|\"yes\" when default exclusions *                           shouldn't be used. */"
+    },
+    "84": {
+      "content": "*                           shouldn't be used.",
+      "matching_line": -1,
+      "context": "* @param useDefaultExcludes \"true\"|\"on\"|\"yes\" when default exclusions *                           should be used, \"false\"|\"off\"|\"no\" when they */ public void setDefaultexcludes(boolean value) {"
+    },
+    "85": {
+      "content": "*/",
+      "matching_line": 60,
+      "context": ""
+    },
+    "86": {
+      "content": "public void setDefaultexcludes(boolean value) {",
+      "matching_line": -1,
+      "context": "*                           shouldn't be used. */ useDefaultExcludes= value; }"
+    },
+    "87": {
+      "content": "useDefaultExcludes= value;",
+      "matching_line": -1,
+      "context": "*/ public void setDefaultexcludes(boolean value) { } public void setDepth(String value) {"
+    },
+    "88": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "public void setDefaultexcludes(boolean value) { useDefaultExcludes= value; public void setDepth(String value) { if (\"zero\".equalsIgnoreCase(value))"
+    },
+    "89": {
+      "content": "public void setDepth(String value) {",
+      "matching_line": 61,
+      "context": ""
+    },
+    "90": {
+      "content": "if (\"zero\".equalsIgnoreCase(value))",
+      "matching_line": 62,
+      "context": ""
+    },
+    "91": {
+      "content": "depth= IResource.DEPTH_ZERO;",
+      "matching_line": -1,
+      "context": "public void setDepth(String value) { if (\"zero\".equalsIgnoreCase(value)) else if (\"one\".equalsIgnoreCase(value)) depth= IResource.DEPTH_ONE;"
+    },
+    "92": {
+      "content": "else if (\"one\".equalsIgnoreCase(value))",
+      "matching_line": -1,
+      "context": "if (\"zero\".equalsIgnoreCase(value)) depth= IResource.DEPTH_ZERO; depth= IResource.DEPTH_ONE; else if (\"infinite\".equalsIgnoreCase(value))"
+    },
+    "93": {
+      "content": "depth= IResource.DEPTH_ONE;",
+      "matching_line": -1,
+      "context": "depth= IResource.DEPTH_ZERO; else if (\"one\".equalsIgnoreCase(value)) else if (\"infinite\".equalsIgnoreCase(value)) depth= IResource.DEPTH_INFINITE;"
+    },
+    "94": {
+      "content": "else if (\"infinite\".equalsIgnoreCase(value))",
+      "matching_line": -1,
+      "context": "else if (\"one\".equalsIgnoreCase(value)) depth= IResource.DEPTH_ONE; depth= IResource.DEPTH_INFINITE; }"
+    },
+    "95": {
+      "content": "depth= IResource.DEPTH_INFINITE;",
+      "matching_line": -1,
+      "context": "depth= IResource.DEPTH_ONE; else if (\"infinite\".equalsIgnoreCase(value)) } public void setResource(String value) {"
+    },
+    "96": {
+      "content": "}",
+      "matching_line": 70,
+      "context": ""
+    },
+    "97": {
+      "content": "public void setResource(String value) {",
+      "matching_line": 75,
+      "context": ""
+    },
+    "98": {
+      "content": "resource= ResourcesPlugin.getWorkspace().getRoot().findMember(new Path(value));",
+      "matching_line": -1,
+      "context": "} public void setResource(String value) { } protected void validateAttributes() throws BuildException {"
+    },
+    "99": {
+      "content": "}",
+      "matching_line": 77,
+      "context": ""
+    },
+    "100": {
+      "content": "protected void validateAttributes() throws BuildException {",
+      "matching_line": 79,
+      "context": ""
+    },
+    "101": {
+      "content": "}",
+      "matching_line": 80,
+      "context": ""
+    },
+    "102": {
+      "content": "}",
+      "matching_line": 81,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "package org.eclipse.ant.core;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": -1,
+      "context": "package org.eclipse.ant.core; /* * (c) Copyright IBM Corp. 2000, 2001."
+    },
+    "3": {
+      "content": "/*",
+      "matching_line": -1,
+      "context": "package org.eclipse.ant.core;  * (c) Copyright IBM Corp. 2000, 2001. * All Rights Reserved."
+    },
+    "4": {
+      "content": "* (c) Copyright IBM Corp. 2000, 2001.",
+      "matching_line": -1,
+      "context": " /* * All Rights Reserved. */"
+    },
+    "5": {
+      "content": "* All Rights Reserved.",
+      "matching_line": -1,
+      "context": "/* * (c) Copyright IBM Corp. 2000, 2001. */ "
+    },
+    "6": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "* (c) Copyright IBM Corp. 2000, 2001. * All Rights Reserved.  import org.eclipse.core.resources.*;"
+    },
+    "7": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.core.resources.*;",
+      "matching_line": 3,
+      "context": ""
+    },
+    "9": {
+      "content": "import org.eclipse.core.runtime.CoreException;",
+      "matching_line": 4,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.core.runtime.Path;",
+      "matching_line": 5,
+      "context": ""
+    },
+    "11": {
+      "content": "import java.util.Vector;",
+      "matching_line": 6,
+      "context": ""
+    },
+    "12": {
+      "content": "import org.apache.tools.ant.*;",
+      "matching_line": 7,
+      "context": ""
+    },
+    "13": {
+      "content": "import org.apache.tools.ant.types.PatternSet;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "14": {
+      "content": "",
+      "matching_line": 9,
+      "context": ""
+    },
+    "15": {
+      "content": "public class RefreshLocal extends Task {",
+      "matching_line": 10,
+      "context": ""
+    },
+    "16": {
+      "content": "protected IResource resource;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "17": {
+      "content": "protected int depth = IResource.DEPTH_INFINITE;",
+      "matching_line": -1,
+      "context": "public class RefreshLocal extends Task { protected IResource resource; private IWorkspaceRoot root = ResourcesPlugin.getWorkspace().getRoot(); "
+    },
+    "18": {
+      "content": "private IWorkspaceRoot root = ResourcesPlugin.getWorkspace().getRoot();",
+      "matching_line": -1,
+      "context": "protected IResource resource; protected int depth = IResource.DEPTH_INFINITE;  public RefreshLocal() {"
+    },
+    "19": {
+      "content": "",
+      "matching_line": -1,
+      "context": "protected int depth = IResource.DEPTH_INFINITE; private IWorkspaceRoot root = ResourcesPlugin.getWorkspace().getRoot(); public RefreshLocal() { super();"
+    },
+    "20": {
+      "content": "public RefreshLocal() {",
+      "matching_line": 16,
+      "context": ""
+    },
+    "21": {
+      "content": "super();",
+      "matching_line": 17,
+      "context": ""
+    },
+    "22": {
+      "content": "}",
+      "matching_line": 18,
+      "context": ""
+    },
+    "23": {
+      "content": "",
+      "matching_line": -1,
+      "context": "super(); } /** * Performs the refresh operation."
+    },
+    "24": {
+      "content": "/**",
+      "matching_line": 19,
+      "context": ""
+    },
+    "25": {
+      "content": "* Performs the refresh operation.",
+      "matching_line": -1,
+      "context": " /** */ public void execute() throws BuildException {"
+    },
+    "26": {
+      "content": "*/",
+      "matching_line": 33,
+      "context": ""
+    },
+    "27": {
+      "content": "public void execute() throws BuildException {",
+      "matching_line": 34,
+      "context": ""
+    },
+    "28": {
+      "content": "// make sure we don't have an illegal set of options",
+      "matching_line": 35,
+      "context": ""
+    },
+    "29": {
+      "content": "validateAttributes();",
+      "matching_line": 36,
+      "context": ""
+    },
+    "30": {
+      "content": "",
+      "matching_line": 37,
+      "context": ""
+    },
+    "31": {
+      "content": "// deal with the single resource",
+      "matching_line": 38,
+      "context": ""
+    },
+    "32": {
+      "content": "if (resource != null) {",
+      "matching_line": 39,
+      "context": ""
+    },
+    "33": {
+      "content": "if (!resource.exists())",
+      "matching_line": 40,
+      "context": ""
+    },
+    "34": {
+      "content": "throw new BuildException(\"Resource \" + resource + \" not found\");",
+      "matching_line": 41,
+      "context": ""
+    },
+    "35": {
+      "content": "try {",
+      "matching_line": 42,
+      "context": ""
+    },
+    "36": {
+      "content": "resource.refreshLocal(depth, null);",
+      "matching_line": 43,
+      "context": ""
+    },
+    "37": {
+      "content": "return;",
+      "matching_line": 44,
+      "context": ""
+    },
+    "38": {
+      "content": "} catch (CoreException e) {",
+      "matching_line": 45,
+      "context": ""
+    },
+    "39": {
+      "content": "throw new BuildException(e);",
+      "matching_line": 46,
+      "context": ""
+    },
+    "40": {
+      "content": "}",
+      "matching_line": 47,
+      "context": ""
+    },
+    "41": {
+      "content": "}",
+      "matching_line": 48,
+      "context": ""
+    },
+    "42": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} }  protected void refreshResources(String[] resources) throws BuildException {"
+    },
+    "43": {
+      "content": "",
+      "matching_line": 49,
+      "context": ""
+    },
+    "44": {
+      "content": "protected void refreshResources(String[] resources) throws BuildException {",
+      "matching_line": 67,
+      "context": ""
+    },
+    "45": {
+      "content": "for (int i = 0; i < resources.length; i++) {",
+      "matching_line": -1,
+      "context": " protected void refreshResources(String[] resources) throws BuildException { IResource target = root.findMember(resources[i]); if (target == null)"
+    },
+    "46": {
+      "content": "IResource target = root.findMember(resources[i]);",
+      "matching_line": -1,
+      "context": "protected void refreshResources(String[] resources) throws BuildException { for (int i = 0; i < resources.length; i++) { if (target == null) throw new BuildException(\"Resource \" + resources[i] + \" not found\");"
+    },
+    "47": {
+      "content": "if (target == null)",
+      "matching_line": 70,
+      "context": ""
+    },
+    "48": {
+      "content": "throw new BuildException(\"Resource \" + resources[i] + \" not found\");",
+      "matching_line": 71,
+      "context": ""
+    },
+    "49": {
+      "content": "try {",
+      "matching_line": 72,
+      "context": ""
+    },
+    "50": {
+      "content": "target.refreshLocal(depth, null);",
+      "matching_line": 73,
+      "context": ""
+    },
+    "51": {
+      "content": "} catch (CoreException e) {",
+      "matching_line": 74,
+      "context": ""
+    },
+    "52": {
+      "content": "throw new BuildException(e);",
+      "matching_line": 75,
+      "context": ""
+    },
+    "53": {
+      "content": "}",
+      "matching_line": 76,
+      "context": ""
+    },
+    "54": {
+      "content": "}",
+      "matching_line": 77,
+      "context": ""
+    },
+    "55": {
+      "content": "}",
+      "matching_line": 78,
+      "context": ""
+    },
+    "56": {
+      "content": "",
+      "matching_line": -1,
+      "context": "} } /** * Sets the depth of this task to one of <code>IResource.DEPTH_ZERO</code>,"
+    },
+    "57": {
+      "content": "/**",
+      "matching_line": 79,
+      "context": ""
+    },
+    "58": {
+      "content": "* Sets the depth of this task to one of <code>IResource.DEPTH_ZERO</code>,",
+      "matching_line": -1,
+      "context": " /** * <code>IResource.DEPTH_ONE</code> or <code>IResource.DEPTH_INFINITE</code>. */"
+    },
+    "59": {
+      "content": "* <code>IResource.DEPTH_ONE</code> or <code>IResource.DEPTH_INFINITE</code>.",
+      "matching_line": -1,
+      "context": "/** * Sets the depth of this task to one of <code>IResource.DEPTH_ZERO</code>, */ public void setDepth(String value) {"
+    },
+    "60": {
+      "content": "*/",
+      "matching_line": 85,
+      "context": ""
+    },
+    "61": {
+      "content": "public void setDepth(String value) {",
+      "matching_line": 89,
+      "context": ""
+    },
+    "62": {
+      "content": "if (\"zero\".equalsIgnoreCase(value))",
+      "matching_line": 90,
+      "context": ""
+    },
+    "63": {
+      "content": "depth = IResource.DEPTH_ZERO;",
+      "matching_line": -1,
+      "context": "public void setDepth(String value) { if (\"zero\".equalsIgnoreCase(value)) else if (\"one\".equalsIgnoreCase(value))"
+    },
+    "64": {
+      "content": "else",
+      "matching_line": -1,
+      "context": "if (\"zero\".equalsIgnoreCase(value)) depth = IResource.DEPTH_ZERO; if (\"one\".equalsIgnoreCase(value)) depth = IResource.DEPTH_ONE;"
+    },
+    "65": {
+      "content": "if (\"one\".equalsIgnoreCase(value))",
+      "matching_line": -1,
+      "context": "depth = IResource.DEPTH_ZERO; else depth = IResource.DEPTH_ONE; else"
+    },
+    "66": {
+      "content": "depth = IResource.DEPTH_ONE;",
+      "matching_line": -1,
+      "context": "else if (\"one\".equalsIgnoreCase(value)) else if (\"infinite\".equalsIgnoreCase(value))"
+    },
+    "67": {
+      "content": "else",
+      "matching_line": -1,
+      "context": "if (\"one\".equalsIgnoreCase(value)) depth = IResource.DEPTH_ONE; if (\"infinite\".equalsIgnoreCase(value)) depth = IResource.DEPTH_INFINITE;"
+    },
+    "68": {
+      "content": "if (\"infinite\".equalsIgnoreCase(value))",
+      "matching_line": -1,
+      "context": "depth = IResource.DEPTH_ONE; else depth = IResource.DEPTH_INFINITE; }"
+    },
+    "69": {
+      "content": "depth = IResource.DEPTH_INFINITE;",
+      "matching_line": -1,
+      "context": "else if (\"infinite\".equalsIgnoreCase(value)) } "
+    },
+    "70": {
+      "content": "}",
+      "matching_line": 96,
+      "context": ""
+    },
+    "71": {
+      "content": "",
+      "matching_line": -1,
+      "context": "depth = IResource.DEPTH_INFINITE; } /** * Sets the root of the workspace resource tree to refresh."
+    },
+    "72": {
+      "content": "/**",
+      "matching_line": -1,
+      "context": "}  * Sets the root of the workspace resource tree to refresh. */"
+    },
+    "73": {
+      "content": "* Sets the root of the workspace resource tree to refresh.",
+      "matching_line": -1,
+      "context": " /** */ public void setResource(String value) {"
+    },
+    "74": {
+      "content": "*/",
+      "matching_line": -1,
+      "context": "/** * Sets the root of the workspace resource tree to refresh. public void setResource(String value) { resource = ResourcesPlugin.getWorkspace().getRoot().findMember(new Path(value));"
+    },
+    "75": {
+      "content": "public void setResource(String value) {",
+      "matching_line": 97,
+      "context": ""
+    },
+    "76": {
+      "content": "resource = ResourcesPlugin.getWorkspace().getRoot().findMember(new Path(value));",
+      "matching_line": -1,
+      "context": "*/ public void setResource(String value) { } "
+    },
+    "77": {
+      "content": "}",
+      "matching_line": 99,
+      "context": ""
+    },
+    "78": {
+      "content": "",
+      "matching_line": -1,
+      "context": "resource = ResourcesPlugin.getWorkspace().getRoot().findMember(new Path(value)); } protected void validateAttributes() throws BuildException { }"
+    },
+    "79": {
+      "content": "protected void validateAttributes() throws BuildException {",
+      "matching_line": 100,
+      "context": ""
+    },
+    "80": {
+      "content": "}",
+      "matching_line": 101,
+      "context": ""
+    },
+    "81": {
+      "content": "}",
+      "matching_line": 102,
+      "context": ""
+    }
+  }
+}

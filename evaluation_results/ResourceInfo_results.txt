@@ -1,0 +1,6 @@
+Evaluation Results for test_files/ResourceInfo.xml
+Correct Mappings: 12/13
+Accuracy: 92.31%
+
+Errors:
+Old 294: Expected -1, Got 292
