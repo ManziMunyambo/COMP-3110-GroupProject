@@ -2,34 +2,58 @@
 
 ## Purpose
 
-`main.py` is the entry point for the COMP 3110 **line-mapping pipeline**. It coordinates preprocessing, unchanged-line detection, candidate generation, one-to-one conflict resolution, line-split detection, complete mapping construction, addition detection, optional evaluation against XML ground truth, and filtered JSON export.
+`main.py` is the entry point for the COMP 3110 **line-mapping pipeline**. It coordinates preprocessing, unchanged-line detection, candidate generation, one-to-one conflict resolution, line-split detection, complete mapping construction, addition detection, terminal display, filtered JSON export, and optional evaluation against XML ground truth.
 
 The intended task is to relate lines in an **old version** of a source file (File A) to lines in a **new version** (File B), including unchanged, modified, moved, deleted, and split lines. The pipeline also identifies newly added lines in File B that have no detected counterpart in File A.
 
-> **Scope:** This document describes the implementation discussed for the driver, not an independently validated accuracy claim. The helper modules are called by `main.py` but are not implemented in this file.
+The driver supports both dataset-based execution and individual file comparisons through command-line arguments.
+
+The `track_lines(old_file_path, new_file_path)` function accepts two source file paths, executes the line-tracking pipeline, displays the complete mappings on the screen, and returns the final mapping dictionary.
+
+> **Scope:** This document describes the driver implementation, not an independently validated accuracy claim. The helper modules are called by `main.py` but are not implemented in this file.
 
 ## How to run
 
-From the project root:
+Execute the following commands from the project root.
+
+### Execution modes
+
+| Command | Description |
+|---|---|
+| `python main.py --bug` | Process file pairs in `bug_files/`. |
+| `python main.py --custom` | Process file pairs in `dataset/`. |
+| `python main.py --benchmark` | Process file pairs in `benchmark/`. |
+| `python main.py --file_paths "old.java" "new.java"` | Compare two explicitly specified source files. |
+| `python main.py --help` | Display available command-line arguments. |
+
+The execution modes are mutually exclusive. Exactly one mode must be selected.
+
+Individual file comparisons support relative and absolute file paths, including files located in different directories.
 
 ```bash
-python main.py
+python main.py --file_paths "v1/Main.java" "v2/Main.java"
 ```
 
-Requirements visible from this file and its imports:
+### Programmatic usage
 
-- Python with the project's modules available (`preprocessor`, `comparison`, `candidate_list_generation`, `conflict_resolution`, `detect_line_split`, and `evaluate`).
-- `javac` and `java` on `PATH` for Java preprocessing; **Java is compiled unconditionally**, even if the selected folder contains only Python files.
-- Third-party dependencies of imported modules, including **NumPy and SciPy** for Hungarian assignment and `simhash` for candidate generation.
-- An existing input directory (`test2` by default) containing versioned `.py` and/or `.java` files.
-
-Change the input folder directly in `main.py`:
+The line-tracking technique can also be called directly from another Python module:
 
 ```python
-files_dir = Path("test2")
+from main import track_lines
+
+final_mapping = track_lines("old.java", "new.java")
 ```
 
-The script executes at import time because it has no `if __name__ == "__main__":` guard.
+The function displays the complete mappings on the screen and returns the unfiltered mapping dictionary.
+
+### Requirements
+
+- Python with the project's modules available (`preprocessor`, `comparison`, `candidate_list_generation`, `conflict_resolution`, `detect_line_split`, and `evaluate`).
+- `javac` and `java` on `PATH` when processing Java files. Java compilation is performed only for Java file pairs.
+- Third-party dependencies of imported modules, including NumPy, SciPy, and `simhash`.
+- Valid input files or an existing dataset directory, depending on the selected execution mode.
+
+The script uses an `if __name__ == "__main__":` guard, allowing `track_lines()` to be imported without triggering command-line execution.
 
 ## Configuration
 
@@ -43,60 +67,89 @@ These are **experimental settings**, not universal optimal values. A prior value
 
 ## Expected input naming
 
-The script identifies old and new versions using preprocessed filenames:
+### Dataset mode
+
+The driver identifies old and new versions using the original source filenames:
 
 ```text
-<base_name>_1_preprocessed.txt     old version
-<base_name>_2_preprocessed.txt     new version
+<base_name>_1.java     old version
+<base_name>_2.java     new version
+
+<base_name>_1.py       old version
+<base_name>_2.py       new version
 ```
 
-For example, source files named `Example_1.py` and `Example_2.py` are expected to produce `Example_1_preprocessed.txt` and `Example_2_preprocessed.txt`. The actual output filenames are defined by the preprocessors, so the naming convention must agree with them. A missing counterpart is reported and skipped.
+Both versions must have the same file extension. A missing counterpart is reported and skipped.
 
-To evaluate a pair, the script looks for an optional ground-truth file at:
+To evaluate a pair, the driver looks for an optional ground-truth XML file at:
 
 ```text
 <input_directory>/<base_name>.xml
 ```
 
+### Individual file mode
+
+When using `--file_paths`, the `_1` and `_2` naming convention is not required.
+
+The first path represents File A (the old version), and the second path represents File B (the new version).
+
+Both files must exist and have the same supported file extension (`.py` or `.java`).
+
+### Temporary preprocessing files
+
+Each file pair is preprocessed independently. Generated preprocessed files are moved into a temporary directory using distinct filenames to prevent collisions when the original files have identical names.
+
+The temporary directory is automatically removed after unchanged-line detection.
+
 ## Processing flow
 
 | Step | Operation | Module / function | Main effect |
 |---|---|---|---|
-| 1 | Preprocess Python or Java source | `preprocessor.PreprocessorDriver.main` or Java `preprocessor/Driver` | Produces standardized text files in `preprocessed_files/` while preserving original line positions, including blank lines. |
+| 0 | Parse arguments and identify file pairs | `argparse` / `main()` | Selects a dataset or two individual source files. |
+| 1 | Preprocess Python or Java source | `preprocessor.PreprocessorDriver.main` or Java `preprocessor/Driver` | Produces standardized temporary text files while preserving original line positions, including blank lines. |
 | 2 | Detect unchanged lines | `comparison.final_step` | Produces a JSON description of the two files and their existing matches in `diff_output/`. |
 | 3 | Generate candidate mappings | `candidate_list_generation.generate_candidate_list` | Creates a shortlist of potential File B lines for each eligible File A line. |
 | 4 | Resolve competing matches | `conflict_resolution.resolve_conflicts` | Uses similarity scores and Hungarian assignment to choose unique one-to-one matches or leave lines unmatched. |
 | 5 | Detect line splits | `detect_line_split.detect_line_splits` | Greedily extends one-to-one matches to consecutive, available File B lines when edit distance improves. |
-| 6 | Construct complete mappings | Within `main.py` | Retains unchanged matches and converts resolved mappings into scalar, list, or `-1` values. Tracks matched File B lines. |
-| 6.1 | Detect newly added lines | Within `main.py` | Identifies File B lines that are not matched to any File A line. |
-| 7 | Evaluate (when XML exists) | `evaluate.evaluate_tool` | Compares the complete, unfiltered mapping dictionary against the ground-truth XML. |
-| 8 | Filter mappings | Within `main.py` | Retains File A lines that were not initially matched during unchanged-line detection. |
+| 6 | Construct complete mappings | `track_lines()` | Retains unchanged matches and converts resolved mappings into scalar, list, or `-1` values. Tracks matched File B lines. |
+| 6.1 | Detect newly added lines | `track_lines()` | Identifies File B lines that are not matched to any File A line. |
+| 6.2 | Display complete mappings | `track_lines()` | Prints all detected mappings, including unchanged lines, and displays additions separately. |
+| 8 | Filter mappings | `track_lines()` | Retains File A lines that were not initially matched during unchanged-line detection. |
 | 9 | Export predictions | `json.dump` | Writes filtered mappings and added lines to `<base_name>_revised.json` in `resolution_results/`. |
+| 7 | Evaluate (when XML exists) | `evaluate.evaluate_tool` | Compares the complete, unfiltered mapping dictionary returned by `track_lines()` against the ground-truth XML. |
 
 **Pipeline overview**
 
 ```text
-Versioned .py / .java source files
-              |
-       Preprocessing
-              |
-   Unchanged-line detection
-              |
-      Candidate ranking
-              |
-   Hungarian conflict resolution
-              |
-      Line-split detection
-              |
-   Complete mapping construction
-              |
-       Addition detection
-              |
-    XML evaluation (optional)
-              |
-       Filter mappings
-              |
-   Export mappings and additions
+Command-line arguments / Direct function call
+                    |
+          Identify file pairs
+                    |
+    track_lines(old_file_path, new_file_path)
+                    |
+              Preprocessing
+                    |
+        Unchanged-line detection
+                    |
+            Candidate ranking
+                    |
+      Hungarian conflict resolution
+                    |
+          Line-split detection
+                    |
+       Complete mapping construction
+                    |
+            Addition detection
+                    |
+        Display complete mappings
+                    |
+             Filter mappings
+                    |
+       Export mappings and additions
+                    |
+          Return final_mapping
+                    |
+       XML evaluation (dataset only)
 ```
 
 ### Line-number preservation
@@ -233,17 +286,6 @@ Accuracy = (Correct annotated mappings / Total annotated mappings) * 100
 
 Evaluation results are written to `evaluation_results/<base_name>_results.txt`.
 
-**Current evaluation limitations:**
-
-- The XML contains a subset of source-line mappings, so the score measures accuracy on annotated lines rather than whole-file accuracy.
-- Deletions are evaluated when represented by `NEW="-1"`.
-- Newly added File B lines are not evaluated by the current evaluator.
-- Only the first destination of a predicted line split is compared against the XML; remaining split members are not evaluated.
-- Predictions for lines absent from the XML are not scored.
-- Repeated `ORIG` entries, if present, overwrite earlier entries when loaded into the ground-truth dictionary.
-
-Including unchanged mappings can improve the measured accuracy without changing the underlying matching algorithm. A reported score is meaningful only together with the test set, ground-truth coverage, and evaluation procedure.
-
 ## Filtering and exported JSON format
 
 After evaluation, Step 8 constructs a separate `filtered_mapping` dictionary:
@@ -290,6 +332,33 @@ Illustrative output for the complete mapping example above:
 The complete `final_mapping` is used internally for evaluation and is not exported separately by the current driver. The revised JSON is intended for reporting detected changes, not as a complete evaluation input.
 
 > **Compatibility:** The exported JSON now uses a wrapper object rather than the previous flat mapping format. The standalone evaluator currently expects a flat mapping JSON and cannot directly evaluate this wrapper. The direct dictionary call from `main.py` avoids this issue.
+
+## Terminal output
+
+The complete mapping dictionary is displayed on the screen after final mapping construction and addition detection.
+
+For example:
+
+```text
+Old file line       New file line
+----------------------------------------
+1                   1
+2                   3
+3                   [4, 5]
+4                   -1
+5                   7
+----------------------------------------
+Added lines in new file: [2, 6]
+```
+
+The displayed mappings include unchanged, modified, moved, split, and unmatched lines.
+
+Line numbers use one-based indexing. A value of `-1` indicates that no corresponding line was detected in File B.
+
+Unlike the exported JSON, terminal output includes lines that were already matched during unchanged-line detection.
+
+Newly added lines in File B are displayed separately.
+
 
 ## Outputs and directories
 

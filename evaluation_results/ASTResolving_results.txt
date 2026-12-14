@@ -1,4 +1,4 @@
-Evaluation Results for test_files/ASTResolving.xml
+Evaluation Results for data/benchmark/ASTResolving.xml
 Correct Mappings: 13/18
 Accuracy: 72.22%
 

@@ -96,7 +96,7 @@ def generate_candidate_list(FileA, FileB, num_candidates, threshold):
     for line_num, line_data in FileA.items():
         #Call candidate_pairing_one_line for lines which have not yet been matched - returns candidates for that line in File A
         if FileA[line_num]["matching_line"] == -1:
-            print(line_num)
+            # print(line_num)
             #Creat the entry in the dictionary
             if line_num not in total_candidate_list:
                 total_candidate_list[line_num] = {"content":"",
