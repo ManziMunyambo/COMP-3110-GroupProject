@@ -5,7 +5,7 @@ from pydriller import Repository
 from main import generate_mappings
 
 
-REPO_PATH = "./COMP-3110-GroupProject" #our git repository to examine
+REPO_PATH = "https://github.com/ManziMunyambo/COMP-3110-GroupProject.git" #our git repository to examine
 OUTPUT_DIR = "extracted_files"
 
 def find_fix_commits(repo_path): #finding the commits that contain the word fix
