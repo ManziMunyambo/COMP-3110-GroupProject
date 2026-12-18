@@ -16,7 +16,7 @@ def find_fix_commits(repo_path): #finding the commits that contain the word fix
 
 def extract_java_files(commit): #looking at yeilded commits that are java files
     for modified_file in commit.modified_files: #taking files modified by the commit
-        if not modified_file.filename.endswith(".java"):
+        if not modified_file.filename.endswith(".py"):
             continue
 
         source_before = modified_file.source_code_before
@@ -36,14 +36,14 @@ def save_java_versions(commit, filename, source_before, source_after):
     os.makedirs(commit_folder, exist_ok=True) #creating the commit folder for every commits if it doesnt exist already
 
     original_name = os.path.basename(filename) #taking only the filename
-    base_name = original_name[:-5] #taking .java to avoid the same extension twice
+    base_name = original_name[:-3] #taking .java to avoid the same extension twice
 
     old_path = os.path.join(
-        commit_folder, f"{base_name}_1.java"
+        commit_folder, f"{base_name}_1.py"
     )
 
     new_path = os.path.join(
-        commit_folder, f"{base_name}_2.java"
+        commit_folder, f"{base_name}_2.py"
     )
 
     with open(old_path, "w", encoding="utf-8") as file:
