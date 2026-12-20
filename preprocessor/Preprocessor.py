@@ -41,7 +41,8 @@ DEFAULT_OUTPUT_DIR = PROJECT_DIR / "preprocessed_files"
 
 def preprocess(
     source_path: Union[str, Path],
-    output_path: Optional[Union[str, Path]] = None
+    output_path: Optional[Union[str, Path]] = None,
+    validate_syntax: bool = True
 ) -> Optional[Path]:
 
     try:
@@ -77,12 +78,12 @@ def preprocess(
 
         print("Preprocessing complete! Starting syntax check...")
 
-        if testPythonCode(finalCode):
+        if not validate_syntax or testPythonCode(finalCode):
 
-            print(
-                "Syntax check passed! "
-                "Preprocessed file can successfully compile :)"
-            )
+            if validate_syntax:
+                print("Syntax check passed!")
+            else:
+                print("Syntax check skipped.")
 
             # Determine the output destination
             if output_path is None:

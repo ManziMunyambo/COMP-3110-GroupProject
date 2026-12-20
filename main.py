@@ -31,7 +31,7 @@ def line_mapping_display(final_mapping, added_lines):
     print(f"Added lines in new file: {added_lines}")
 
 
-def generate_mappings(old_file_path, new_file_path):
+def generate_mappings(old_file_path, new_file_path, validate_syntax=True):
     """Track and display line mappings between two source file versions."""
     old_source = Path(old_file_path)
     new_source = Path(new_file_path)
@@ -95,7 +95,7 @@ def generate_mappings(old_file_path, new_file_path):
                     check=True
                 )
             elif item.suffix == ".py":
-                preprocess_python_data(item.parent, item.name)
+                preprocess_python_data(item.parent, item.name, validate_syntax=validate_syntax)
 
             # Record the preprocessed file generated during this run
             if not processed_file.is_file():
@@ -267,7 +267,7 @@ def main():
 
             print("-" * 100)
 
-            final_mapping = generate_mappings(old_file, new_file)
+            final_mapping = generate_mappings(old_file, new_file, validate_syntax=not args.bug)
 
             # Step 7: Evaluate final mappings
             xml_path = files_dir / f"{base_name}.xml"

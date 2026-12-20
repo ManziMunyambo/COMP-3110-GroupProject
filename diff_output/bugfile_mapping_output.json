@@ -1,0 +1,776 @@
+{
+  "file_A": {
+    "1": {
+      "content": "def factorial(n: int) -> int: #unary operation, factorial",
+      "matching_line": -1,
+      "context": "    result = 1     for i in range(1,n):"
+    },
+    "2": {
+      "content": "    result = 1",
+      "matching_line": -1,
+      "context": "def factorial(n: int) -> int: #unary operation, factorial     for i in range(1,n):         result *= i"
+    },
+    "3": {
+      "content": "    for i in range(1,n):",
+      "matching_line": -1,
+      "context": "def factorial(n: int) -> int: #unary operation, factorial     result = 1         result *= i     return result"
+    },
+    "4": {
+      "content": "        result *= i",
+      "matching_line": -1,
+      "context": "    result = 1     for i in range(1,n):     return result "
+    },
+    "5": {
+      "content": "    return result",
+      "matching_line": -1,
+      "context": "    for i in range(1,n):         result *= i  def calculator():"
+    },
+    "6": {
+      "content": "",
+      "matching_line": -1,
+      "context": "        result *= i     return result def calculator():     print(\"\\n --- Python Calculator ---\")"
+    },
+    "7": {
+      "content": "def calculator():",
+      "matching_line": 1,
+      "context": ""
+    },
+    "8": {
+      "content": "    print(\"\\n --- Python Calculator ---\")",
+      "matching_line": 2,
+      "context": ""
+    },
+    "9": {
+      "content": "    print(\"\\nBinary Operations: +, - , *, /\\n\")",
+      "matching_line": 3,
+      "context": ""
+    },
+    "10": {
+      "content": "    print(\"\\nUnary Operations: abs\")",
+      "matching_line": 4,
+      "context": ""
+    },
+    "11": {
+      "content": "    print(\"\\nEnter 'q' to quit\\n\")",
+      "matching_line": 5,
+      "context": ""
+    },
+    "12": {
+      "content": "",
+      "matching_line": 6,
+      "context": ""
+    },
+    "13": {
+      "content": "    binary_ops = [\"+\", \"-\", \"*\", \"/\"]",
+      "matching_line": 7,
+      "context": ""
+    },
+    "14": {
+      "content": "    unary_ops = [\"abs\", \"fact\"]",
+      "matching_line": -1,
+      "context": "     binary_ops = [\"+\", \"-\", \"*\", \"/\"]      #calculator loop"
+    },
+    "15": {
+      "content": "",
+      "matching_line": 9,
+      "context": ""
+    },
+    "16": {
+      "content": "    #calculator loop",
+      "matching_line": 10,
+      "context": ""
+    },
+    "17": {
+      "content": "    while True:",
+      "matching_line": 11,
+      "context": ""
+    },
+    "18": {
+      "content": "        #user chooses the operation",
+      "matching_line": 12,
+      "context": ""
+    },
+    "19": {
+      "content": "        print(\"\\nHere are the available operations:\\n\")",
+      "matching_line": 13,
+      "context": ""
+    },
+    "20": {
+      "content": "        for operation in binary_ops + unary_ops:",
+      "matching_line": 14,
+      "context": ""
+    },
+    "21": {
+      "content": "            print(f\"{operation} \")",
+      "matching_line": 15,
+      "context": ""
+    },
+    "22": {
+      "content": "",
+      "matching_line": 16,
+      "context": ""
+    },
+    "23": {
+      "content": "        op = input(\"\\nPlease choose an operation (or 'q' to quit) -> \").strip().lower()",
+      "matching_line": 17,
+      "context": ""
+    },
+    "24": {
+      "content": "",
+      "matching_line": 18,
+      "context": ""
+    },
+    "25": {
+      "content": "        #end calculator",
+      "matching_line": 19,
+      "context": ""
+    },
+    "26": {
+      "content": "        if op == 'q':",
+      "matching_line": 20,
+      "context": ""
+    },
+    "27": {
+      "content": "            print(\"\\nSee ya\\n\")",
+      "matching_line": 21,
+      "context": ""
+    },
+    "28": {
+      "content": "            break",
+      "matching_line": 22,
+      "context": ""
+    },
+    "29": {
+      "content": "",
+      "matching_line": 23,
+      "context": ""
+    },
+    "30": {
+      "content": "        #invalid input",
+      "matching_line": 24,
+      "context": ""
+    },
+    "31": {
+      "content": "        if op not in binary_ops and op not in unary_ops:",
+      "matching_line": 25,
+      "context": ""
+    },
+    "32": {
+      "content": "            print(\"\\nInvalid choice. Please try again\")",
+      "matching_line": 26,
+      "context": ""
+    },
+    "33": {
+      "content": "            continue",
+      "matching_line": 27,
+      "context": ""
+    },
+    "34": {
+      "content": "",
+      "matching_line": 28,
+      "context": ""
+    },
+    "35": {
+      "content": "        #branch for unary operations",
+      "matching_line": 29,
+      "context": ""
+    },
+    "36": {
+      "content": "        if op in unary_ops:",
+      "matching_line": 30,
+      "context": ""
+    },
+    "37": {
+      "content": "            try:",
+      "matching_line": 31,
+      "context": ""
+    },
+    "38": {
+      "content": "                num1 = int(input(\"\\nPlease enter a number -> \"))",
+      "matching_line": 32,
+      "context": ""
+    },
+    "39": {
+      "content": "            except ValueError:",
+      "matching_line": 33,
+      "context": ""
+    },
+    "40": {
+      "content": "                print(\"\\nInvalid value. Please enter an actual number\")",
+      "matching_line": 34,
+      "context": ""
+    },
+    "41": {
+      "content": "                continue",
+      "matching_line": 35,
+      "context": ""
+    },
+    "42": {
+      "content": "",
+      "matching_line": 36,
+      "context": ""
+    },
+    "43": {
+      "content": "            #perform unary operations. If else tree",
+      "matching_line": 37,
+      "context": ""
+    },
+    "44": {
+      "content": "            if op == \"abs\":",
+      "matching_line": 38,
+      "context": ""
+    },
+    "45": {
+      "content": "                result = abs(num1)",
+      "matching_line": 39,
+      "context": ""
+    },
+    "46": {
+      "content": "            elif op == \"fact\":",
+      "matching_line": -1,
+      "context": "            if op == \"abs\":                 result = abs(num1)                 result = factorial(num1) "
+    },
+    "47": {
+      "content": "                result = factorial(num1)",
+      "matching_line": -1,
+      "context": "                result = abs(num1)             elif op == \"fact\":              print(f\"\\n{op}({num1}) = {result}\")"
+    },
+    "48": {
+      "content": "",
+      "matching_line": 40,
+      "context": ""
+    },
+    "49": {
+      "content": "            print(f\"\\n{op}({num1}) = {result}\")",
+      "matching_line": 41,
+      "context": ""
+    },
+    "50": {
+      "content": "            continue",
+      "matching_line": 42,
+      "context": ""
+    },
+    "51": {
+      "content": "",
+      "matching_line": 43,
+      "context": ""
+    },
+    "52": {
+      "content": "        #branch for binary operations",
+      "matching_line": 44,
+      "context": ""
+    },
+    "53": {
+      "content": "        try:",
+      "matching_line": 45,
+      "context": ""
+    },
+    "54": {
+      "content": "            num1 = int(input(\"\\nPlease enter the first number -> \"))",
+      "matching_line": 46,
+      "context": ""
+    },
+    "55": {
+      "content": "            num2 = int(input(\"\\nPlease enter the second number -> \"))",
+      "matching_line": 47,
+      "context": ""
+    },
+    "56": {
+      "content": "        except ValueError:",
+      "matching_line": 48,
+      "context": ""
+    },
+    "57": {
+      "content": "            print(\"\\nInvalid values. Please enter actual numbers\")",
+      "matching_line": 49,
+      "context": ""
+    },
+    "58": {
+      "content": "            continue",
+      "matching_line": 50,
+      "context": ""
+    },
+    "59": {
+      "content": "",
+      "matching_line": 51,
+      "context": ""
+    },
+    "60": {
+      "content": "        #perform the operations. If else tree",
+      "matching_line": 52,
+      "context": ""
+    },
+    "61": {
+      "content": "        if op == \"+\":",
+      "matching_line": 53,
+      "context": ""
+    },
+    "62": {
+      "content": "            result = num1 + num2",
+      "matching_line": 54,
+      "context": ""
+    },
+    "63": {
+      "content": "        elif op == \"-\":",
+      "matching_line": 55,
+      "context": ""
+    },
+    "64": {
+      "content": "            result = num1 - num2",
+      "matching_line": 56,
+      "context": ""
+    },
+    "65": {
+      "content": "        elif op == \"*\":",
+      "matching_line": 57,
+      "context": ""
+    },
+    "66": {
+      "content": "            result = num1 * num2",
+      "matching_line": 58,
+      "context": ""
+    },
+    "67": {
+      "content": "        elif op == \"/\":",
+      "matching_line": 59,
+      "context": ""
+    },
+    "68": {
+      "content": "            if num2 == 0:",
+      "matching_line": 60,
+      "context": ""
+    },
+    "69": {
+      "content": "                print(\"\\nDIVIDE BY 0 ERROR\")",
+      "matching_line": 61,
+      "context": ""
+    },
+    "70": {
+      "content": "                continue",
+      "matching_line": 62,
+      "context": ""
+    },
+    "71": {
+      "content": "            else:",
+      "matching_line": 63,
+      "context": ""
+    },
+    "72": {
+      "content": "                result = num1 / num2",
+      "matching_line": 64,
+      "context": ""
+    },
+    "73": {
+      "content": "",
+      "matching_line": 65,
+      "context": ""
+    },
+    "74": {
+      "content": "        #show the result",
+      "matching_line": 66,
+      "context": ""
+    },
+    "75": {
+      "content": "        print(f\"\\n{num1} {op} {num2} = {result}\\n\")",
+      "matching_line": 67,
+      "context": ""
+    },
+    "76": {
+      "content": "",
+      "matching_line": 68,
+      "context": ""
+    },
+    "77": {
+      "content": "",
+      "matching_line": 69,
+      "context": ""
+    },
+    "78": {
+      "content": "",
+      "matching_line": 70,
+      "context": ""
+    },
+    "79": {
+      "content": "#run the calculator",
+      "matching_line": 71,
+      "context": ""
+    },
+    "80": {
+      "content": "if __name__ == \"__main__\":",
+      "matching_line": 72,
+      "context": ""
+    },
+    "81": {
+      "content": "    calculator()",
+      "matching_line": 73,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "def calculator():",
+      "matching_line": 7,
+      "context": ""
+    },
+    "2": {
+      "content": "    print(\"\\n --- Python Calculator ---\")",
+      "matching_line": 8,
+      "context": ""
+    },
+    "3": {
+      "content": "    print(\"\\nBinary Operations: +, - , *, /\\n\")",
+      "matching_line": 9,
+      "context": ""
+    },
+    "4": {
+      "content": "    print(\"\\nUnary Operations: abs\")",
+      "matching_line": 10,
+      "context": ""
+    },
+    "5": {
+      "content": "    print(\"\\nEnter 'q' to quit\\n\")",
+      "matching_line": 11,
+      "context": ""
+    },
+    "6": {
+      "content": "",
+      "matching_line": 12,
+      "context": ""
+    },
+    "7": {
+      "content": "    binary_ops = [\"+\", \"-\", \"*\", \"/\"]",
+      "matching_line": 13,
+      "context": ""
+    },
+    "8": {
+      "content": "    unary_ops = [\"abs\"]",
+      "matching_line": -1,
+      "context": "     binary_ops = [\"+\", \"-\", \"*\", \"/\"]      #calculator loop"
+    },
+    "9": {
+      "content": "",
+      "matching_line": 15,
+      "context": ""
+    },
+    "10": {
+      "content": "    #calculator loop",
+      "matching_line": 16,
+      "context": ""
+    },
+    "11": {
+      "content": "    while True:",
+      "matching_line": 17,
+      "context": ""
+    },
+    "12": {
+      "content": "        #user chooses the operation",
+      "matching_line": 18,
+      "context": ""
+    },
+    "13": {
+      "content": "        print(\"\\nHere are the available operations:\\n\")",
+      "matching_line": 19,
+      "context": ""
+    },
+    "14": {
+      "content": "        for operation in binary_ops + unary_ops:",
+      "matching_line": 20,
+      "context": ""
+    },
+    "15": {
+      "content": "            print(f\"{operation} \")",
+      "matching_line": 21,
+      "context": ""
+    },
+    "16": {
+      "content": "",
+      "matching_line": 22,
+      "context": ""
+    },
+    "17": {
+      "content": "        op = input(\"\\nPlease choose an operation (or 'q' to quit) -> \").strip().lower()",
+      "matching_line": 23,
+      "context": ""
+    },
+    "18": {
+      "content": "",
+      "matching_line": 24,
+      "context": ""
+    },
+    "19": {
+      "content": "        #end calculator",
+      "matching_line": 25,
+      "context": ""
+    },
+    "20": {
+      "content": "        if op == 'q':",
+      "matching_line": 26,
+      "context": ""
+    },
+    "21": {
+      "content": "            print(\"\\nSee ya\\n\")",
+      "matching_line": 27,
+      "context": ""
+    },
+    "22": {
+      "content": "            break",
+      "matching_line": 28,
+      "context": ""
+    },
+    "23": {
+      "content": "",
+      "matching_line": 29,
+      "context": ""
+    },
+    "24": {
+      "content": "        #invalid input",
+      "matching_line": 30,
+      "context": ""
+    },
+    "25": {
+      "content": "        if op not in binary_ops and op not in unary_ops:",
+      "matching_line": 31,
+      "context": ""
+    },
+    "26": {
+      "content": "            print(\"\\nInvalid choice. Please try again\")",
+      "matching_line": 32,
+      "context": ""
+    },
+    "27": {
+      "content": "            continue",
+      "matching_line": 33,
+      "context": ""
+    },
+    "28": {
+      "content": "",
+      "matching_line": 34,
+      "context": ""
+    },
+    "29": {
+      "content": "        #branch for unary operations",
+      "matching_line": 35,
+      "context": ""
+    },
+    "30": {
+      "content": "        if op in unary_ops:",
+      "matching_line": 36,
+      "context": ""
+    },
+    "31": {
+      "content": "            try:",
+      "matching_line": 37,
+      "context": ""
+    },
+    "32": {
+      "content": "                num1 = int(input(\"\\nPlease enter a number -> \"))",
+      "matching_line": 38,
+      "context": ""
+    },
+    "33": {
+      "content": "            except ValueError:",
+      "matching_line": 39,
+      "context": ""
+    },
+    "34": {
+      "content": "                print(\"\\nInvalid value. Please enter an actual number\")",
+      "matching_line": 40,
+      "context": ""
+    },
+    "35": {
+      "content": "                continue",
+      "matching_line": 41,
+      "context": ""
+    },
+    "36": {
+      "content": "",
+      "matching_line": 42,
+      "context": ""
+    },
+    "37": {
+      "content": "            #perform unary operations. If else tree",
+      "matching_line": 43,
+      "context": ""
+    },
+    "38": {
+      "content": "            if op == \"abs\":",
+      "matching_line": 44,
+      "context": ""
+    },
+    "39": {
+      "content": "                result = abs(num1)",
+      "matching_line": 45,
+      "context": ""
+    },
+    "40": {
+      "content": "",
+      "matching_line": 48,
+      "context": ""
+    },
+    "41": {
+      "content": "            print(f\"\\n{op}({num1}) = {result}\")",
+      "matching_line": 49,
+      "context": ""
+    },
+    "42": {
+      "content": "            continue",
+      "matching_line": 50,
+      "context": ""
+    },
+    "43": {
+      "content": "",
+      "matching_line": 51,
+      "context": ""
+    },
+    "44": {
+      "content": "        #branch for binary operations",
+      "matching_line": 52,
+      "context": ""
+    },
+    "45": {
+      "content": "        try:",
+      "matching_line": 53,
+      "context": ""
+    },
+    "46": {
+      "content": "            num1 = int(input(\"\\nPlease enter the first number -> \"))",
+      "matching_line": 54,
+      "context": ""
+    },
+    "47": {
+      "content": "            num2 = int(input(\"\\nPlease enter the second number -> \"))",
+      "matching_line": 55,
+      "context": ""
+    },
+    "48": {
+      "content": "        except ValueError:",
+      "matching_line": 56,
+      "context": ""
+    },
+    "49": {
+      "content": "            print(\"\\nInvalid values. Please enter actual numbers\")",
+      "matching_line": 57,
+      "context": ""
+    },
+    "50": {
+      "content": "            continue",
+      "matching_line": 58,
+      "context": ""
+    },
+    "51": {
+      "content": "",
+      "matching_line": 59,
+      "context": ""
+    },
+    "52": {
+      "content": "        #perform the operations. If else tree",
+      "matching_line": 60,
+      "context": ""
+    },
+    "53": {
+      "content": "        if op == \"+\":",
+      "matching_line": 61,
+      "context": ""
+    },
+    "54": {
+      "content": "            result = num1 + num2",
+      "matching_line": 62,
+      "context": ""
+    },
+    "55": {
+      "content": "        elif op == \"-\":",
+      "matching_line": 63,
+      "context": ""
+    },
+    "56": {
+      "content": "            result = num1 - num2",
+      "matching_line": 64,
+      "context": ""
+    },
+    "57": {
+      "content": "        elif op == \"*\":",
+      "matching_line": 65,
+      "context": ""
+    },
+    "58": {
+      "content": "            result = num1 * num2",
+      "matching_line": 66,
+      "context": ""
+    },
+    "59": {
+      "content": "        elif op == \"/\":",
+      "matching_line": 67,
+      "context": ""
+    },
+    "60": {
+      "content": "            if num2 == 0:",
+      "matching_line": 68,
+      "context": ""
+    },
+    "61": {
+      "content": "                print(\"\\nDIVIDE BY 0 ERROR\")",
+      "matching_line": 69,
+      "context": ""
+    },
+    "62": {
+      "content": "                continue",
+      "matching_line": 70,
+      "context": ""
+    },
+    "63": {
+      "content": "            else:",
+      "matching_line": 71,
+      "context": ""
+    },
+    "64": {
+      "content": "                result = num1 / num2",
+      "matching_line": 72,
+      "context": ""
+    },
+    "65": {
+      "content": "",
+      "matching_line": 73,
+      "context": ""
+    },
+    "66": {
+      "content": "        #show the result",
+      "matching_line": 74,
+      "context": ""
+    },
+    "67": {
+      "content": "        print(f\"\\n{num1} {op} {num2} = {result}\\n\")",
+      "matching_line": 75,
+      "context": ""
+    },
+    "68": {
+      "content": "",
+      "matching_line": 76,
+      "context": ""
+    },
+    "69": {
+      "content": "",
+      "matching_line": 77,
+      "context": ""
+    },
+    "70": {
+      "content": "",
+      "matching_line": 78,
+      "context": ""
+    },
+    "71": {
+      "content": "#run the calculator",
+      "matching_line": 79,
+      "context": ""
+    },
+    "72": {
+      "content": "if __name__ == \"__main__\":",
+      "matching_line": 80,
+      "context": ""
+    },
+    "73": {
+      "content": "    calculator()",
+      "matching_line": 81,
+      "context": ""
+    }
+  }
+}
