@@ -7,14 +7,14 @@ import sys
 import json
 
 #Define URL for the repo that needs to be traversed
-url = "https://github.com/example/repo.git"
+url = "https://github.com/ManziMunyambo/COMP-3110-Group-Project-Test-Repo.git"
 
 #Temporarily clone the repo
 with tempfile.TemporaryDirectory() as tmp_dir:
     repo = Repository(url, clone_repo_to=tmp_dir)
 
     #Define the path to the directory where the comparison files will be accessed by the change detection algorithm
-    output_dir = Path("bug_files")
+    output_dir = Path("data/bug_files")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     #Define the empty list of commits which will be pulled out
