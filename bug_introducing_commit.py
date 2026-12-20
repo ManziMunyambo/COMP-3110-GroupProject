@@ -134,4 +134,3 @@ with tempfile.TemporaryDirectory() as tmp_dir:
                         print("The content of the file being compared to in this commit was empty, so it was introduced between these 2 commits")
             #Print out the details of the findings
             print("The file "+ file.filename+" had a bug fixed at commit "+ commit.hash +": \'"+commit.msg+"\' and was introduced in commit "+ introducing_commit.hash +": \'"+ introducing_commit.msg+"\'\n")
-

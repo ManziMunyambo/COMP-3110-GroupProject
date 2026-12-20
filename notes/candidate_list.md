@@ -1,4 +1,19 @@
-How to Use the Candidate List Generation
+Algorithm for Candidate List Generation (Call generate_candidate_list(FileA, FileB, num_candiadtes, threshold) to run)
+1. Define an empty dictionary to hold the candidate lists generated
+2. Traverse through File A, and ignore all lines which were already matched
+3. For unmatched lines:
+    - Create an entry in the dictionary for this line, including the line number (key), content, context, and an empty candidate list
+    - Find the candidate pairings for that single line
+4. To find candidate pairings for a line:
+    - Calculate the simhash of the line's content and context separately 
+    - Sort out the lines from File B which are unmatched
+    - For each unmatched line in File B, calculates the simhashes for its content and context
+    - Caluclate the hamming distance between File A and File B based on the weighted average of their combined content and context simhashes
+    - If the hamming distance is above the threshold and is within the lowest num_candidate scores, store it 
+    - Once all unmatched lines in FileB have been compared, store the top num_candidate lines as the as the candidate_list for FileA in the candidate list dictionary
+5. Return the dictionary
+
+How to Use the Candidate List Generation (Input/Output Specifications for Integration)
 
 There are 5 functions in the candidate_list_generation.py file. 4 of the 5 are helper functions which should not need to be called externally. 
 Call generate_candidate_list(FileA, FileB, num_candidates, threshold) -> total_candidate_list to generate the candidate lists for lines in File A 
