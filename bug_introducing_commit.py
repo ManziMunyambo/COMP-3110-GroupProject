@@ -62,9 +62,6 @@ with tempfile.TemporaryDirectory() as tmp_dir:
             added_line_numbers = [line_num for line_num, _ in parsed_file["added"]]
             deleted_line_numbers = [line_num for line_num, _ in parsed_file["deleted"]]
             changed_lines = set(added_line_numbers) | set(deleted_line_numbers)
-            #Print out line numbers which we want to be found
-            print("Lines that have changed: ")
-            print(changed_lines)
             #Create a "found" variable to determine when to stop traversing
             found = False
 
@@ -78,14 +75,32 @@ with tempfile.TemporaryDirectory() as tmp_dir:
                 #If file is empty, skip the file and move to the next one
                 print("File to compare against is empty, moving on to the next one")
                 continue
-            #Find the current commit's parent
+            #Find the current commit's latest parent which had that file modified in it
+            found_parent = False
+            parent_hash = find_parent_hash(commit, git)
+            initial_parent_commit = None
+            candidate = git.get_commit(parent_hash)
+            while not found_parent:
+                if any(
+                    file.new_path in (modified.new_path, modified.old_path)
+                    for modified in candidate.modified_files
+                    ):      
+                    initial_parent_commit = candidate          
+                    found_parent = True
+                else:
+                    parent_hash = find_parent_hash(candidate, git)
+                    candidate = git.get_commit(parent_hash)
+            if initial_parent_commit is None:
+                print(f"No parent commit for fix {commit.hash}; skipping traversal")
+                continue
+            #Reset the parent hash to the direct parent of the current commit
             initial_parent_hash = find_parent_hash(commit, git)
             if initial_parent_hash is None:
-                print(f"No parent commit for fix {commit.hash[:7]}; skipping traversal")
+                print(f"No parent commit for fix {commit.hash}; skipping traversal")
                 continue
             next_commit = git.get_commit(initial_parent_hash)
             #Begin by assuming the introducing commit is the previous commit - this will only be updated with commits that contain the modified file
-            introducing_commit = next_commit
+            introducing_commit = initial_parent_commit
             #Traverse back in commits until the modified files appear in that commit's modified files list
             while not found:
                 #Check if the parent commit contains the file we are looking for in the modified files
@@ -107,7 +122,7 @@ with tempfile.TemporaryDirectory() as tmp_dir:
                     if working_comparison_content is not None:
                         working_file_path.write_text(working_comparison_content, encoding="utf-8")
                         #Run the line change detection algorithm on the 2 files which were stored
-                        result = subprocess.run([sys.executable, "main.py", "--bug"], check=True)#, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                        result = subprocess.run([sys.executable, "main.py", "--bug"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                         #Check if the outputted library contains the line numbers which were flagged
                         output_file_path = Path("resolution_results/bugfile_revised.json")
                         comparison_output = output_file_path.read_text(encoding="utf-8")
