@@ -1,0 +1,291 @@
+{
+  "file_A": {
+    "1": {
+      "content": "public final class TemperatureConverter {",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "private TemperatureConverter() {",
+      "matching_line": -1,
+      "context": "public final class TemperatureConverter {  } "
+    },
+    "4": {
+      "content": "}",
+      "matching_line": -1,
+      "context": " private TemperatureConverter() {  public static double celsiusToFahrenheit(double celsius) {"
+    },
+    "5": {
+      "content": "",
+      "matching_line": 4,
+      "context": ""
+    },
+    "6": {
+      "content": "public static double celsiusToFahrenheit(double celsius) {",
+      "matching_line": 5,
+      "context": ""
+    },
+    "7": {
+      "content": "return celsius * 9.0 / 5.0 + 32.0;",
+      "matching_line": 6,
+      "context": ""
+    },
+    "8": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "public static double celsiusToFahrenheit(double celsius) { return celsius * 9.0 / 5.0 + 32.0;  public static double celsiusToKelvin(double celsius) {"
+    },
+    "9": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return celsius * 9.0 / 5.0 + 32.0; } public static double celsiusToKelvin(double celsius) { return celsius + 273.15;"
+    },
+    "10": {
+      "content": "public static double celsiusToKelvin(double celsius) {",
+      "matching_line": -1,
+      "context": "}  return celsius + 273.15; }"
+    },
+    "11": {
+      "content": "return celsius + 273.15;",
+      "matching_line": -1,
+      "context": " public static double celsiusToKelvin(double celsius) { } "
+    },
+    "12": {
+      "content": "}",
+      "matching_line": 7,
+      "context": ""
+    },
+    "13": {
+      "content": "",
+      "matching_line": 8,
+      "context": ""
+    },
+    "14": {
+      "content": "public static double fahrenheitToCelsius(double fahrenheit) {",
+      "matching_line": 9,
+      "context": ""
+    },
+    "15": {
+      "content": "return (fahrenheit - 32.0) * 5.0 / 9.0;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "16": {
+      "content": "}",
+      "matching_line": 11,
+      "context": ""
+    },
+    "17": {
+      "content": "",
+      "matching_line": 12,
+      "context": ""
+    },
+    "18": {
+      "content": "public static double fahrenheitToKelvin(double fahrenheit) {",
+      "matching_line": 17,
+      "context": ""
+    },
+    "19": {
+      "content": "return (fahrenheit - 32.0) * 5.0 / 9.0 + 273.15;",
+      "matching_line": -1,
+      "context": " public static double fahrenheitToKelvin(double fahrenheit) { } "
+    },
+    "20": {
+      "content": "}",
+      "matching_line": 19,
+      "context": ""
+    },
+    "21": {
+      "content": "",
+      "matching_line": 20,
+      "context": ""
+    },
+    "22": {
+      "content": "public static double kelvinToCelsius(double kelvin) {",
+      "matching_line": 21,
+      "context": ""
+    },
+    "23": {
+      "content": "return kelvin - 273.15;",
+      "matching_line": -1,
+      "context": " public static double kelvinToCelsius(double kelvin) { } "
+    },
+    "24": {
+      "content": "}",
+      "matching_line": 23,
+      "context": ""
+    },
+    "25": {
+      "content": "",
+      "matching_line": 24,
+      "context": ""
+    },
+    "26": {
+      "content": "public static double kelvinToFahrenheit(double kelvin) {",
+      "matching_line": 25,
+      "context": ""
+    },
+    "27": {
+      "content": "return (kelvin - 273.15) * 9.0 / 5.0 + 32.0;",
+      "matching_line": -1,
+      "context": " public static double kelvinToFahrenheit(double kelvin) { } }"
+    },
+    "28": {
+      "content": "}",
+      "matching_line": 27,
+      "context": ""
+    },
+    "29": {
+      "content": "}",
+      "matching_line": 28,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "public final class TemperatureConverter {",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "private static final double KELVIN_OFFSET = 273.15;",
+      "matching_line": -1,
+      "context": "public final class TemperatureConverter {   public static double celsiusToFahrenheit(double celsius) {"
+    },
+    "4": {
+      "content": "",
+      "matching_line": 5,
+      "context": ""
+    },
+    "5": {
+      "content": "public static double celsiusToFahrenheit(double celsius) {",
+      "matching_line": 6,
+      "context": ""
+    },
+    "6": {
+      "content": "return celsius * 9.0 / 5.0 + 32.0;",
+      "matching_line": 7,
+      "context": ""
+    },
+    "7": {
+      "content": "}",
+      "matching_line": 12,
+      "context": ""
+    },
+    "8": {
+      "content": "",
+      "matching_line": 13,
+      "context": ""
+    },
+    "9": {
+      "content": "public static double fahrenheitToCelsius(double fahrenheit) {",
+      "matching_line": 14,
+      "context": ""
+    },
+    "10": {
+      "content": "return (fahrenheit - 32.0) * 5.0 / 9.0;",
+      "matching_line": 15,
+      "context": ""
+    },
+    "11": {
+      "content": "}",
+      "matching_line": 16,
+      "context": ""
+    },
+    "12": {
+      "content": "",
+      "matching_line": 17,
+      "context": ""
+    },
+    "13": {
+      "content": "public static double celsiusToKelvin(double celsius) {",
+      "matching_line": -1,
+      "context": "}  return celsius + KELVIN_OFFSET; }"
+    },
+    "14": {
+      "content": "return celsius + KELVIN_OFFSET;",
+      "matching_line": -1,
+      "context": " public static double celsiusToKelvin(double celsius) { } "
+    },
+    "15": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "public static double celsiusToKelvin(double celsius) { return celsius + KELVIN_OFFSET;  public static double fahrenheitToKelvin(double fahrenheit) {"
+    },
+    "16": {
+      "content": "",
+      "matching_line": -1,
+      "context": "return celsius + KELVIN_OFFSET; } public static double fahrenheitToKelvin(double fahrenheit) { return celsiusToKelvin(fahrenheitToCelsius(fahrenheit));"
+    },
+    "17": {
+      "content": "public static double fahrenheitToKelvin(double fahrenheit) {",
+      "matching_line": 18,
+      "context": ""
+    },
+    "18": {
+      "content": "return celsiusToKelvin(fahrenheitToCelsius(fahrenheit));",
+      "matching_line": -1,
+      "context": " public static double fahrenheitToKelvin(double fahrenheit) { } "
+    },
+    "19": {
+      "content": "}",
+      "matching_line": 20,
+      "context": ""
+    },
+    "20": {
+      "content": "",
+      "matching_line": 21,
+      "context": ""
+    },
+    "21": {
+      "content": "public static double kelvinToCelsius(double kelvin) {",
+      "matching_line": 22,
+      "context": ""
+    },
+    "22": {
+      "content": "return kelvin - KELVIN_OFFSET;",
+      "matching_line": -1,
+      "context": " public static double kelvinToCelsius(double kelvin) { } "
+    },
+    "23": {
+      "content": "}",
+      "matching_line": 24,
+      "context": ""
+    },
+    "24": {
+      "content": "",
+      "matching_line": 25,
+      "context": ""
+    },
+    "25": {
+      "content": "public static double kelvinToFahrenheit(double kelvin) {",
+      "matching_line": 26,
+      "context": ""
+    },
+    "26": {
+      "content": "return (kelvin - KELVIN_OFFSET) * 9.0 / 5.0 + 32.0;",
+      "matching_line": -1,
+      "context": " public static double kelvinToFahrenheit(double kelvin) { } }"
+    },
+    "27": {
+      "content": "}",
+      "matching_line": 28,
+      "context": ""
+    },
+    "28": {
+      "content": "}",
+      "matching_line": 29,
+      "context": ""
+    }
+  }
+}

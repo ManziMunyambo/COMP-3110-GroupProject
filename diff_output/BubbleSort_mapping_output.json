@@ -1,0 +1,201 @@
+{
+  "file_A": {
+    "1": {
+      "content": "class BubbleSort implements SortAlgorithm {",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "@Override",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "public <T extends Comparable<T>> T[] sort(T[] array) {",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "for (int i = 1, size = array.length; i < size; ++i) {",
+      "matching_line": -1,
+      "context": "@Override public <T extends Comparable<T>> T[] sort(T[] array) { boolean swapped = false; for (int j = 0; j < size - i; ++j) {"
+    },
+    "6": {
+      "content": "boolean swapped = false;",
+      "matching_line": -1,
+      "context": "public <T extends Comparable<T>> T[] sort(T[] array) { for (int i = 1, size = array.length; i < size; ++i) { for (int j = 0; j < size - i; ++j) { if (SortUtils.greater(array[j], array[j + 1])) {"
+    },
+    "7": {
+      "content": "for (int j = 0; j < size - i; ++j) {",
+      "matching_line": -1,
+      "context": "for (int i = 1, size = array.length; i < size; ++i) { boolean swapped = false; if (SortUtils.greater(array[j], array[j + 1])) { SortUtils.swap(array, j, j + 1);"
+    },
+    "8": {
+      "content": "if (SortUtils.greater(array[j], array[j + 1])) {",
+      "matching_line": 11,
+      "context": ""
+    },
+    "9": {
+      "content": "SortUtils.swap(array, j, j + 1);",
+      "matching_line": 12,
+      "context": ""
+    },
+    "10": {
+      "content": "swapped = true;",
+      "matching_line": -1,
+      "context": "if (SortUtils.greater(array[j], array[j + 1])) { SortUtils.swap(array, j, j + 1); } }"
+    },
+    "11": {
+      "content": "}",
+      "matching_line": 14,
+      "context": ""
+    },
+    "12": {
+      "content": "}",
+      "matching_line": 15,
+      "context": ""
+    },
+    "13": {
+      "content": "if (!swapped) {",
+      "matching_line": -1,
+      "context": "} } break; }"
+    },
+    "14": {
+      "content": "break;",
+      "matching_line": -1,
+      "context": "} if (!swapped) { } }"
+    },
+    "15": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "if (!swapped) { break; } return array;"
+    },
+    "16": {
+      "content": "}",
+      "matching_line": 17,
+      "context": ""
+    },
+    "17": {
+      "content": "return array;",
+      "matching_line": 18,
+      "context": ""
+    },
+    "18": {
+      "content": "}",
+      "matching_line": 19,
+      "context": ""
+    },
+    "19": {
+      "content": "}",
+      "matching_line": 20,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "class BubbleSort implements SortAlgorithm {",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "@Override",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "public <T extends Comparable<T>> T[] sort(T[] array) {",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "if (array == null) {",
+      "matching_line": -1,
+      "context": "@Override public <T extends Comparable<T>> T[] sort(T[] array) { return array; }"
+    },
+    "6": {
+      "content": "return array;",
+      "matching_line": -1,
+      "context": "public <T extends Comparable<T>> T[] sort(T[] array) { if (array == null) { } for (int i = 1, n = array.length; i < n; i++) {"
+    },
+    "7": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "if (array == null) { return array; for (int i = 1, n = array.length; i < n; i++) { boolean didSwap = false;"
+    },
+    "8": {
+      "content": "for (int i = 1, n = array.length; i < n; i++) {",
+      "matching_line": -1,
+      "context": "return array; } boolean didSwap = false; for (int j = 0; j < n - i; j++) {"
+    },
+    "9": {
+      "content": "boolean didSwap = false;",
+      "matching_line": -1,
+      "context": "} for (int i = 1, n = array.length; i < n; i++) { for (int j = 0; j < n - i; j++) { if (SortUtils.greater(array[j], array[j + 1])) {"
+    },
+    "10": {
+      "content": "for (int j = 0; j < n - i; j++) {",
+      "matching_line": -1,
+      "context": "for (int i = 1, n = array.length; i < n; i++) { boolean didSwap = false; if (SortUtils.greater(array[j], array[j + 1])) { SortUtils.swap(array, j, j + 1);"
+    },
+    "11": {
+      "content": "if (SortUtils.greater(array[j], array[j + 1])) {",
+      "matching_line": 8,
+      "context": ""
+    },
+    "12": {
+      "content": "SortUtils.swap(array, j, j + 1);",
+      "matching_line": 9,
+      "context": ""
+    },
+    "13": {
+      "content": "didSwap = true;",
+      "matching_line": -1,
+      "context": "if (SortUtils.greater(array[j], array[j + 1])) { SortUtils.swap(array, j, j + 1); } }"
+    },
+    "14": {
+      "content": "}",
+      "matching_line": 11,
+      "context": ""
+    },
+    "15": {
+      "content": "}",
+      "matching_line": 12,
+      "context": ""
+    },
+    "16": {
+      "content": "if (!didSwap) break;",
+      "matching_line": -1,
+      "context": "} } } return array;"
+    },
+    "17": {
+      "content": "}",
+      "matching_line": 16,
+      "context": ""
+    },
+    "18": {
+      "content": "return array;",
+      "matching_line": 17,
+      "context": ""
+    },
+    "19": {
+      "content": "}",
+      "matching_line": 18,
+      "context": ""
+    },
+    "20": {
+      "content": "}",
+      "matching_line": 19,
+      "context": ""
+    }
+  }
+}

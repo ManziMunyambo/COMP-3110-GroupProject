@@ -1,0 +1,7 @@
+Evaluation Results for test_files/ResourceCompareInput.xml
+Correct Mappings: 13/15
+Accuracy: 86.67%
+
+Errors:
+Old 83: Expected 149, Got 140
+Old 88: Expected -1, Got 76

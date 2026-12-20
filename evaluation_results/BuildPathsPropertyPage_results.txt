@@ -1,0 +1,7 @@
+Evaluation Results for test_files/BuildPathsPropertyPage.xml
+Correct Mappings: 11/13
+Accuracy: 84.62%
+
+Errors:
+Old 59: Expected 64, Got -1
+Old 63: Expected -1, Got 53

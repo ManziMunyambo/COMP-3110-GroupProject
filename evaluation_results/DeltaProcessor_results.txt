@@ -1,0 +1,9 @@
+Evaluation Results for test_files/DeltaProcessor.xml
+Correct Mappings: 8/12
+Accuracy: 66.67%
+
+Errors:
+Old 2019: Expected -1, Got 2083
+Old 2023: Expected -1, Got 1678
+Old 2025: Expected 2086, Got -1
+Old 2028: Expected -1, Got 2089

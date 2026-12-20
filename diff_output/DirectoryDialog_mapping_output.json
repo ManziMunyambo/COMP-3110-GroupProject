@@ -1,0 +1,2386 @@
+{
+  "file_A": {
+    "1": {
+      "content": "package org.eclipse.swt.widgets;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "/*",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* (c) Copyright IBM Corp. 2000, 2001.",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "* All Rights Reserved",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "*/",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.swt.internal.*;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "import org.eclipse.swt.internal.win32.*;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.swt.*;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "import org.eclipse.swt.widgets.*;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "/**",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "* Instances of this class allow the user to navigate",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "* the file system and select a directory.",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "* <p>",
+      "matching_line": 16,
+      "context": ""
+    },
+    "17": {
+      "content": "* IMPORTANT: This class is intended to be subclassed <em>only</em>",
+      "matching_line": 17,
+      "context": ""
+    },
+    "18": {
+      "content": "* within the SWT implementation.",
+      "matching_line": 18,
+      "context": ""
+    },
+    "19": {
+      "content": "* </p>",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "*/",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "",
+      "matching_line": 21,
+      "context": ""
+    },
+    "22": {
+      "content": "public class DirectoryDialog extends Dialog {",
+      "matching_line": 22,
+      "context": ""
+    },
+    "23": {
+      "content": "String message = \"\", filterPath = \"\";",
+      "matching_line": 23,
+      "context": ""
+    },
+    "24": {
+      "content": "String directoryPath;",
+      "matching_line": 24,
+      "context": ""
+    },
+    "25": {
+      "content": "",
+      "matching_line": 25,
+      "context": ""
+    },
+    "26": {
+      "content": "/**",
+      "matching_line": 26,
+      "context": ""
+    },
+    "27": {
+      "content": "* Constructs a new instance of this class given only its",
+      "matching_line": 27,
+      "context": ""
+    },
+    "28": {
+      "content": "* parent.",
+      "matching_line": 28,
+      "context": ""
+    },
+    "29": {
+      "content": "* <p>",
+      "matching_line": 29,
+      "context": ""
+    },
+    "30": {
+      "content": "* Note: Currently, null can be passed in for the parent.",
+      "matching_line": 30,
+      "context": ""
+    },
+    "31": {
+      "content": "* This has the effect of creating the dialog on the currently active",
+      "matching_line": 31,
+      "context": ""
+    },
+    "32": {
+      "content": "* display if there is one. If there is no current display, the",
+      "matching_line": 32,
+      "context": ""
+    },
+    "33": {
+      "content": "* dialog is created on a \"default\" display. <b>Passing in null as",
+      "matching_line": 33,
+      "context": ""
+    },
+    "34": {
+      "content": "* the parent is not considered to be good coding style,",
+      "matching_line": 34,
+      "context": ""
+    },
+    "35": {
+      "content": "* and may not be supported in a future release of SWT.</b>",
+      "matching_line": 35,
+      "context": ""
+    },
+    "36": {
+      "content": "* </p>",
+      "matching_line": 36,
+      "context": ""
+    },
+    "37": {
+      "content": "*",
+      "matching_line": 37,
+      "context": ""
+    },
+    "38": {
+      "content": "* @param parent a shell which will be the parent of the new instance",
+      "matching_line": 38,
+      "context": ""
+    },
+    "39": {
+      "content": "*",
+      "matching_line": 39,
+      "context": ""
+    },
+    "40": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 40,
+      "context": ""
+    },
+    "41": {
+      "content": "*    <li>ERROR_NULL_ARGUMENT - if the parent is null</li>",
+      "matching_line": 41,
+      "context": ""
+    },
+    "42": {
+      "content": "* </ul>",
+      "matching_line": 42,
+      "context": ""
+    },
+    "43": {
+      "content": "* @exception SWTException <ul>",
+      "matching_line": 43,
+      "context": ""
+    },
+    "44": {
+      "content": "*    <li>ERROR_THREAD_INVALID_ACCESS - if not called from the thread that created the parent</li>",
+      "matching_line": 44,
+      "context": ""
+    },
+    "45": {
+      "content": "*    <li>ERROR_INVALID_SUBCLASS - if this class is not an allowed subclass</li>",
+      "matching_line": 45,
+      "context": ""
+    },
+    "46": {
+      "content": "* </ul>",
+      "matching_line": 46,
+      "context": ""
+    },
+    "47": {
+      "content": "*/",
+      "matching_line": 47,
+      "context": ""
+    },
+    "48": {
+      "content": "public DirectoryDialog (Shell parent) {",
+      "matching_line": 48,
+      "context": ""
+    },
+    "49": {
+      "content": "this (parent, SWT.PRIMARY_MODAL);",
+      "matching_line": 49,
+      "context": ""
+    },
+    "50": {
+      "content": "}",
+      "matching_line": 50,
+      "context": ""
+    },
+    "51": {
+      "content": "",
+      "matching_line": 51,
+      "context": ""
+    },
+    "52": {
+      "content": "/**",
+      "matching_line": 52,
+      "context": ""
+    },
+    "53": {
+      "content": "* Constructs a new instance of this class given its parent",
+      "matching_line": 53,
+      "context": ""
+    },
+    "54": {
+      "content": "* and a style value describing its behavior and appearance.",
+      "matching_line": 54,
+      "context": ""
+    },
+    "55": {
+      "content": "* <p>",
+      "matching_line": 55,
+      "context": ""
+    },
+    "56": {
+      "content": "* The style value is either one of the style constants defined in",
+      "matching_line": 56,
+      "context": ""
+    },
+    "57": {
+      "content": "* class <code>SWT</code> which is applicable to instances of this",
+      "matching_line": 57,
+      "context": ""
+    },
+    "58": {
+      "content": "* class, or must be built by <em>bitwise OR</em>'ing together",
+      "matching_line": 58,
+      "context": ""
+    },
+    "59": {
+      "content": "* (that is, using the <code>int</code> \"|\" operator) two or more",
+      "matching_line": 59,
+      "context": ""
+    },
+    "60": {
+      "content": "* of those <code>SWT</code> style constants. The class description",
+      "matching_line": 60,
+      "context": ""
+    },
+    "61": {
+      "content": "* for all SWT dialog classes should include a comment which",
+      "matching_line": 61,
+      "context": ""
+    },
+    "62": {
+      "content": "* describes the style constants which are applicable to the class.",
+      "matching_line": 62,
+      "context": ""
+    },
+    "63": {
+      "content": "* </p>",
+      "matching_line": 63,
+      "context": ""
+    },
+    "64": {
+      "content": "* Note: Currently, null can be passed in for the parent.",
+      "matching_line": 64,
+      "context": ""
+    },
+    "65": {
+      "content": "* This has the effect of creating the dialog on the currently active",
+      "matching_line": 65,
+      "context": ""
+    },
+    "66": {
+      "content": "* display if there is one. If there is no current display, the",
+      "matching_line": 66,
+      "context": ""
+    },
+    "67": {
+      "content": "* dialog is created on a \"default\" display. <b>Passing in null as",
+      "matching_line": 67,
+      "context": ""
+    },
+    "68": {
+      "content": "* the parent is not considered to be good coding style,",
+      "matching_line": 68,
+      "context": ""
+    },
+    "69": {
+      "content": "* and may not be supported in a future release of SWT.</b>",
+      "matching_line": 69,
+      "context": ""
+    },
+    "70": {
+      "content": "* </p>",
+      "matching_line": 70,
+      "context": ""
+    },
+    "71": {
+      "content": "*",
+      "matching_line": 71,
+      "context": ""
+    },
+    "72": {
+      "content": "* @param parent a shell which will be the parent of the new instance",
+      "matching_line": 72,
+      "context": ""
+    },
+    "73": {
+      "content": "*",
+      "matching_line": 73,
+      "context": ""
+    },
+    "74": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 74,
+      "context": ""
+    },
+    "75": {
+      "content": "*    <li>ERROR_NULL_ARGUMENT - if the parent is null</li>",
+      "matching_line": 75,
+      "context": ""
+    },
+    "76": {
+      "content": "* </ul>",
+      "matching_line": 76,
+      "context": ""
+    },
+    "77": {
+      "content": "* @exception SWTException <ul>",
+      "matching_line": 77,
+      "context": ""
+    },
+    "78": {
+      "content": "*    <li>ERROR_THREAD_INVALID_ACCESS - if not called from the thread that created the parent</li>",
+      "matching_line": 78,
+      "context": ""
+    },
+    "79": {
+      "content": "*    <li>ERROR_INVALID_SUBCLASS - if this class is not an allowed subclass</li>",
+      "matching_line": 79,
+      "context": ""
+    },
+    "80": {
+      "content": "* </ul>",
+      "matching_line": 80,
+      "context": ""
+    },
+    "81": {
+      "content": "*/",
+      "matching_line": 81,
+      "context": ""
+    },
+    "82": {
+      "content": "public DirectoryDialog (Shell parent, int style) {",
+      "matching_line": 82,
+      "context": ""
+    },
+    "83": {
+      "content": "super (parent, style);",
+      "matching_line": 83,
+      "context": ""
+    },
+    "84": {
+      "content": "}",
+      "matching_line": 84,
+      "context": ""
+    },
+    "85": {
+      "content": "",
+      "matching_line": 85,
+      "context": ""
+    },
+    "86": {
+      "content": "int BrowseCallbackProc (int hwnd, int uMsg, int lParam, int lpData) {",
+      "matching_line": 86,
+      "context": ""
+    },
+    "87": {
+      "content": "switch (uMsg) {",
+      "matching_line": 87,
+      "context": ""
+    },
+    "88": {
+      "content": "case OS.BFFM_INITIALIZED:",
+      "matching_line": 88,
+      "context": ""
+    },
+    "89": {
+      "content": "if (filterPath != null && filterPath.length () != 0) {",
+      "matching_line": 89,
+      "context": ""
+    },
+    "90": {
+      "content": "/* Use the character encoding for the default locale */",
+      "matching_line": 90,
+      "context": ""
+    },
+    "91": {
+      "content": "byte [] buffer = Converter.wcsToMbcs (0, filterPath, true);",
+      "matching_line": -1,
+      "context": "if (filterPath != null && filterPath.length () != 0) { /* Use the character encoding for the default locale */ OS.SendMessage (hwnd, OS.BFFM_SETSELECTION, 1, buffer); }"
+    },
+    "92": {
+      "content": "OS.SendMessage (hwnd, OS.BFFM_SETSELECTION, 1, buffer);",
+      "matching_line": 92,
+      "context": ""
+    },
+    "93": {
+      "content": "}",
+      "matching_line": 93,
+      "context": ""
+    },
+    "94": {
+      "content": "if (title != null && title.length () != 0) {",
+      "matching_line": 94,
+      "context": ""
+    },
+    "95": {
+      "content": "/* Use the character encoding for the default locale */",
+      "matching_line": 95,
+      "context": ""
+    },
+    "96": {
+      "content": "byte [] buffer = Converter.wcsToMbcs (0, title, true);",
+      "matching_line": -1,
+      "context": "if (title != null && title.length () != 0) { /* Use the character encoding for the default locale */ OS.SetWindowText (hwnd, buffer); }"
+    },
+    "97": {
+      "content": "OS.SetWindowText (hwnd, buffer);",
+      "matching_line": 97,
+      "context": ""
+    },
+    "98": {
+      "content": "}",
+      "matching_line": 98,
+      "context": ""
+    },
+    "99": {
+      "content": "break;",
+      "matching_line": 99,
+      "context": ""
+    },
+    "100": {
+      "content": "case OS.BFFM_VALIDATEFAILED:",
+      "matching_line": -1,
+      "context": "} break; byte [] buffer1 = new byte [256]; OS.MoveMemory (buffer1, lParam, 256);"
+    },
+    "101": {
+      "content": "byte [] buffer1 = new byte [256];",
+      "matching_line": -1,
+      "context": "break; case OS.BFFM_VALIDATEFAILED: OS.MoveMemory (buffer1, lParam, 256); /* Use the character encoding for the default locale */"
+    },
+    "102": {
+      "content": "OS.MoveMemory (buffer1, lParam, 256);",
+      "matching_line": -1,
+      "context": "case OS.BFFM_VALIDATEFAILED: byte [] buffer1 = new byte [256]; /* Use the character encoding for the default locale */ char [] buffer2 = Converter.mbcsToWcs (0, buffer1);"
+    },
+    "103": {
+      "content": "/* Use the character encoding for the default locale */",
+      "matching_line": 102,
+      "context": ""
+    },
+    "104": {
+      "content": "char [] buffer2 = Converter.mbcsToWcs (0, buffer1);",
+      "matching_line": -1,
+      "context": "OS.MoveMemory (buffer1, lParam, 256); /* Use the character encoding for the default locale */ int length = 0; while (length < buffer2.length && buffer2 [length] != 0) length++;"
+    },
+    "105": {
+      "content": "int length = 0;",
+      "matching_line": -1,
+      "context": "/* Use the character encoding for the default locale */ char [] buffer2 = Converter.mbcsToWcs (0, buffer1); while (length < buffer2.length && buffer2 [length] != 0) length++; directoryPath = new String (buffer2, 0, length);"
+    },
+    "106": {
+      "content": "while (length < buffer2.length && buffer2 [length] != 0) length++;",
+      "matching_line": -1,
+      "context": "char [] buffer2 = Converter.mbcsToWcs (0, buffer1); int length = 0; directoryPath = new String (buffer2, 0, length); break;"
+    },
+    "107": {
+      "content": "directoryPath = new String (buffer2, 0, length);",
+      "matching_line": -1,
+      "context": "int length = 0; while (length < buffer2.length && buffer2 [length] != 0) length++; break; }"
+    },
+    "108": {
+      "content": "break;",
+      "matching_line": 107,
+      "context": ""
+    },
+    "109": {
+      "content": "}",
+      "matching_line": 108,
+      "context": ""
+    },
+    "110": {
+      "content": "return 0;",
+      "matching_line": 109,
+      "context": ""
+    },
+    "111": {
+      "content": "}",
+      "matching_line": 110,
+      "context": ""
+    },
+    "112": {
+      "content": "",
+      "matching_line": 111,
+      "context": ""
+    },
+    "113": {
+      "content": "/**",
+      "matching_line": 112,
+      "context": ""
+    },
+    "114": {
+      "content": "* Returns the path which the dialog will use to filter",
+      "matching_line": 113,
+      "context": ""
+    },
+    "115": {
+      "content": "* the directories it shows.",
+      "matching_line": 114,
+      "context": ""
+    },
+    "116": {
+      "content": "*",
+      "matching_line": 115,
+      "context": ""
+    },
+    "117": {
+      "content": "* @return the filter path",
+      "matching_line": 116,
+      "context": ""
+    },
+    "118": {
+      "content": "*/",
+      "matching_line": 117,
+      "context": ""
+    },
+    "119": {
+      "content": "public String getFilterPath () {",
+      "matching_line": 118,
+      "context": ""
+    },
+    "120": {
+      "content": "return filterPath;",
+      "matching_line": 119,
+      "context": ""
+    },
+    "121": {
+      "content": "}",
+      "matching_line": 120,
+      "context": ""
+    },
+    "122": {
+      "content": "",
+      "matching_line": 121,
+      "context": ""
+    },
+    "123": {
+      "content": "/**",
+      "matching_line": 122,
+      "context": ""
+    },
+    "124": {
+      "content": "* Returns the dialog's message, which is a description of",
+      "matching_line": 123,
+      "context": ""
+    },
+    "125": {
+      "content": "* the purpose for which it was opened. This message will be",
+      "matching_line": 124,
+      "context": ""
+    },
+    "126": {
+      "content": "* visible on the dialog while it is open.",
+      "matching_line": 125,
+      "context": ""
+    },
+    "127": {
+      "content": "*",
+      "matching_line": 126,
+      "context": ""
+    },
+    "128": {
+      "content": "* @return the message",
+      "matching_line": 127,
+      "context": ""
+    },
+    "129": {
+      "content": "*/",
+      "matching_line": 128,
+      "context": ""
+    },
+    "130": {
+      "content": "public String getMessage () {",
+      "matching_line": 129,
+      "context": ""
+    },
+    "131": {
+      "content": "return message;",
+      "matching_line": 130,
+      "context": ""
+    },
+    "132": {
+      "content": "}",
+      "matching_line": 131,
+      "context": ""
+    },
+    "133": {
+      "content": "",
+      "matching_line": 132,
+      "context": ""
+    },
+    "134": {
+      "content": "/**",
+      "matching_line": 133,
+      "context": ""
+    },
+    "135": {
+      "content": "* Makes the dialog visible and brings it to the front",
+      "matching_line": 134,
+      "context": ""
+    },
+    "136": {
+      "content": "* of the display.",
+      "matching_line": 135,
+      "context": ""
+    },
+    "137": {
+      "content": "*",
+      "matching_line": 136,
+      "context": ""
+    },
+    "138": {
+      "content": "* @return a string describing the absolute path of the selected directory,",
+      "matching_line": 137,
+      "context": ""
+    },
+    "139": {
+      "content": "*         or null if the dialog was cancelled or an error occurred",
+      "matching_line": 138,
+      "context": ""
+    },
+    "140": {
+      "content": "*",
+      "matching_line": 139,
+      "context": ""
+    },
+    "141": {
+      "content": "* @exception SWTException <ul>",
+      "matching_line": 140,
+      "context": ""
+    },
+    "142": {
+      "content": "*    <li>ERROR_WIDGET_DISPOSED - if the dialog has been disposed</li>",
+      "matching_line": 141,
+      "context": ""
+    },
+    "143": {
+      "content": "*    <li>ERROR_THREAD_INVALID_ACCESS - if not called from the thread that created the dialog</li>",
+      "matching_line": 142,
+      "context": ""
+    },
+    "144": {
+      "content": "* </ul>",
+      "matching_line": 143,
+      "context": ""
+    },
+    "145": {
+      "content": "*/",
+      "matching_line": 144,
+      "context": ""
+    },
+    "146": {
+      "content": "public String open () {",
+      "matching_line": 145,
+      "context": ""
+    },
+    "147": {
+      "content": "",
+      "matching_line": 147,
+      "context": ""
+    },
+    "148": {
+      "content": "/* Initialize OLE */",
+      "matching_line": 148,
+      "context": ""
+    },
+    "149": {
+      "content": "OS.OleInitialize (0);",
+      "matching_line": 149,
+      "context": ""
+    },
+    "150": {
+      "content": "",
+      "matching_line": 150,
+      "context": ""
+    },
+    "151": {
+      "content": "int hHeap = OS.GetProcessHeap ();",
+      "matching_line": 151,
+      "context": ""
+    },
+    "152": {
+      "content": "",
+      "matching_line": 152,
+      "context": ""
+    },
+    "153": {
+      "content": "/* Get the owner HWND for the dialog */",
+      "matching_line": 153,
+      "context": ""
+    },
+    "154": {
+      "content": "int hwndOwner = 0;",
+      "matching_line": 154,
+      "context": ""
+    },
+    "155": {
+      "content": "if (parent != null) hwndOwner = parent.handle;",
+      "matching_line": 155,
+      "context": ""
+    },
+    "156": {
+      "content": "",
+      "matching_line": 156,
+      "context": ""
+    },
+    "157": {
+      "content": "/* Copy the message to OS memory */",
+      "matching_line": 157,
+      "context": ""
+    },
+    "158": {
+      "content": "int lpszTitle = 0;",
+      "matching_line": 158,
+      "context": ""
+    },
+    "159": {
+      "content": "if (message != null && message.length () != 0) {",
+      "matching_line": 159,
+      "context": ""
+    },
+    "160": {
+      "content": "/* Use the character encoding for the default locale */",
+      "matching_line": 160,
+      "context": ""
+    },
+    "161": {
+      "content": "byte [] buffer = Converter.wcsToMbcs (0, message, true);",
+      "matching_line": -1,
+      "context": "if (message != null && message.length () != 0) { /* Use the character encoding for the default locale */ lpszTitle = OS.HeapAlloc (hHeap, OS.HEAP_ZERO_MEMORY, buffer.length); OS.MoveMemory (lpszTitle, buffer, buffer.length);"
+    },
+    "162": {
+      "content": "lpszTitle = OS.HeapAlloc (hHeap, OS.HEAP_ZERO_MEMORY, buffer.length);",
+      "matching_line": -1,
+      "context": "/* Use the character encoding for the default locale */ byte [] buffer = Converter.wcsToMbcs (0, message, true); OS.MoveMemory (lpszTitle, buffer, buffer.length); }"
+    },
+    "163": {
+      "content": "OS.MoveMemory (lpszTitle, buffer, buffer.length);",
+      "matching_line": -1,
+      "context": "byte [] buffer = Converter.wcsToMbcs (0, message, true); lpszTitle = OS.HeapAlloc (hHeap, OS.HEAP_ZERO_MEMORY, buffer.length); } "
+    },
+    "164": {
+      "content": "}",
+      "matching_line": 165,
+      "context": ""
+    },
+    "165": {
+      "content": "",
+      "matching_line": 166,
+      "context": ""
+    },
+    "166": {
+      "content": "/* Create the BrowseCallbackProc */",
+      "matching_line": 167,
+      "context": ""
+    },
+    "167": {
+      "content": "Callback callback = new Callback (this, \"BrowseCallbackProc\", 4);",
+      "matching_line": 168,
+      "context": ""
+    },
+    "168": {
+      "content": "int address = callback.getAddress ();",
+      "matching_line": 169,
+      "context": ""
+    },
+    "169": {
+      "content": "",
+      "matching_line": 170,
+      "context": ""
+    },
+    "170": {
+      "content": "/* Open the dialog */",
+      "matching_line": 171,
+      "context": ""
+    },
+    "171": {
+      "content": "directoryPath = null;",
+      "matching_line": 172,
+      "context": ""
+    },
+    "172": {
+      "content": "BROWSEINFO lpbi = new BROWSEINFO ();",
+      "matching_line": 173,
+      "context": ""
+    },
+    "173": {
+      "content": "lpbi.hwndOwner = hwndOwner;",
+      "matching_line": 174,
+      "context": ""
+    },
+    "174": {
+      "content": "lpbi.lpszTitle = lpszTitle;",
+      "matching_line": 175,
+      "context": ""
+    },
+    "175": {
+      "content": "lpbi.ulFlags = OS.BIF_RETURNONLYFSDIRS | OS.BIF_EDITBOX | OS.BIF_VALIDATE;",
+      "matching_line": 176,
+      "context": ""
+    },
+    "176": {
+      "content": "lpbi.lpfn = address;",
+      "matching_line": 177,
+      "context": ""
+    },
+    "177": {
+      "content": "int lpItemIdList = OS.SHBrowseForFolder (lpbi);",
+      "matching_line": 178,
+      "context": ""
+    },
+    "178": {
+      "content": "if (lpItemIdList != 0) {",
+      "matching_line": 179,
+      "context": ""
+    },
+    "179": {
+      "content": "byte [] buffer = new byte [256];",
+      "matching_line": -1,
+      "context": "int lpItemIdList = OS.SHBrowseForFolder (lpbi); if (lpItemIdList != 0) { if (OS.SHGetPathFromIDList (lpItemIdList, buffer)) { /* Use the character encoding for the default locale */"
+    },
+    "180": {
+      "content": "if (OS.SHGetPathFromIDList (lpItemIdList, buffer)) {",
+      "matching_line": 182,
+      "context": ""
+    },
+    "181": {
+      "content": "/* Use the character encoding for the default locale */",
+      "matching_line": -1,
+      "context": "byte [] buffer = new byte [256]; if (OS.SHGetPathFromIDList (lpItemIdList, buffer)) { char [] path = Converter.mbcsToWcs (0, buffer); int length = 0;"
+    },
+    "182": {
+      "content": "char [] path = Converter.mbcsToWcs (0, buffer);",
+      "matching_line": -1,
+      "context": "if (OS.SHGetPathFromIDList (lpItemIdList, buffer)) { /* Use the character encoding for the default locale */ int length = 0; while ((length < path.length) && (path [length] != 0)) length++;"
+    },
+    "183": {
+      "content": "int length = 0;",
+      "matching_line": -1,
+      "context": "/* Use the character encoding for the default locale */ char [] path = Converter.mbcsToWcs (0, buffer); while ((length < path.length) && (path [length] != 0)) length++; directoryPath = new String (path, 0, length);"
+    },
+    "184": {
+      "content": "while ((length < path.length) && (path [length] != 0)) length++;",
+      "matching_line": -1,
+      "context": "char [] path = Converter.mbcsToWcs (0, buffer); int length = 0; directoryPath = new String (path, 0, length); }"
+    },
+    "185": {
+      "content": "directoryPath = new String (path, 0, length);",
+      "matching_line": -1,
+      "context": "int length = 0; while ((length < path.length) && (path [length] != 0)) length++; } }"
+    },
+    "186": {
+      "content": "}",
+      "matching_line": 184,
+      "context": ""
+    },
+    "187": {
+      "content": "}",
+      "matching_line": 185,
+      "context": ""
+    },
+    "188": {
+      "content": "",
+      "matching_line": 186,
+      "context": ""
+    },
+    "189": {
+      "content": "/* Free the BrowseCallbackProc */",
+      "matching_line": 187,
+      "context": ""
+    },
+    "190": {
+      "content": "callback.dispose ();",
+      "matching_line": 188,
+      "context": ""
+    },
+    "191": {
+      "content": "",
+      "matching_line": 189,
+      "context": ""
+    },
+    "192": {
+      "content": "/* Free the OS memory */",
+      "matching_line": 190,
+      "context": ""
+    },
+    "193": {
+      "content": "if (lpszTitle != 0) OS.HeapFree (hHeap, 0, lpszTitle);",
+      "matching_line": 191,
+      "context": ""
+    },
+    "194": {
+      "content": "",
+      "matching_line": 192,
+      "context": ""
+    },
+    "195": {
+      "content": "/* Free the pointer to the ITEMIDLIST */",
+      "matching_line": 193,
+      "context": ""
+    },
+    "196": {
+      "content": "int [] ppMalloc = new int [1];",
+      "matching_line": 194,
+      "context": ""
+    },
+    "197": {
+      "content": "if (OS.SHGetMalloc (ppMalloc) == OS.S_OK) {",
+      "matching_line": 195,
+      "context": ""
+    },
+    "198": {
+      "content": "/* void Free (struct IMalloc *this, void *pv); */",
+      "matching_line": 196,
+      "context": ""
+    },
+    "199": {
+      "content": "OS.VtblCall (5, ppMalloc [0], lpItemIdList);",
+      "matching_line": 197,
+      "context": ""
+    },
+    "200": {
+      "content": "}",
+      "matching_line": 198,
+      "context": ""
+    },
+    "201": {
+      "content": "",
+      "matching_line": 199,
+      "context": ""
+    },
+    "202": {
+      "content": "/* Uninitialize OLE */",
+      "matching_line": 200,
+      "context": ""
+    },
+    "203": {
+      "content": "OS.OleUninitialize ();",
+      "matching_line": 201,
+      "context": ""
+    },
+    "204": {
+      "content": "",
+      "matching_line": 202,
+      "context": ""
+    },
+    "205": {
+      "content": "/*",
+      "matching_line": 203,
+      "context": ""
+    },
+    "206": {
+      "content": "* This code is intentionally commented.  On some",
+      "matching_line": 204,
+      "context": ""
+    },
+    "207": {
+      "content": "* platforms, the owner window is repainted right",
+      "matching_line": 205,
+      "context": ""
+    },
+    "208": {
+      "content": "* away when a dialog window exits.  This behavior",
+      "matching_line": 206,
+      "context": ""
+    },
+    "209": {
+      "content": "* is currently unspecified.",
+      "matching_line": 207,
+      "context": ""
+    },
+    "210": {
+      "content": "*/",
+      "matching_line": 208,
+      "context": ""
+    },
+    "211": {
+      "content": "//\tif (hwndOwner != 0) OS.UpdateWindow (hwndOwner);",
+      "matching_line": 209,
+      "context": ""
+    },
+    "212": {
+      "content": "",
+      "matching_line": 210,
+      "context": ""
+    },
+    "213": {
+      "content": "/* Return the directory path */",
+      "matching_line": 211,
+      "context": ""
+    },
+    "214": {
+      "content": "return directoryPath;",
+      "matching_line": 212,
+      "context": ""
+    },
+    "215": {
+      "content": "}",
+      "matching_line": 213,
+      "context": ""
+    },
+    "216": {
+      "content": "",
+      "matching_line": 214,
+      "context": ""
+    },
+    "217": {
+      "content": "/**",
+      "matching_line": 215,
+      "context": ""
+    },
+    "218": {
+      "content": "* Sets the path which the dialog will use to filter",
+      "matching_line": 216,
+      "context": ""
+    },
+    "219": {
+      "content": "* the directories it shows to the argument, which may be",
+      "matching_line": 217,
+      "context": ""
+    },
+    "220": {
+      "content": "* null.",
+      "matching_line": 218,
+      "context": ""
+    },
+    "221": {
+      "content": "*",
+      "matching_line": 219,
+      "context": ""
+    },
+    "222": {
+      "content": "* @param string the filter path",
+      "matching_line": 220,
+      "context": ""
+    },
+    "223": {
+      "content": "*/",
+      "matching_line": 221,
+      "context": ""
+    },
+    "224": {
+      "content": "public void setFilterPath (String string) {",
+      "matching_line": 222,
+      "context": ""
+    },
+    "225": {
+      "content": "filterPath = string;",
+      "matching_line": 223,
+      "context": ""
+    },
+    "226": {
+      "content": "}",
+      "matching_line": 224,
+      "context": ""
+    },
+    "227": {
+      "content": "",
+      "matching_line": 225,
+      "context": ""
+    },
+    "228": {
+      "content": "/**",
+      "matching_line": 226,
+      "context": ""
+    },
+    "229": {
+      "content": "* Sets the dialog's message, which is a description of",
+      "matching_line": 227,
+      "context": ""
+    },
+    "230": {
+      "content": "* the purpose for which it was opened. This message will be",
+      "matching_line": 228,
+      "context": ""
+    },
+    "231": {
+      "content": "* visible on the dialog while it is open.",
+      "matching_line": 229,
+      "context": ""
+    },
+    "232": {
+      "content": "*",
+      "matching_line": 230,
+      "context": ""
+    },
+    "233": {
+      "content": "* @param string the message",
+      "matching_line": 231,
+      "context": ""
+    },
+    "234": {
+      "content": "*/",
+      "matching_line": 232,
+      "context": ""
+    },
+    "235": {
+      "content": "public void setMessage (String string) {",
+      "matching_line": 233,
+      "context": ""
+    },
+    "236": {
+      "content": "message = string;",
+      "matching_line": 234,
+      "context": ""
+    },
+    "237": {
+      "content": "}",
+      "matching_line": 235,
+      "context": ""
+    },
+    "238": {
+      "content": "",
+      "matching_line": 236,
+      "context": ""
+    },
+    "239": {
+      "content": "}",
+      "matching_line": 237,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "package org.eclipse.swt.widgets;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "/*",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "* (c) Copyright IBM Corp. 2000, 2001.",
+      "matching_line": 4,
+      "context": ""
+    },
+    "5": {
+      "content": "* All Rights Reserved",
+      "matching_line": 5,
+      "context": ""
+    },
+    "6": {
+      "content": "*/",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.swt.internal.*;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "import org.eclipse.swt.internal.win32.*;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.swt.*;",
+      "matching_line": 10,
+      "context": ""
+    },
+    "11": {
+      "content": "import org.eclipse.swt.widgets.*;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "12": {
+      "content": "",
+      "matching_line": 12,
+      "context": ""
+    },
+    "13": {
+      "content": "/**",
+      "matching_line": 13,
+      "context": ""
+    },
+    "14": {
+      "content": "* Instances of this class allow the user to navigate",
+      "matching_line": 14,
+      "context": ""
+    },
+    "15": {
+      "content": "* the file system and select a directory.",
+      "matching_line": 15,
+      "context": ""
+    },
+    "16": {
+      "content": "* <p>",
+      "matching_line": 16,
+      "context": ""
+    },
+    "17": {
+      "content": "* IMPORTANT: This class is intended to be subclassed <em>only</em>",
+      "matching_line": 17,
+      "context": ""
+    },
+    "18": {
+      "content": "* within the SWT implementation.",
+      "matching_line": 18,
+      "context": ""
+    },
+    "19": {
+      "content": "* </p>",
+      "matching_line": 19,
+      "context": ""
+    },
+    "20": {
+      "content": "*/",
+      "matching_line": 20,
+      "context": ""
+    },
+    "21": {
+      "content": "",
+      "matching_line": 21,
+      "context": ""
+    },
+    "22": {
+      "content": "public class DirectoryDialog extends Dialog {",
+      "matching_line": 22,
+      "context": ""
+    },
+    "23": {
+      "content": "String message = \"\", filterPath = \"\";",
+      "matching_line": 23,
+      "context": ""
+    },
+    "24": {
+      "content": "String directoryPath;",
+      "matching_line": 24,
+      "context": ""
+    },
+    "25": {
+      "content": "",
+      "matching_line": 25,
+      "context": ""
+    },
+    "26": {
+      "content": "/**",
+      "matching_line": 26,
+      "context": ""
+    },
+    "27": {
+      "content": "* Constructs a new instance of this class given only its",
+      "matching_line": 27,
+      "context": ""
+    },
+    "28": {
+      "content": "* parent.",
+      "matching_line": 28,
+      "context": ""
+    },
+    "29": {
+      "content": "* <p>",
+      "matching_line": 29,
+      "context": ""
+    },
+    "30": {
+      "content": "* Note: Currently, null can be passed in for the parent.",
+      "matching_line": 30,
+      "context": ""
+    },
+    "31": {
+      "content": "* This has the effect of creating the dialog on the currently active",
+      "matching_line": 31,
+      "context": ""
+    },
+    "32": {
+      "content": "* display if there is one. If there is no current display, the",
+      "matching_line": 32,
+      "context": ""
+    },
+    "33": {
+      "content": "* dialog is created on a \"default\" display. <b>Passing in null as",
+      "matching_line": 33,
+      "context": ""
+    },
+    "34": {
+      "content": "* the parent is not considered to be good coding style,",
+      "matching_line": 34,
+      "context": ""
+    },
+    "35": {
+      "content": "* and may not be supported in a future release of SWT.</b>",
+      "matching_line": 35,
+      "context": ""
+    },
+    "36": {
+      "content": "* </p>",
+      "matching_line": 36,
+      "context": ""
+    },
+    "37": {
+      "content": "*",
+      "matching_line": 37,
+      "context": ""
+    },
+    "38": {
+      "content": "* @param parent a shell which will be the parent of the new instance",
+      "matching_line": 38,
+      "context": ""
+    },
+    "39": {
+      "content": "*",
+      "matching_line": 39,
+      "context": ""
+    },
+    "40": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 40,
+      "context": ""
+    },
+    "41": {
+      "content": "*    <li>ERROR_NULL_ARGUMENT - if the parent is null</li>",
+      "matching_line": 41,
+      "context": ""
+    },
+    "42": {
+      "content": "* </ul>",
+      "matching_line": 42,
+      "context": ""
+    },
+    "43": {
+      "content": "* @exception SWTException <ul>",
+      "matching_line": 43,
+      "context": ""
+    },
+    "44": {
+      "content": "*    <li>ERROR_THREAD_INVALID_ACCESS - if not called from the thread that created the parent</li>",
+      "matching_line": 44,
+      "context": ""
+    },
+    "45": {
+      "content": "*    <li>ERROR_INVALID_SUBCLASS - if this class is not an allowed subclass</li>",
+      "matching_line": 45,
+      "context": ""
+    },
+    "46": {
+      "content": "* </ul>",
+      "matching_line": 46,
+      "context": ""
+    },
+    "47": {
+      "content": "*/",
+      "matching_line": 47,
+      "context": ""
+    },
+    "48": {
+      "content": "public DirectoryDialog (Shell parent) {",
+      "matching_line": 48,
+      "context": ""
+    },
+    "49": {
+      "content": "this (parent, SWT.PRIMARY_MODAL);",
+      "matching_line": 49,
+      "context": ""
+    },
+    "50": {
+      "content": "}",
+      "matching_line": 50,
+      "context": ""
+    },
+    "51": {
+      "content": "",
+      "matching_line": 51,
+      "context": ""
+    },
+    "52": {
+      "content": "/**",
+      "matching_line": 52,
+      "context": ""
+    },
+    "53": {
+      "content": "* Constructs a new instance of this class given its parent",
+      "matching_line": 53,
+      "context": ""
+    },
+    "54": {
+      "content": "* and a style value describing its behavior and appearance.",
+      "matching_line": 54,
+      "context": ""
+    },
+    "55": {
+      "content": "* <p>",
+      "matching_line": 55,
+      "context": ""
+    },
+    "56": {
+      "content": "* The style value is either one of the style constants defined in",
+      "matching_line": 56,
+      "context": ""
+    },
+    "57": {
+      "content": "* class <code>SWT</code> which is applicable to instances of this",
+      "matching_line": 57,
+      "context": ""
+    },
+    "58": {
+      "content": "* class, or must be built by <em>bitwise OR</em>'ing together",
+      "matching_line": 58,
+      "context": ""
+    },
+    "59": {
+      "content": "* (that is, using the <code>int</code> \"|\" operator) two or more",
+      "matching_line": 59,
+      "context": ""
+    },
+    "60": {
+      "content": "* of those <code>SWT</code> style constants. The class description",
+      "matching_line": 60,
+      "context": ""
+    },
+    "61": {
+      "content": "* for all SWT dialog classes should include a comment which",
+      "matching_line": 61,
+      "context": ""
+    },
+    "62": {
+      "content": "* describes the style constants which are applicable to the class.",
+      "matching_line": 62,
+      "context": ""
+    },
+    "63": {
+      "content": "* </p>",
+      "matching_line": 63,
+      "context": ""
+    },
+    "64": {
+      "content": "* Note: Currently, null can be passed in for the parent.",
+      "matching_line": 64,
+      "context": ""
+    },
+    "65": {
+      "content": "* This has the effect of creating the dialog on the currently active",
+      "matching_line": 65,
+      "context": ""
+    },
+    "66": {
+      "content": "* display if there is one. If there is no current display, the",
+      "matching_line": 66,
+      "context": ""
+    },
+    "67": {
+      "content": "* dialog is created on a \"default\" display. <b>Passing in null as",
+      "matching_line": 67,
+      "context": ""
+    },
+    "68": {
+      "content": "* the parent is not considered to be good coding style,",
+      "matching_line": 68,
+      "context": ""
+    },
+    "69": {
+      "content": "* and may not be supported in a future release of SWT.</b>",
+      "matching_line": 69,
+      "context": ""
+    },
+    "70": {
+      "content": "* </p>",
+      "matching_line": 70,
+      "context": ""
+    },
+    "71": {
+      "content": "*",
+      "matching_line": 71,
+      "context": ""
+    },
+    "72": {
+      "content": "* @param parent a shell which will be the parent of the new instance",
+      "matching_line": 72,
+      "context": ""
+    },
+    "73": {
+      "content": "*",
+      "matching_line": 73,
+      "context": ""
+    },
+    "74": {
+      "content": "* @exception IllegalArgumentException <ul>",
+      "matching_line": 74,
+      "context": ""
+    },
+    "75": {
+      "content": "*    <li>ERROR_NULL_ARGUMENT - if the parent is null</li>",
+      "matching_line": 75,
+      "context": ""
+    },
+    "76": {
+      "content": "* </ul>",
+      "matching_line": 76,
+      "context": ""
+    },
+    "77": {
+      "content": "* @exception SWTException <ul>",
+      "matching_line": 77,
+      "context": ""
+    },
+    "78": {
+      "content": "*    <li>ERROR_THREAD_INVALID_ACCESS - if not called from the thread that created the parent</li>",
+      "matching_line": 78,
+      "context": ""
+    },
+    "79": {
+      "content": "*    <li>ERROR_INVALID_SUBCLASS - if this class is not an allowed subclass</li>",
+      "matching_line": 79,
+      "context": ""
+    },
+    "80": {
+      "content": "* </ul>",
+      "matching_line": 80,
+      "context": ""
+    },
+    "81": {
+      "content": "*/",
+      "matching_line": 81,
+      "context": ""
+    },
+    "82": {
+      "content": "public DirectoryDialog (Shell parent, int style) {",
+      "matching_line": 82,
+      "context": ""
+    },
+    "83": {
+      "content": "super (parent, style);",
+      "matching_line": 83,
+      "context": ""
+    },
+    "84": {
+      "content": "}",
+      "matching_line": 84,
+      "context": ""
+    },
+    "85": {
+      "content": "",
+      "matching_line": 85,
+      "context": ""
+    },
+    "86": {
+      "content": "int BrowseCallbackProc (int hwnd, int uMsg, int lParam, int lpData) {",
+      "matching_line": 86,
+      "context": ""
+    },
+    "87": {
+      "content": "switch (uMsg) {",
+      "matching_line": 87,
+      "context": ""
+    },
+    "88": {
+      "content": "case OS.BFFM_INITIALIZED:",
+      "matching_line": 88,
+      "context": ""
+    },
+    "89": {
+      "content": "if (filterPath != null && filterPath.length () != 0) {",
+      "matching_line": 89,
+      "context": ""
+    },
+    "90": {
+      "content": "/* Use the character encoding for the default locale */",
+      "matching_line": 90,
+      "context": ""
+    },
+    "91": {
+      "content": "TCHAR buffer = new TCHAR (0, filterPath, true);",
+      "matching_line": -1,
+      "context": "if (filterPath != null && filterPath.length () != 0) { /* Use the character encoding for the default locale */ OS.SendMessage (hwnd, OS.BFFM_SETSELECTION, 1, buffer); }"
+    },
+    "92": {
+      "content": "OS.SendMessage (hwnd, OS.BFFM_SETSELECTION, 1, buffer);",
+      "matching_line": 92,
+      "context": ""
+    },
+    "93": {
+      "content": "}",
+      "matching_line": 93,
+      "context": ""
+    },
+    "94": {
+      "content": "if (title != null && title.length () != 0) {",
+      "matching_line": 94,
+      "context": ""
+    },
+    "95": {
+      "content": "/* Use the character encoding for the default locale */",
+      "matching_line": 95,
+      "context": ""
+    },
+    "96": {
+      "content": "TCHAR buffer = new TCHAR (0, title, true);",
+      "matching_line": -1,
+      "context": "if (title != null && title.length () != 0) { /* Use the character encoding for the default locale */ OS.SetWindowText (hwnd, buffer); }"
+    },
+    "97": {
+      "content": "OS.SetWindowText (hwnd, buffer);",
+      "matching_line": 97,
+      "context": ""
+    },
+    "98": {
+      "content": "}",
+      "matching_line": 98,
+      "context": ""
+    },
+    "99": {
+      "content": "break;",
+      "matching_line": 99,
+      "context": ""
+    },
+    "100": {
+      "content": "case OS.BFFM_VALIDATEFAILEDA:",
+      "matching_line": -1,
+      "context": "} break; case OS.BFFM_VALIDATEFAILEDW: /* Use the character encoding for the default locale */"
+    },
+    "101": {
+      "content": "case OS.BFFM_VALIDATEFAILEDW:",
+      "matching_line": -1,
+      "context": "break; case OS.BFFM_VALIDATEFAILEDA: /* Use the character encoding for the default locale */ TCHAR buffer = new TCHAR (0, 256);"
+    },
+    "102": {
+      "content": "/* Use the character encoding for the default locale */",
+      "matching_line": 103,
+      "context": ""
+    },
+    "103": {
+      "content": "TCHAR buffer = new TCHAR (0, 256);",
+      "matching_line": -1,
+      "context": "case OS.BFFM_VALIDATEFAILEDW: /* Use the character encoding for the default locale */ int byteCount = buffer.length () * TCHAR.sizeof; OS.MoveMemory (buffer, lParam, byteCount);"
+    },
+    "104": {
+      "content": "int byteCount = buffer.length () * TCHAR.sizeof;",
+      "matching_line": -1,
+      "context": "/* Use the character encoding for the default locale */ TCHAR buffer = new TCHAR (0, 256); OS.MoveMemory (buffer, lParam, byteCount); directoryPath = buffer.toString (0, buffer.strlen ());"
+    },
+    "105": {
+      "content": "OS.MoveMemory (buffer, lParam, byteCount);",
+      "matching_line": -1,
+      "context": "TCHAR buffer = new TCHAR (0, 256); int byteCount = buffer.length () * TCHAR.sizeof; directoryPath = buffer.toString (0, buffer.strlen ()); break;"
+    },
+    "106": {
+      "content": "directoryPath = buffer.toString (0, buffer.strlen ());",
+      "matching_line": -1,
+      "context": "int byteCount = buffer.length () * TCHAR.sizeof; OS.MoveMemory (buffer, lParam, byteCount); break; }"
+    },
+    "107": {
+      "content": "break;",
+      "matching_line": 108,
+      "context": ""
+    },
+    "108": {
+      "content": "}",
+      "matching_line": 109,
+      "context": ""
+    },
+    "109": {
+      "content": "return 0;",
+      "matching_line": 110,
+      "context": ""
+    },
+    "110": {
+      "content": "}",
+      "matching_line": 111,
+      "context": ""
+    },
+    "111": {
+      "content": "",
+      "matching_line": 112,
+      "context": ""
+    },
+    "112": {
+      "content": "/**",
+      "matching_line": 113,
+      "context": ""
+    },
+    "113": {
+      "content": "* Returns the path which the dialog will use to filter",
+      "matching_line": 114,
+      "context": ""
+    },
+    "114": {
+      "content": "* the directories it shows.",
+      "matching_line": 115,
+      "context": ""
+    },
+    "115": {
+      "content": "*",
+      "matching_line": 116,
+      "context": ""
+    },
+    "116": {
+      "content": "* @return the filter path",
+      "matching_line": 117,
+      "context": ""
+    },
+    "117": {
+      "content": "*/",
+      "matching_line": 118,
+      "context": ""
+    },
+    "118": {
+      "content": "public String getFilterPath () {",
+      "matching_line": 119,
+      "context": ""
+    },
+    "119": {
+      "content": "return filterPath;",
+      "matching_line": 120,
+      "context": ""
+    },
+    "120": {
+      "content": "}",
+      "matching_line": 121,
+      "context": ""
+    },
+    "121": {
+      "content": "",
+      "matching_line": 122,
+      "context": ""
+    },
+    "122": {
+      "content": "/**",
+      "matching_line": 123,
+      "context": ""
+    },
+    "123": {
+      "content": "* Returns the dialog's message, which is a description of",
+      "matching_line": 124,
+      "context": ""
+    },
+    "124": {
+      "content": "* the purpose for which it was opened. This message will be",
+      "matching_line": 125,
+      "context": ""
+    },
+    "125": {
+      "content": "* visible on the dialog while it is open.",
+      "matching_line": 126,
+      "context": ""
+    },
+    "126": {
+      "content": "*",
+      "matching_line": 127,
+      "context": ""
+    },
+    "127": {
+      "content": "* @return the message",
+      "matching_line": 128,
+      "context": ""
+    },
+    "128": {
+      "content": "*/",
+      "matching_line": 129,
+      "context": ""
+    },
+    "129": {
+      "content": "public String getMessage () {",
+      "matching_line": 130,
+      "context": ""
+    },
+    "130": {
+      "content": "return message;",
+      "matching_line": 131,
+      "context": ""
+    },
+    "131": {
+      "content": "}",
+      "matching_line": 132,
+      "context": ""
+    },
+    "132": {
+      "content": "",
+      "matching_line": 133,
+      "context": ""
+    },
+    "133": {
+      "content": "/**",
+      "matching_line": 134,
+      "context": ""
+    },
+    "134": {
+      "content": "* Makes the dialog visible and brings it to the front",
+      "matching_line": 135,
+      "context": ""
+    },
+    "135": {
+      "content": "* of the display.",
+      "matching_line": 136,
+      "context": ""
+    },
+    "136": {
+      "content": "*",
+      "matching_line": 137,
+      "context": ""
+    },
+    "137": {
+      "content": "* @return a string describing the absolute path of the selected directory,",
+      "matching_line": 138,
+      "context": ""
+    },
+    "138": {
+      "content": "*         or null if the dialog was cancelled or an error occurred",
+      "matching_line": 139,
+      "context": ""
+    },
+    "139": {
+      "content": "*",
+      "matching_line": 140,
+      "context": ""
+    },
+    "140": {
+      "content": "* @exception SWTException <ul>",
+      "matching_line": 141,
+      "context": ""
+    },
+    "141": {
+      "content": "*    <li>ERROR_WIDGET_DISPOSED - if the dialog has been disposed</li>",
+      "matching_line": 142,
+      "context": ""
+    },
+    "142": {
+      "content": "*    <li>ERROR_THREAD_INVALID_ACCESS - if not called from the thread that created the dialog</li>",
+      "matching_line": 143,
+      "context": ""
+    },
+    "143": {
+      "content": "* </ul>",
+      "matching_line": 144,
+      "context": ""
+    },
+    "144": {
+      "content": "*/",
+      "matching_line": 145,
+      "context": ""
+    },
+    "145": {
+      "content": "public String open () {",
+      "matching_line": 146,
+      "context": ""
+    },
+    "146": {
+      "content": "if (OS.IsWinCE) SWT.error (SWT.ERROR_NOT_IMPLEMENTED);",
+      "matching_line": -1,
+      "context": "*/ public String open () {  /* Initialize OLE */"
+    },
+    "147": {
+      "content": "",
+      "matching_line": 147,
+      "context": ""
+    },
+    "148": {
+      "content": "/* Initialize OLE */",
+      "matching_line": 148,
+      "context": ""
+    },
+    "149": {
+      "content": "OS.OleInitialize (0);",
+      "matching_line": 149,
+      "context": ""
+    },
+    "150": {
+      "content": "",
+      "matching_line": 150,
+      "context": ""
+    },
+    "151": {
+      "content": "int hHeap = OS.GetProcessHeap ();",
+      "matching_line": 151,
+      "context": ""
+    },
+    "152": {
+      "content": "",
+      "matching_line": 152,
+      "context": ""
+    },
+    "153": {
+      "content": "/* Get the owner HWND for the dialog */",
+      "matching_line": 153,
+      "context": ""
+    },
+    "154": {
+      "content": "int hwndOwner = 0;",
+      "matching_line": 154,
+      "context": ""
+    },
+    "155": {
+      "content": "if (parent != null) hwndOwner = parent.handle;",
+      "matching_line": 155,
+      "context": ""
+    },
+    "156": {
+      "content": "",
+      "matching_line": 156,
+      "context": ""
+    },
+    "157": {
+      "content": "/* Copy the message to OS memory */",
+      "matching_line": 157,
+      "context": ""
+    },
+    "158": {
+      "content": "int lpszTitle = 0;",
+      "matching_line": 158,
+      "context": ""
+    },
+    "159": {
+      "content": "if (message != null && message.length () != 0) {",
+      "matching_line": 159,
+      "context": ""
+    },
+    "160": {
+      "content": "/* Use the character encoding for the default locale */",
+      "matching_line": 160,
+      "context": ""
+    },
+    "161": {
+      "content": "TCHAR buffer = new TCHAR (0, message, true);",
+      "matching_line": -1,
+      "context": "if (message != null && message.length () != 0) { /* Use the character encoding for the default locale */ int byteCount = buffer.length () * TCHAR.sizeof; lpszTitle = OS.HeapAlloc (hHeap, OS.HEAP_ZERO_MEMORY, byteCount);"
+    },
+    "162": {
+      "content": "int byteCount = buffer.length () * TCHAR.sizeof;",
+      "matching_line": -1,
+      "context": "/* Use the character encoding for the default locale */ TCHAR buffer = new TCHAR (0, message, true); lpszTitle = OS.HeapAlloc (hHeap, OS.HEAP_ZERO_MEMORY, byteCount); OS.MoveMemory (lpszTitle, buffer, byteCount);"
+    },
+    "163": {
+      "content": "lpszTitle = OS.HeapAlloc (hHeap, OS.HEAP_ZERO_MEMORY, byteCount);",
+      "matching_line": -1,
+      "context": "TCHAR buffer = new TCHAR (0, message, true); int byteCount = buffer.length () * TCHAR.sizeof; OS.MoveMemory (lpszTitle, buffer, byteCount); }"
+    },
+    "164": {
+      "content": "OS.MoveMemory (lpszTitle, buffer, byteCount);",
+      "matching_line": -1,
+      "context": "int byteCount = buffer.length () * TCHAR.sizeof; lpszTitle = OS.HeapAlloc (hHeap, OS.HEAP_ZERO_MEMORY, byteCount); } "
+    },
+    "165": {
+      "content": "}",
+      "matching_line": 164,
+      "context": ""
+    },
+    "166": {
+      "content": "",
+      "matching_line": 165,
+      "context": ""
+    },
+    "167": {
+      "content": "/* Create the BrowseCallbackProc */",
+      "matching_line": 166,
+      "context": ""
+    },
+    "168": {
+      "content": "Callback callback = new Callback (this, \"BrowseCallbackProc\", 4);",
+      "matching_line": 167,
+      "context": ""
+    },
+    "169": {
+      "content": "int address = callback.getAddress ();",
+      "matching_line": 168,
+      "context": ""
+    },
+    "170": {
+      "content": "",
+      "matching_line": 169,
+      "context": ""
+    },
+    "171": {
+      "content": "/* Open the dialog */",
+      "matching_line": 170,
+      "context": ""
+    },
+    "172": {
+      "content": "directoryPath = null;",
+      "matching_line": 171,
+      "context": ""
+    },
+    "173": {
+      "content": "BROWSEINFO lpbi = new BROWSEINFO ();",
+      "matching_line": 172,
+      "context": ""
+    },
+    "174": {
+      "content": "lpbi.hwndOwner = hwndOwner;",
+      "matching_line": 173,
+      "context": ""
+    },
+    "175": {
+      "content": "lpbi.lpszTitle = lpszTitle;",
+      "matching_line": 174,
+      "context": ""
+    },
+    "176": {
+      "content": "lpbi.ulFlags = OS.BIF_RETURNONLYFSDIRS | OS.BIF_EDITBOX | OS.BIF_VALIDATE;",
+      "matching_line": 175,
+      "context": ""
+    },
+    "177": {
+      "content": "lpbi.lpfn = address;",
+      "matching_line": 176,
+      "context": ""
+    },
+    "178": {
+      "content": "int lpItemIdList = OS.SHBrowseForFolder (lpbi);",
+      "matching_line": 177,
+      "context": ""
+    },
+    "179": {
+      "content": "if (lpItemIdList != 0) {",
+      "matching_line": 178,
+      "context": ""
+    },
+    "180": {
+      "content": "/* Use the character encoding for the default locale */",
+      "matching_line": -1,
+      "context": "int lpItemIdList = OS.SHBrowseForFolder (lpbi); if (lpItemIdList != 0) { TCHAR buffer = new TCHAR (0, 256); if (OS.SHGetPathFromIDList (lpItemIdList, buffer)) {"
+    },
+    "181": {
+      "content": "TCHAR buffer = new TCHAR (0, 256);",
+      "matching_line": -1,
+      "context": "if (lpItemIdList != 0) { /* Use the character encoding for the default locale */ if (OS.SHGetPathFromIDList (lpItemIdList, buffer)) { directoryPath = buffer.toString (0, buffer.strlen ());"
+    },
+    "182": {
+      "content": "if (OS.SHGetPathFromIDList (lpItemIdList, buffer)) {",
+      "matching_line": 180,
+      "context": ""
+    },
+    "183": {
+      "content": "directoryPath = buffer.toString (0, buffer.strlen ());",
+      "matching_line": -1,
+      "context": "TCHAR buffer = new TCHAR (0, 256); if (OS.SHGetPathFromIDList (lpItemIdList, buffer)) { } }"
+    },
+    "184": {
+      "content": "}",
+      "matching_line": 186,
+      "context": ""
+    },
+    "185": {
+      "content": "}",
+      "matching_line": 187,
+      "context": ""
+    },
+    "186": {
+      "content": "",
+      "matching_line": 188,
+      "context": ""
+    },
+    "187": {
+      "content": "/* Free the BrowseCallbackProc */",
+      "matching_line": 189,
+      "context": ""
+    },
+    "188": {
+      "content": "callback.dispose ();",
+      "matching_line": 190,
+      "context": ""
+    },
+    "189": {
+      "content": "",
+      "matching_line": 191,
+      "context": ""
+    },
+    "190": {
+      "content": "/* Free the OS memory */",
+      "matching_line": 192,
+      "context": ""
+    },
+    "191": {
+      "content": "if (lpszTitle != 0) OS.HeapFree (hHeap, 0, lpszTitle);",
+      "matching_line": 193,
+      "context": ""
+    },
+    "192": {
+      "content": "",
+      "matching_line": 194,
+      "context": ""
+    },
+    "193": {
+      "content": "/* Free the pointer to the ITEMIDLIST */",
+      "matching_line": 195,
+      "context": ""
+    },
+    "194": {
+      "content": "int [] ppMalloc = new int [1];",
+      "matching_line": 196,
+      "context": ""
+    },
+    "195": {
+      "content": "if (OS.SHGetMalloc (ppMalloc) == OS.S_OK) {",
+      "matching_line": 197,
+      "context": ""
+    },
+    "196": {
+      "content": "/* void Free (struct IMalloc *this, void *pv); */",
+      "matching_line": 198,
+      "context": ""
+    },
+    "197": {
+      "content": "OS.VtblCall (5, ppMalloc [0], lpItemIdList);",
+      "matching_line": 199,
+      "context": ""
+    },
+    "198": {
+      "content": "}",
+      "matching_line": 200,
+      "context": ""
+    },
+    "199": {
+      "content": "",
+      "matching_line": 201,
+      "context": ""
+    },
+    "200": {
+      "content": "/* Uninitialize OLE */",
+      "matching_line": 202,
+      "context": ""
+    },
+    "201": {
+      "content": "OS.OleUninitialize ();",
+      "matching_line": 203,
+      "context": ""
+    },
+    "202": {
+      "content": "",
+      "matching_line": 204,
+      "context": ""
+    },
+    "203": {
+      "content": "/*",
+      "matching_line": 205,
+      "context": ""
+    },
+    "204": {
+      "content": "* This code is intentionally commented.  On some",
+      "matching_line": 206,
+      "context": ""
+    },
+    "205": {
+      "content": "* platforms, the owner window is repainted right",
+      "matching_line": 207,
+      "context": ""
+    },
+    "206": {
+      "content": "* away when a dialog window exits.  This behavior",
+      "matching_line": 208,
+      "context": ""
+    },
+    "207": {
+      "content": "* is currently unspecified.",
+      "matching_line": 209,
+      "context": ""
+    },
+    "208": {
+      "content": "*/",
+      "matching_line": 210,
+      "context": ""
+    },
+    "209": {
+      "content": "//\tif (hwndOwner != 0) OS.UpdateWindow (hwndOwner);",
+      "matching_line": 211,
+      "context": ""
+    },
+    "210": {
+      "content": "",
+      "matching_line": 212,
+      "context": ""
+    },
+    "211": {
+      "content": "/* Return the directory path */",
+      "matching_line": 213,
+      "context": ""
+    },
+    "212": {
+      "content": "return directoryPath;",
+      "matching_line": 214,
+      "context": ""
+    },
+    "213": {
+      "content": "}",
+      "matching_line": 215,
+      "context": ""
+    },
+    "214": {
+      "content": "",
+      "matching_line": 216,
+      "context": ""
+    },
+    "215": {
+      "content": "/**",
+      "matching_line": 217,
+      "context": ""
+    },
+    "216": {
+      "content": "* Sets the path which the dialog will use to filter",
+      "matching_line": 218,
+      "context": ""
+    },
+    "217": {
+      "content": "* the directories it shows to the argument, which may be",
+      "matching_line": 219,
+      "context": ""
+    },
+    "218": {
+      "content": "* null.",
+      "matching_line": 220,
+      "context": ""
+    },
+    "219": {
+      "content": "*",
+      "matching_line": 221,
+      "context": ""
+    },
+    "220": {
+      "content": "* @param string the filter path",
+      "matching_line": 222,
+      "context": ""
+    },
+    "221": {
+      "content": "*/",
+      "matching_line": 223,
+      "context": ""
+    },
+    "222": {
+      "content": "public void setFilterPath (String string) {",
+      "matching_line": 224,
+      "context": ""
+    },
+    "223": {
+      "content": "filterPath = string;",
+      "matching_line": 225,
+      "context": ""
+    },
+    "224": {
+      "content": "}",
+      "matching_line": 226,
+      "context": ""
+    },
+    "225": {
+      "content": "",
+      "matching_line": 227,
+      "context": ""
+    },
+    "226": {
+      "content": "/**",
+      "matching_line": 228,
+      "context": ""
+    },
+    "227": {
+      "content": "* Sets the dialog's message, which is a description of",
+      "matching_line": 229,
+      "context": ""
+    },
+    "228": {
+      "content": "* the purpose for which it was opened. This message will be",
+      "matching_line": 230,
+      "context": ""
+    },
+    "229": {
+      "content": "* visible on the dialog while it is open.",
+      "matching_line": 231,
+      "context": ""
+    },
+    "230": {
+      "content": "*",
+      "matching_line": 232,
+      "context": ""
+    },
+    "231": {
+      "content": "* @param string the message",
+      "matching_line": 233,
+      "context": ""
+    },
+    "232": {
+      "content": "*/",
+      "matching_line": 234,
+      "context": ""
+    },
+    "233": {
+      "content": "public void setMessage (String string) {",
+      "matching_line": 235,
+      "context": ""
+    },
+    "234": {
+      "content": "message = string;",
+      "matching_line": 236,
+      "context": ""
+    },
+    "235": {
+      "content": "}",
+      "matching_line": 237,
+      "context": ""
+    },
+    "236": {
+      "content": "",
+      "matching_line": 238,
+      "context": ""
+    },
+    "237": {
+      "content": "}",
+      "matching_line": 239,
+      "context": ""
+    }
+  }
+}

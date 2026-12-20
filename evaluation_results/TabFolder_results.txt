@@ -1,0 +1,13 @@
+Evaluation Results for test_files/TabFolder.xml
+Correct Mappings: 4/12
+Accuracy: 33.33%
+
+Errors:
+Old 242: Expected -1, Got 240
+Old 244: Expected 244, Got 203
+Old 246: Expected 244, Got -1
+Old 248: Expected 242, Got 200
+Old 250: Expected -1, Got 246
+Old 251: Expected 246, Got -1
+Old 252: Expected 247, Got 209
+Old 254: Expected 248, Got 210

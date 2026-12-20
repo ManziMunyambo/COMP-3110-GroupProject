@@ -1,0 +1,7 @@
+Evaluation Results for data/dataset/BinarySearch.xml
+Correct Mappings: 14/16
+Accuracy: 87.50%
+
+Errors:
+Old 15: Expected 36, Got -1
+Old 27: Expected 15, Got -1

@@ -1,0 +1,7 @@
+Evaluation Results for test_files/PluginSearchScope.xml
+Correct Mappings: 6/8
+Accuracy: 75.00%
+
+Errors:
+Old 74: Expected 65, Got -1
+Old 76: Expected 66, Got -1

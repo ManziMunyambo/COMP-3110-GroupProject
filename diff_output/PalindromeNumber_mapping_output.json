@@ -1,0 +1,181 @@
+{
+  "file_A": {
+    "1": {
+      "content": "public final class PalindromeNumber {",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "private PalindromeNumber() {",
+      "matching_line": -1,
+      "context": "public final class PalindromeNumber { } "
+    },
+    "3": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "public final class PalindromeNumber { private PalindromeNumber() {  public static boolean isPalindrome(int number) {"
+    },
+    "4": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "5": {
+      "content": "public static boolean isPalindrome(int number) {",
+      "matching_line": 3,
+      "context": ""
+    },
+    "6": {
+      "content": "if (number < 0) {",
+      "matching_line": 4,
+      "context": ""
+    },
+    "7": {
+      "content": "throw new IllegalArgumentException(\"Input parameter must not be negative!\");",
+      "matching_line": -1,
+      "context": "public static boolean isPalindrome(int number) { if (number < 0) { } int numberCopy = number;"
+    },
+    "8": {
+      "content": "}",
+      "matching_line": 6,
+      "context": ""
+    },
+    "9": {
+      "content": "int numberCopy = number;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "10": {
+      "content": "int reverseNumber = 0;",
+      "matching_line": -1,
+      "context": "} int numberCopy = number; while (numberCopy != 0) { int remainder = numberCopy % 10;"
+    },
+    "11": {
+      "content": "while (numberCopy != 0) {",
+      "matching_line": 10,
+      "context": ""
+    },
+    "12": {
+      "content": "int remainder = numberCopy % 10;",
+      "matching_line": 11,
+      "context": ""
+    },
+    "13": {
+      "content": "reverseNumber = reverseNumber * 10 + remainder;",
+      "matching_line": 12,
+      "context": ""
+    },
+    "14": {
+      "content": "numberCopy /= 10;",
+      "matching_line": -1,
+      "context": "int remainder = numberCopy % 10; reverseNumber = reverseNumber * 10 + remainder; } return number == reverseNumber;"
+    },
+    "15": {
+      "content": "}",
+      "matching_line": 14,
+      "context": ""
+    },
+    "16": {
+      "content": "return number == reverseNumber;",
+      "matching_line": 15,
+      "context": ""
+    },
+    "17": {
+      "content": "}",
+      "matching_line": 16,
+      "context": ""
+    },
+    "18": {
+      "content": "}",
+      "matching_line": 17,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "public final class PalindromeNumber {",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 4,
+      "context": ""
+    },
+    "3": {
+      "content": "public static boolean isPalindrome(int number) {",
+      "matching_line": 5,
+      "context": ""
+    },
+    "4": {
+      "content": "if (number < 0) {",
+      "matching_line": 6,
+      "context": ""
+    },
+    "5": {
+      "content": "throw new IllegalArgumentException(\"Number cannot be negative\");",
+      "matching_line": -1,
+      "context": "public static boolean isPalindrome(int number) { if (number < 0) { } int reverseNumber = 0;"
+    },
+    "6": {
+      "content": "}",
+      "matching_line": 8,
+      "context": ""
+    },
+    "7": {
+      "content": "int reverseNumber = 0;",
+      "matching_line": -1,
+      "context": "throw new IllegalArgumentException(\"Number cannot be negative\"); } int numberCopy = number; //reverse the digits"
+    },
+    "8": {
+      "content": "int numberCopy = number;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "9": {
+      "content": "//reverse the digits",
+      "matching_line": -1,
+      "context": "int reverseNumber = 0; int numberCopy = number; while (numberCopy != 0) { int remainder = numberCopy % 10;"
+    },
+    "10": {
+      "content": "while (numberCopy != 0) {",
+      "matching_line": 11,
+      "context": ""
+    },
+    "11": {
+      "content": "int remainder = numberCopy % 10;",
+      "matching_line": 12,
+      "context": ""
+    },
+    "12": {
+      "content": "reverseNumber = reverseNumber * 10 + remainder;",
+      "matching_line": 13,
+      "context": ""
+    },
+    "13": {
+      "content": "numberCopy = numberCopy / 10;",
+      "matching_line": -1,
+      "context": "int remainder = numberCopy % 10; reverseNumber = reverseNumber * 10 + remainder; } return number == reverseNumber;"
+    },
+    "14": {
+      "content": "}",
+      "matching_line": 15,
+      "context": ""
+    },
+    "15": {
+      "content": "return number == reverseNumber;",
+      "matching_line": 16,
+      "context": ""
+    },
+    "16": {
+      "content": "}",
+      "matching_line": 17,
+      "context": ""
+    },
+    "17": {
+      "content": "}",
+      "matching_line": 18,
+      "context": ""
+    }
+  }
+}

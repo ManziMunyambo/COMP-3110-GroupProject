@@ -1,0 +1,1011 @@
+{
+  "file_A": {
+    "1": {
+      "content": "package org.eclipse.pde.internal.core.search;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "import java.util.ArrayList;",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "",
+      "matching_line": 5,
+      "context": ""
+    },
+    "5": {
+      "content": "import org.eclipse.core.resources.IFile;",
+      "matching_line": -1,
+      "context": "import java.util.ArrayList;  import org.eclipse.pde.core.plugin.IPluginModelBase; import org.eclipse.pde.internal.core.ModelEntry;"
+    },
+    "6": {
+      "content": "import org.eclipse.pde.core.plugin.IPluginModelBase;",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "import org.eclipse.pde.internal.core.ModelEntry;",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.pde.internal.core.PDECore;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "import org.eclipse.pde.internal.core.PluginModelManager;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "",
+      "matching_line": 11,
+      "context": ""
+    },
+    "11": {
+      "content": "/**",
+      "matching_line": 12,
+      "context": ""
+    },
+    "12": {
+      "content": "* @author W Melhem",
+      "matching_line": 13,
+      "context": ""
+    },
+    "13": {
+      "content": "*",
+      "matching_line": 14,
+      "context": ""
+    },
+    "14": {
+      "content": "* To change this generated comment edit the template variable \"typecomment\":",
+      "matching_line": 15,
+      "context": ""
+    },
+    "15": {
+      "content": "* Window>Preferences>Java>Templates.",
+      "matching_line": 16,
+      "context": ""
+    },
+    "16": {
+      "content": "* To enable and disable the creation of type comments go to",
+      "matching_line": 17,
+      "context": ""
+    },
+    "17": {
+      "content": "* Window>Preferences>Java>Code Generation.",
+      "matching_line": 18,
+      "context": ""
+    },
+    "18": {
+      "content": "*/",
+      "matching_line": 19,
+      "context": ""
+    },
+    "19": {
+      "content": "public class PluginSearchScope {",
+      "matching_line": 20,
+      "context": ""
+    },
+    "20": {
+      "content": "",
+      "matching_line": 21,
+      "context": ""
+    },
+    "21": {
+      "content": "public static final int SCOPE_WORKSPACE = 0;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "22": {
+      "content": "public static final int SCOPE_SELECTION = 1;",
+      "matching_line": 23,
+      "context": ""
+    },
+    "23": {
+      "content": "public static final int SCOPE_WORKING_SETS = 2;",
+      "matching_line": 24,
+      "context": ""
+    },
+    "24": {
+      "content": "",
+      "matching_line": 25,
+      "context": ""
+    },
+    "25": {
+      "content": "public static final int EXTERNAL_SCOPE_NONE = 0;",
+      "matching_line": 26,
+      "context": ""
+    },
+    "26": {
+      "content": "public static final int EXTERNAL_SCOPE_ENABLED = 1;",
+      "matching_line": 27,
+      "context": ""
+    },
+    "27": {
+      "content": "public static final int EXTERNAL_SCOPE_ALL = 2;",
+      "matching_line": 28,
+      "context": ""
+    },
+    "28": {
+      "content": "",
+      "matching_line": 29,
+      "context": ""
+    },
+    "29": {
+      "content": "private String description;",
+      "matching_line": 30,
+      "context": ""
+    },
+    "30": {
+      "content": "private int workspaceScope;",
+      "matching_line": 31,
+      "context": ""
+    },
+    "31": {
+      "content": "private int externalScope;",
+      "matching_line": 32,
+      "context": ""
+    },
+    "32": {
+      "content": "private IFile[] selectedItems;",
+      "matching_line": -1,
+      "context": "private int workspaceScope; private int externalScope;  /**"
+    },
+    "33": {
+      "content": "",
+      "matching_line": 34,
+      "context": ""
+    },
+    "34": {
+      "content": "/**",
+      "matching_line": 35,
+      "context": ""
+    },
+    "35": {
+      "content": "* Create a scope object with the provided arguments.",
+      "matching_line": 36,
+      "context": ""
+    },
+    "36": {
+      "content": "* @param workspaceScope  one of SCOPE_WORKSPACE, SCOPE_SELECTION,",
+      "matching_line": 37,
+      "context": ""
+    },
+    "37": {
+      "content": "* SCOPE_WORKING_SETS",
+      "matching_line": 38,
+      "context": ""
+    },
+    "38": {
+      "content": "* @param externalScope  one of EXTERNAL_SCOPE_NONE, EXTERNAL_SCOPE_ENABLED,",
+      "matching_line": 39,
+      "context": ""
+    },
+    "39": {
+      "content": "* EXTERNAL_SCOPE_ALL",
+      "matching_line": 40,
+      "context": ""
+    },
+    "40": {
+      "content": "* @param workingSets  goes with SCOPE_WORKING_SETS, otherwise null",
+      "matching_line": 41,
+      "context": ""
+    },
+    "41": {
+      "content": "* @param description  an NL string that describes the entire scope",
+      "matching_line": -1,
+      "context": "* EXTERNAL_SCOPE_ALL * @param workingSets  goes with SCOPE_WORKING_SETS, otherwise null */ public PluginSearchScope("
+    },
+    "42": {
+      "content": "*/",
+      "matching_line": 42,
+      "context": ""
+    },
+    "43": {
+      "content": "public PluginSearchScope(",
+      "matching_line": 43,
+      "context": ""
+    },
+    "44": {
+      "content": "int workspaceScope,",
+      "matching_line": 44,
+      "context": ""
+    },
+    "45": {
+      "content": "int externalScope,",
+      "matching_line": 45,
+      "context": ""
+    },
+    "46": {
+      "content": "IFile[] selectedItems,",
+      "matching_line": -1,
+      "context": "int workspaceScope, int externalScope, String description) { this.workspaceScope = workspaceScope;"
+    },
+    "47": {
+      "content": "String description) {",
+      "matching_line": -1,
+      "context": "int externalScope, IFile[] selectedItems, this.workspaceScope = workspaceScope; this.externalScope = externalScope;"
+    },
+    "48": {
+      "content": "this.workspaceScope = workspaceScope;",
+      "matching_line": 47,
+      "context": ""
+    },
+    "49": {
+      "content": "this.externalScope = externalScope;",
+      "matching_line": 48,
+      "context": ""
+    },
+    "50": {
+      "content": "this.selectedItems = selectedItems;",
+      "matching_line": -1,
+      "context": "this.workspaceScope = workspaceScope; this.externalScope = externalScope; this.description = description; }"
+    },
+    "51": {
+      "content": "this.description = description;",
+      "matching_line": -1,
+      "context": "this.externalScope = externalScope; this.selectedItems = selectedItems; } "
+    },
+    "52": {
+      "content": "}",
+      "matching_line": 50,
+      "context": ""
+    },
+    "53": {
+      "content": "",
+      "matching_line": 51,
+      "context": ""
+    },
+    "54": {
+      "content": "",
+      "matching_line": 52,
+      "context": ""
+    },
+    "55": {
+      "content": "/**",
+      "matching_line": 53,
+      "context": ""
+    },
+    "56": {
+      "content": "* Creates a default scope object that will return all the entries in the",
+      "matching_line": 54,
+      "context": ""
+    },
+    "57": {
+      "content": "* PluginSearchScope.  It is equivalent to workspace scope being set to",
+      "matching_line": 55,
+      "context": ""
+    },
+    "58": {
+      "content": "* 'Workspace' and external scope being set to 'Only Enabled'",
+      "matching_line": 56,
+      "context": ""
+    },
+    "59": {
+      "content": "*/",
+      "matching_line": 57,
+      "context": ""
+    },
+    "60": {
+      "content": "public PluginSearchScope() {",
+      "matching_line": 58,
+      "context": ""
+    },
+    "61": {
+      "content": "this(SCOPE_WORKSPACE, EXTERNAL_SCOPE_ENABLED, null, \"\");",
+      "matching_line": -1,
+      "context": "*/ public PluginSearchScope() { } "
+    },
+    "62": {
+      "content": "}",
+      "matching_line": 60,
+      "context": ""
+    },
+    "63": {
+      "content": "",
+      "matching_line": 61,
+      "context": ""
+    },
+    "64": {
+      "content": "public String getDescription() {",
+      "matching_line": -1,
+      "context": "}  return description; }"
+    },
+    "65": {
+      "content": "return description;",
+      "matching_line": -1,
+      "context": " public String getDescription() { } "
+    },
+    "66": {
+      "content": "}",
+      "matching_line": 67,
+      "context": ""
+    },
+    "67": {
+      "content": "",
+      "matching_line": 68,
+      "context": ""
+    },
+    "68": {
+      "content": "private void addExternalModels(ArrayList result) {",
+      "matching_line": -1,
+      "context": "}  if (externalScope != EXTERNAL_SCOPE_NONE) { IPluginModelBase[] extModels ="
+    },
+    "69": {
+      "content": "if (externalScope != EXTERNAL_SCOPE_NONE) {",
+      "matching_line": -1,
+      "context": " private void addExternalModels(ArrayList result) { IPluginModelBase[] extModels = PDECore.getDefault().getExternalModelManager().getModels();"
+    },
+    "70": {
+      "content": "IPluginModelBase[] extModels =",
+      "matching_line": -1,
+      "context": "private void addExternalModels(ArrayList result) { if (externalScope != EXTERNAL_SCOPE_NONE) { PDECore.getDefault().getExternalModelManager().getModels(); for (int i = 0; i < extModels.length; i++) {"
+    },
+    "71": {
+      "content": "PDECore.getDefault().getExternalModelManager().getModels();",
+      "matching_line": -1,
+      "context": "if (externalScope != EXTERNAL_SCOPE_NONE) { IPluginModelBase[] extModels = for (int i = 0; i < extModels.length; i++) { if (externalScope == EXTERNAL_SCOPE_ENABLED"
+    },
+    "72": {
+      "content": "for (int i = 0; i < extModels.length; i++) {",
+      "matching_line": -1,
+      "context": "IPluginModelBase[] extModels = PDECore.getDefault().getExternalModelManager().getModels(); if (externalScope == EXTERNAL_SCOPE_ENABLED && !extModels[i].isEnabled())"
+    },
+    "73": {
+      "content": "if (externalScope == EXTERNAL_SCOPE_ENABLED",
+      "matching_line": -1,
+      "context": "PDECore.getDefault().getExternalModelManager().getModels(); for (int i = 0; i < extModels.length; i++) { && !extModels[i].isEnabled()) continue;"
+    },
+    "74": {
+      "content": "&& !extModels[i].isEnabled())",
+      "matching_line": -1,
+      "context": "for (int i = 0; i < extModels.length; i++) { if (externalScope == EXTERNAL_SCOPE_ENABLED continue; result.add(extModels[i]);"
+    },
+    "75": {
+      "content": "continue;",
+      "matching_line": -1,
+      "context": "if (externalScope == EXTERNAL_SCOPE_ENABLED && !extModels[i].isEnabled()) result.add(extModels[i]); }"
+    },
+    "76": {
+      "content": "result.add(extModels[i]);",
+      "matching_line": -1,
+      "context": "&& !extModels[i].isEnabled()) continue; } }"
+    },
+    "77": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "continue; result.add(extModels[i]); } }"
+    },
+    "78": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "result.add(extModels[i]); } } "
+    },
+    "79": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} }  private void addWorkspaceModels(ArrayList result) {"
+    },
+    "80": {
+      "content": "",
+      "matching_line": -1,
+      "context": "} } private void addWorkspaceModels(ArrayList result) { if (workspaceScope != SCOPE_WORKSPACE) {"
+    },
+    "81": {
+      "content": "private void addWorkspaceModels(ArrayList result) {",
+      "matching_line": -1,
+      "context": "}  if (workspaceScope != SCOPE_WORKSPACE) { PluginModelManager modelManager ="
+    },
+    "82": {
+      "content": "if (workspaceScope != SCOPE_WORKSPACE) {",
+      "matching_line": -1,
+      "context": " private void addWorkspaceModels(ArrayList result) { PluginModelManager modelManager = PDECore.getDefault().getModelManager();"
+    },
+    "83": {
+      "content": "PluginModelManager modelManager =",
+      "matching_line": -1,
+      "context": "private void addWorkspaceModels(ArrayList result) { if (workspaceScope != SCOPE_WORKSPACE) { PDECore.getDefault().getModelManager(); for (int i = 0; i < selectedItems.length; i++) {"
+    },
+    "84": {
+      "content": "PDECore.getDefault().getModelManager();",
+      "matching_line": -1,
+      "context": "if (workspaceScope != SCOPE_WORKSPACE) { PluginModelManager modelManager = for (int i = 0; i < selectedItems.length; i++) { IFile file = selectedItems[i];"
+    },
+    "85": {
+      "content": "for (int i = 0; i < selectedItems.length; i++) {",
+      "matching_line": -1,
+      "context": "PluginModelManager modelManager = PDECore.getDefault().getModelManager(); IFile file = selectedItems[i]; ModelEntry entry = modelManager.findEntry(file.getProject());"
+    },
+    "86": {
+      "content": "IFile file = selectedItems[i];",
+      "matching_line": -1,
+      "context": "PDECore.getDefault().getModelManager(); for (int i = 0; i < selectedItems.length; i++) { ModelEntry entry = modelManager.findEntry(file.getProject()); if (entry != null) {"
+    },
+    "87": {
+      "content": "ModelEntry entry = modelManager.findEntry(file.getProject());",
+      "matching_line": -1,
+      "context": "for (int i = 0; i < selectedItems.length; i++) { IFile file = selectedItems[i]; if (entry != null) { result.add(entry.getActiveModel());"
+    },
+    "88": {
+      "content": "if (entry != null) {",
+      "matching_line": -1,
+      "context": "IFile file = selectedItems[i]; ModelEntry entry = modelManager.findEntry(file.getProject()); result.add(entry.getActiveModel()); }"
+    },
+    "89": {
+      "content": "result.add(entry.getActiveModel());",
+      "matching_line": -1,
+      "context": "ModelEntry entry = modelManager.findEntry(file.getProject()); if (entry != null) { } }"
+    },
+    "90": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "if (entry != null) { result.add(entry.getActiveModel()); } } else {"
+    },
+    "91": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "result.add(entry.getActiveModel()); } } else { IPluginModelBase[] wModels ="
+    },
+    "92": {
+      "content": "} else {",
+      "matching_line": -1,
+      "context": "} } IPluginModelBase[] wModels = PDECore.getDefault().getWorkspaceModelManager().getAllModels();"
+    },
+    "93": {
+      "content": "IPluginModelBase[] wModels =",
+      "matching_line": -1,
+      "context": "} } else { PDECore.getDefault().getWorkspaceModelManager().getAllModels(); for (int i = 0; i < wModels.length; i++) {"
+    },
+    "94": {
+      "content": "PDECore.getDefault().getWorkspaceModelManager().getAllModels();",
+      "matching_line": -1,
+      "context": "} else { IPluginModelBase[] wModels = for (int i = 0; i < wModels.length; i++) { result.add(wModels[i]);"
+    },
+    "95": {
+      "content": "for (int i = 0; i < wModels.length; i++) {",
+      "matching_line": -1,
+      "context": "IPluginModelBase[] wModels = PDECore.getDefault().getWorkspaceModelManager().getAllModels(); result.add(wModels[i]); }"
+    },
+    "96": {
+      "content": "result.add(wModels[i]);",
+      "matching_line": -1,
+      "context": "PDECore.getDefault().getWorkspaceModelManager().getAllModels(); for (int i = 0; i < wModels.length; i++) { } }"
+    },
+    "97": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "for (int i = 0; i < wModels.length; i++) { result.add(wModels[i]); } }"
+    },
+    "98": {
+      "content": "}",
+      "matching_line": 74,
+      "context": ""
+    },
+    "99": {
+      "content": "}",
+      "matching_line": 75,
+      "context": ""
+    },
+    "100": {
+      "content": "",
+      "matching_line": 76,
+      "context": ""
+    },
+    "101": {
+      "content": "public IPluginModelBase[] getMatchingModels() {",
+      "matching_line": 77,
+      "context": ""
+    },
+    "102": {
+      "content": "ArrayList result = new ArrayList();",
+      "matching_line": 78,
+      "context": ""
+    },
+    "103": {
+      "content": "addWorkspaceModels(result);",
+      "matching_line": -1,
+      "context": "public IPluginModelBase[] getMatchingModels() { ArrayList result = new ArrayList(); addExternalModels(result); return (IPluginModelBase[])result.toArray(new IPluginModelBase[result.size()]);"
+    },
+    "104": {
+      "content": "addExternalModels(result);",
+      "matching_line": -1,
+      "context": "ArrayList result = new ArrayList(); addWorkspaceModels(result); return (IPluginModelBase[])result.toArray(new IPluginModelBase[result.size()]); }"
+    },
+    "105": {
+      "content": "return (IPluginModelBase[])result.toArray(new IPluginModelBase[result.size()]);",
+      "matching_line": -1,
+      "context": "addWorkspaceModels(result); addExternalModels(result); } "
+    },
+    "106": {
+      "content": "}",
+      "matching_line": 91,
+      "context": ""
+    },
+    "107": {
+      "content": "",
+      "matching_line": 92,
+      "context": ""
+    },
+    "108": {
+      "content": "}",
+      "matching_line": 93,
+      "context": ""
+    }
+  },
+  "file_B": {
+    "1": {
+      "content": "package org.eclipse.pde.internal.core.search;",
+      "matching_line": 1,
+      "context": ""
+    },
+    "2": {
+      "content": "",
+      "matching_line": 2,
+      "context": ""
+    },
+    "3": {
+      "content": "import java.util.ArrayList;",
+      "matching_line": 3,
+      "context": ""
+    },
+    "4": {
+      "content": "import java.util.HashSet;",
+      "matching_line": -1,
+      "context": " import java.util.ArrayList;  import org.eclipse.pde.core.plugin.IPluginModelBase;"
+    },
+    "5": {
+      "content": "",
+      "matching_line": 4,
+      "context": ""
+    },
+    "6": {
+      "content": "import org.eclipse.pde.core.plugin.IPluginModelBase;",
+      "matching_line": 6,
+      "context": ""
+    },
+    "7": {
+      "content": "import org.eclipse.pde.internal.core.ModelEntry;",
+      "matching_line": 7,
+      "context": ""
+    },
+    "8": {
+      "content": "import org.eclipse.pde.internal.core.PDECore;",
+      "matching_line": 8,
+      "context": ""
+    },
+    "9": {
+      "content": "import org.eclipse.pde.internal.core.PluginModelManager;",
+      "matching_line": 9,
+      "context": ""
+    },
+    "10": {
+      "content": "import org.eclipse.pde.internal.core.plugin.WorkspacePluginModelBase;",
+      "matching_line": -1,
+      "context": "import org.eclipse.pde.internal.core.PDECore; import org.eclipse.pde.internal.core.PluginModelManager;  /**"
+    },
+    "11": {
+      "content": "",
+      "matching_line": 10,
+      "context": ""
+    },
+    "12": {
+      "content": "/**",
+      "matching_line": 11,
+      "context": ""
+    },
+    "13": {
+      "content": "* @author W Melhem",
+      "matching_line": 12,
+      "context": ""
+    },
+    "14": {
+      "content": "*",
+      "matching_line": 13,
+      "context": ""
+    },
+    "15": {
+      "content": "* To change this generated comment edit the template variable \"typecomment\":",
+      "matching_line": 14,
+      "context": ""
+    },
+    "16": {
+      "content": "* Window>Preferences>Java>Templates.",
+      "matching_line": 15,
+      "context": ""
+    },
+    "17": {
+      "content": "* To enable and disable the creation of type comments go to",
+      "matching_line": 16,
+      "context": ""
+    },
+    "18": {
+      "content": "* Window>Preferences>Java>Code Generation.",
+      "matching_line": 17,
+      "context": ""
+    },
+    "19": {
+      "content": "*/",
+      "matching_line": 18,
+      "context": ""
+    },
+    "20": {
+      "content": "public class PluginSearchScope {",
+      "matching_line": 19,
+      "context": ""
+    },
+    "21": {
+      "content": "",
+      "matching_line": 20,
+      "context": ""
+    },
+    "22": {
+      "content": "public static final int SCOPE_WORKSPACE = 0;",
+      "matching_line": 21,
+      "context": ""
+    },
+    "23": {
+      "content": "public static final int SCOPE_SELECTION = 1;",
+      "matching_line": 22,
+      "context": ""
+    },
+    "24": {
+      "content": "public static final int SCOPE_WORKING_SETS = 2;",
+      "matching_line": 23,
+      "context": ""
+    },
+    "25": {
+      "content": "",
+      "matching_line": 24,
+      "context": ""
+    },
+    "26": {
+      "content": "public static final int EXTERNAL_SCOPE_NONE = 0;",
+      "matching_line": 25,
+      "context": ""
+    },
+    "27": {
+      "content": "public static final int EXTERNAL_SCOPE_ENABLED = 1;",
+      "matching_line": 26,
+      "context": ""
+    },
+    "28": {
+      "content": "public static final int EXTERNAL_SCOPE_ALL = 2;",
+      "matching_line": 27,
+      "context": ""
+    },
+    "29": {
+      "content": "",
+      "matching_line": 28,
+      "context": ""
+    },
+    "30": {
+      "content": "private String description;",
+      "matching_line": 29,
+      "context": ""
+    },
+    "31": {
+      "content": "private int workspaceScope;",
+      "matching_line": 30,
+      "context": ""
+    },
+    "32": {
+      "content": "private int externalScope;",
+      "matching_line": 31,
+      "context": ""
+    },
+    "33": {
+      "content": "private HashSet selectedResources;",
+      "matching_line": -1,
+      "context": "private int workspaceScope; private int externalScope;  /**"
+    },
+    "34": {
+      "content": "",
+      "matching_line": 33,
+      "context": ""
+    },
+    "35": {
+      "content": "/**",
+      "matching_line": 34,
+      "context": ""
+    },
+    "36": {
+      "content": "* Create a scope object with the provided arguments.",
+      "matching_line": 35,
+      "context": ""
+    },
+    "37": {
+      "content": "* @param workspaceScope  one of SCOPE_WORKSPACE, SCOPE_SELECTION,",
+      "matching_line": 36,
+      "context": ""
+    },
+    "38": {
+      "content": "* SCOPE_WORKING_SETS",
+      "matching_line": 37,
+      "context": ""
+    },
+    "39": {
+      "content": "* @param externalScope  one of EXTERNAL_SCOPE_NONE, EXTERNAL_SCOPE_ENABLED,",
+      "matching_line": 38,
+      "context": ""
+    },
+    "40": {
+      "content": "* EXTERNAL_SCOPE_ALL",
+      "matching_line": 39,
+      "context": ""
+    },
+    "41": {
+      "content": "* @param workingSets  goes with SCOPE_WORKING_SETS, otherwise null",
+      "matching_line": 40,
+      "context": ""
+    },
+    "42": {
+      "content": "*/",
+      "matching_line": 42,
+      "context": ""
+    },
+    "43": {
+      "content": "public PluginSearchScope(",
+      "matching_line": 43,
+      "context": ""
+    },
+    "44": {
+      "content": "int workspaceScope,",
+      "matching_line": 44,
+      "context": ""
+    },
+    "45": {
+      "content": "int externalScope,",
+      "matching_line": 45,
+      "context": ""
+    },
+    "46": {
+      "content": "HashSet selectedResources) {",
+      "matching_line": -1,
+      "context": "int workspaceScope, int externalScope, this.workspaceScope = workspaceScope; this.externalScope = externalScope;"
+    },
+    "47": {
+      "content": "this.workspaceScope = workspaceScope;",
+      "matching_line": 48,
+      "context": ""
+    },
+    "48": {
+      "content": "this.externalScope = externalScope;",
+      "matching_line": 49,
+      "context": ""
+    },
+    "49": {
+      "content": "this.selectedResources = selectedResources;",
+      "matching_line": -1,
+      "context": "this.workspaceScope = workspaceScope; this.externalScope = externalScope; } "
+    },
+    "50": {
+      "content": "}",
+      "matching_line": 52,
+      "context": ""
+    },
+    "51": {
+      "content": "",
+      "matching_line": 53,
+      "context": ""
+    },
+    "52": {
+      "content": "",
+      "matching_line": 54,
+      "context": ""
+    },
+    "53": {
+      "content": "/**",
+      "matching_line": 55,
+      "context": ""
+    },
+    "54": {
+      "content": "* Creates a default scope object that will return all the entries in the",
+      "matching_line": 56,
+      "context": ""
+    },
+    "55": {
+      "content": "* PluginSearchScope.  It is equivalent to workspace scope being set to",
+      "matching_line": 57,
+      "context": ""
+    },
+    "56": {
+      "content": "* 'Workspace' and external scope being set to 'Only Enabled'",
+      "matching_line": 58,
+      "context": ""
+    },
+    "57": {
+      "content": "*/",
+      "matching_line": 59,
+      "context": ""
+    },
+    "58": {
+      "content": "public PluginSearchScope() {",
+      "matching_line": 60,
+      "context": ""
+    },
+    "59": {
+      "content": "this(SCOPE_WORKSPACE, EXTERNAL_SCOPE_ENABLED, null);",
+      "matching_line": -1,
+      "context": "*/ public PluginSearchScope() { } "
+    },
+    "60": {
+      "content": "}",
+      "matching_line": 62,
+      "context": ""
+    },
+    "61": {
+      "content": "",
+      "matching_line": 63,
+      "context": ""
+    },
+    "62": {
+      "content": "private void addExternalModel(IPluginModelBase candidate, ArrayList result) {",
+      "matching_line": -1,
+      "context": "}  if (externalScope == EXTERNAL_SCOPE_ALL) result.add(candidate);"
+    },
+    "63": {
+      "content": "if (externalScope == EXTERNAL_SCOPE_ALL)",
+      "matching_line": -1,
+      "context": " private void addExternalModel(IPluginModelBase candidate, ArrayList result) { result.add(candidate); else if (externalScope == EXTERNAL_SCOPE_ENABLED && candidate.isEnabled())"
+    },
+    "64": {
+      "content": "result.add(candidate);",
+      "matching_line": -1,
+      "context": "private void addExternalModel(IPluginModelBase candidate, ArrayList result) { if (externalScope == EXTERNAL_SCOPE_ALL) else if (externalScope == EXTERNAL_SCOPE_ENABLED && candidate.isEnabled()) result.add(candidate);"
+    },
+    "65": {
+      "content": "else if (externalScope == EXTERNAL_SCOPE_ENABLED && candidate.isEnabled())",
+      "matching_line": -1,
+      "context": "if (externalScope == EXTERNAL_SCOPE_ALL) result.add(candidate); result.add(candidate); }"
+    },
+    "66": {
+      "content": "result.add(candidate);",
+      "matching_line": -1,
+      "context": "result.add(candidate); else if (externalScope == EXTERNAL_SCOPE_ENABLED && candidate.isEnabled()) } "
+    },
+    "67": {
+      "content": "}",
+      "matching_line": 66,
+      "context": ""
+    },
+    "68": {
+      "content": "",
+      "matching_line": 67,
+      "context": ""
+    },
+    "69": {
+      "content": "private void addWorkspaceModel(IPluginModelBase candidate, ArrayList result) {",
+      "matching_line": -1,
+      "context": "}  if (workspaceScope == SCOPE_WORKSPACE) { result.add(candidate);"
+    },
+    "70": {
+      "content": "if (workspaceScope == SCOPE_WORKSPACE) {",
+      "matching_line": -1,
+      "context": " private void addWorkspaceModel(IPluginModelBase candidate, ArrayList result) { result.add(candidate); } else if (selectedResources.contains(candidate.getUnderlyingResource())) {"
+    },
+    "71": {
+      "content": "result.add(candidate);",
+      "matching_line": -1,
+      "context": "private void addWorkspaceModel(IPluginModelBase candidate, ArrayList result) { if (workspaceScope == SCOPE_WORKSPACE) { } else if (selectedResources.contains(candidate.getUnderlyingResource())) { result.add(candidate);"
+    },
+    "72": {
+      "content": "} else if (selectedResources.contains(candidate.getUnderlyingResource())) {",
+      "matching_line": -1,
+      "context": "if (workspaceScope == SCOPE_WORKSPACE) { result.add(candidate); result.add(candidate); }"
+    },
+    "73": {
+      "content": "result.add(candidate);",
+      "matching_line": -1,
+      "context": "result.add(candidate); } else if (selectedResources.contains(candidate.getUnderlyingResource())) { } }"
+    },
+    "74": {
+      "content": "}",
+      "matching_line": 98,
+      "context": ""
+    },
+    "75": {
+      "content": "}",
+      "matching_line": 99,
+      "context": ""
+    },
+    "76": {
+      "content": "",
+      "matching_line": 100,
+      "context": ""
+    },
+    "77": {
+      "content": "public IPluginModelBase[] getMatchingModels() {",
+      "matching_line": 101,
+      "context": ""
+    },
+    "78": {
+      "content": "ArrayList result = new ArrayList();",
+      "matching_line": 102,
+      "context": ""
+    },
+    "79": {
+      "content": "PluginModelManager modelManager =",
+      "matching_line": -1,
+      "context": "public IPluginModelBase[] getMatchingModels() { ArrayList result = new ArrayList(); PDECore.getDefault().getModelManager(); ModelEntry[] entries = modelManager.getEntries();"
+    },
+    "80": {
+      "content": "PDECore.getDefault().getModelManager();",
+      "matching_line": -1,
+      "context": "ArrayList result = new ArrayList(); PluginModelManager modelManager = ModelEntry[] entries = modelManager.getEntries(); for (int i = 0; i < entries.length; i++) {"
+    },
+    "81": {
+      "content": "ModelEntry[] entries = modelManager.getEntries();",
+      "matching_line": -1,
+      "context": "PluginModelManager modelManager = PDECore.getDefault().getModelManager(); for (int i = 0; i < entries.length; i++) { IPluginModelBase candidate = entries[i].getActiveModel();"
+    },
+    "82": {
+      "content": "for (int i = 0; i < entries.length; i++) {",
+      "matching_line": -1,
+      "context": "PDECore.getDefault().getModelManager(); ModelEntry[] entries = modelManager.getEntries(); IPluginModelBase candidate = entries[i].getActiveModel(); if (candidate instanceof WorkspacePluginModelBase) {"
+    },
+    "83": {
+      "content": "IPluginModelBase candidate = entries[i].getActiveModel();",
+      "matching_line": -1,
+      "context": "ModelEntry[] entries = modelManager.getEntries(); for (int i = 0; i < entries.length; i++) { if (candidate instanceof WorkspacePluginModelBase) { addWorkspaceModel(candidate, result);"
+    },
+    "84": {
+      "content": "if (candidate instanceof WorkspacePluginModelBase) {",
+      "matching_line": -1,
+      "context": "for (int i = 0; i < entries.length; i++) { IPluginModelBase candidate = entries[i].getActiveModel(); addWorkspaceModel(candidate, result); } else {"
+    },
+    "85": {
+      "content": "addWorkspaceModel(candidate, result);",
+      "matching_line": -1,
+      "context": "IPluginModelBase candidate = entries[i].getActiveModel(); if (candidate instanceof WorkspacePluginModelBase) { } else { addExternalModel(candidate, result);"
+    },
+    "86": {
+      "content": "} else {",
+      "matching_line": -1,
+      "context": "if (candidate instanceof WorkspacePluginModelBase) { addWorkspaceModel(candidate, result); addExternalModel(candidate, result); }"
+    },
+    "87": {
+      "content": "addExternalModel(candidate, result);",
+      "matching_line": -1,
+      "context": "addWorkspaceModel(candidate, result); } else { } }"
+    },
+    "88": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "} else { addExternalModel(candidate, result); } return (IPluginModelBase[]) result.toArray(new IPluginModelBase[result.size()]);"
+    },
+    "89": {
+      "content": "}",
+      "matching_line": -1,
+      "context": "addExternalModel(candidate, result); } return (IPluginModelBase[]) result.toArray(new IPluginModelBase[result.size()]); }"
+    },
+    "90": {
+      "content": "return (IPluginModelBase[]) result.toArray(new IPluginModelBase[result.size()]);",
+      "matching_line": -1,
+      "context": "} } } "
+    },
+    "91": {
+      "content": "}",
+      "matching_line": 106,
+      "context": ""
+    },
+    "92": {
+      "content": "",
+      "matching_line": 107,
+      "context": ""
+    },
+    "93": {
+      "content": "}",
+      "matching_line": 108,
+      "context": ""
+    }
+  }
+}

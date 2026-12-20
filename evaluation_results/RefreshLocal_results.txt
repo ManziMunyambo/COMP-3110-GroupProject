@@ -1,0 +1,7 @@
+Evaluation Results for test_files/RefreshLocal.xml
+Correct Mappings: 4/6
+Accuracy: 66.67%
+
+Errors:
+Old 92: Expected 64, Got 65
+Old 94: Expected 67, Got 68
